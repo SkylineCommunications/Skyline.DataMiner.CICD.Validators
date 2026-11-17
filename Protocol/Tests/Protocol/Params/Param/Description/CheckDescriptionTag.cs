@@ -80,6 +80,48 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 }
             }
 
+            foreach (IParamsParam param in parameters.Where(p => p.IsTable() && !String.IsNullOrWhiteSpace(p.Description?.Value)))
+            {
+                string tableDescription = param.Description.Value.Trim();
+                List<IValidationResult> subResults = new List<IValidationResult>();
+
+                foreach ((uint? _, string _, IParamsParam columnParam) in param.GetColumns(context.ProtocolModel.RelationManager, returnBaseColumnsIfDuplicateAs: false))
+                {
+                    // Columns created through duplicateAs belong to the source table and must not be checked here.
+                    if (columnParam == null)
+                    {
+                        continue;
+                    }
+
+                    AddColumnDescriptionResult(columnParam);
+
+                    if (columnParam.TryGetWrite(context.ProtocolModel.RelationManager, out var writeColumn))
+                    {
+                        AddColumnDescriptionResult(writeColumn);
+                    }
+                }
+
+                if (subResults.Count > 1)
+                {
+                    results.Add(Error.MissingTableDescriptionAsSuffixes(this, param, param, tableDescription, param.Id.RawValue)
+                                     .WithSubResults(subResults.ToArray()));
+                }
+                else if (subResults.Count == 1)
+                {
+                    results.Add(subResults[0]);
+                }
+
+                void AddColumnDescriptionResult(IParamsParam column)
+                {
+                    if (!String.IsNullOrWhiteSpace(column.Description?.Value) &&
+                        !column.Description.Value.EndsWith($" ({tableDescription})"))
+                    {
+                        subResults.Add(Error.MissingTableDescriptionAsSuffix(this, column, column.Description, tableDescription, column.Description.RawValue, column.Id?.RawValue)
+                                            .WithExtraData(ExtraData.TableDescription, tableDescription));
+                    }
+                }
+            }
+
             // Duplicate (Non-title)
             var duplicateResults = GenericTests.CheckDuplicates(
                 items: parameters.Where(p => !p.IsTitle()),
@@ -205,6 +247,14 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                         break;
                     }
 
+                case ErrorIds.MissingTableDescriptionAsSuffix:
+                    {
+                        editParam.Description.Value = $"{editParam.Description.Value.Trim()} ({context.Result.ExtraData[ExtraData.TableDescription]})";
+                        result.Success = true;
+
+                        break;
+                    }
+
                 default:
                     result.Message = $"This error ({context.Result.ErrorId}) is not implemented.";
                     break;
@@ -216,6 +266,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
     internal enum ExtraData
     {
-        ExpectedDescription
+        ExpectedDescription,
+        TableDescription,
     }
 }

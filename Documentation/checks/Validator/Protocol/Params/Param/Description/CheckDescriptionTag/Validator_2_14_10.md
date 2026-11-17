@@ -1,10 +1,10 @@
 ---
-uid: Validator_2_80_1
+uid: Validator_2_14_10
 ---
 
-# CheckColumnDescriptions
+# CheckDescriptionTag
 
-## MissingTableDescriptionAsSuffixes
+## MissingTableDescriptionAsSuffix
 
 <!-- 'Description' and 'Properties' sections are auto-generated. -->
 <!-- DON'T TOUCH ME - I'M USED BY VALIDATOR DOC AUTO-GENERATION CODE -->

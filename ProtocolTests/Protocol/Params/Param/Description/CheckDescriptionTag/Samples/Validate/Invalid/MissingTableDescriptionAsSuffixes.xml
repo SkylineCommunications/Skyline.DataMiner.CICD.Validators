@@ -46,17 +46,17 @@
 		</Param>
 		<Param id="202">
 			<Name>TableSyntax2_Column2</Name>
-			<Description>Column 2</Description>
+			<Description>Other Column 2</Description>
 			<Type>read</Type>
 		</Param>
 		<Param id="203">
 			<Name>TableSyntax2_Column3</Name>
-			<Description>Column 3</Description>
+			<Description>Other Column 3</Description>
 			<Type>read</Type>
 		</Param>
 		<Param id="253">
 			<Name>TableSyntax2_Column3</Name>
-			<Description>Column 3</Description>
+			<Description>Other Column 3</Description>
 			<Type>write</Type>
 		</Param>
 	</Params>
