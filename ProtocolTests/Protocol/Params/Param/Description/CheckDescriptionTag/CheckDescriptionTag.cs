@@ -147,6 +147,50 @@ namespace ProtocolTests.Protocol.Params.Param.Description.CheckDescriptionTag
 
             Generic.Validate(test, data);
         }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffix()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MissingTableDescriptionAsSuffix",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 1", "Instance 1", "101").WithExtraData(ExtraData.TableDescription, "Table Syntax 1"),
+                    Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 2", "Instance 2", "201").WithExtraData(ExtraData.TableDescription, "Table Syntax 2"),
+                    Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 3", "Instance 3(Table Syntax 3)", "301").WithExtraData(ExtraData.TableDescription, "Table Syntax 3"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffixes()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MissingTableDescriptionAsSuffixes",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MissingTableDescriptionAsSuffixes(null, null, null, "Table Syntax 1", "100").WithSubResults(
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 1", "Instance 1", "101").WithExtraData(ExtraData.TableDescription, "Table Syntax 1"),
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 1", "Column 2", "102").WithExtraData(ExtraData.TableDescription, "Table Syntax 1"),
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 1", "Column 3", "103").WithExtraData(ExtraData.TableDescription, "Table Syntax 1"),
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 1", "Column 3", "153").WithExtraData(ExtraData.TableDescription, "Table Syntax 1")),
+
+                    Error.MissingTableDescriptionAsSuffixes(null, null, null, "Table Syntax 2", "200").WithSubResults(
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 2", "Instance 2", "201").WithExtraData(ExtraData.TableDescription, "Table Syntax 2"),
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 2", "Other Column 2", "202").WithExtraData(ExtraData.TableDescription, "Table Syntax 2"),
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 2", "Other Column 3", "203").WithExtraData(ExtraData.TableDescription, "Table Syntax 2"),
+                        Error.MissingTableDescriptionAsSuffix(null, null, null, "Table Syntax 2", "Other Column 3", "253").WithExtraData(ExtraData.TableDescription, "Table Syntax 2")),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
         #endregion
     }
 
@@ -175,6 +219,52 @@ namespace ProtocolTests.Protocol.Params.Param.Description.CheckDescriptionTag
             };
 
             Generic.Fix(codeFix, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffix()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "MissingTableDescriptionAsSuffix",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffixes()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "MissingTableDescriptionAsSuffixes",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+    }
+
+    [TestClass]
+    public class ErrorMessages
+    {
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffix()
+        {
+            var message = Error.MissingTableDescriptionAsSuffix(null, null, null, "Inputs", "Instance", "102");
+
+            string description = "Missing table description 'Inputs' in round brackets at the end of column description 'Instance'. Column PID '102'.";
+
+            Assert.AreEqual(description, message.Description);
+        }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffixes()
+        {
+            var message = Error.MissingTableDescriptionAsSuffixes(null, null, null, "Inputs", "100");
+
+            string description = "Missing table description 'Inputs' in round brackets at the end of column descriptions. Table PID '100'.";
+
+            Assert.AreEqual(description, message.Description);
         }
     }
 

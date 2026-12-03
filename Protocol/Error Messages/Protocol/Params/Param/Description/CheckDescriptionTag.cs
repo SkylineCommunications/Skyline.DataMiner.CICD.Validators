@@ -143,6 +143,50 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult MissingTableDescriptionAsSuffixes(IValidate test, IReadable referenceNode, IReadable positionNode, string tableDescription, string tablePid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckDescriptionTag,
+                ErrorId = ErrorIds.MissingTableDescriptionAsSuffixes,
+                FullId = "2.14.9",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Missing table description '{0}' in round brackets at the end of column descriptions. Table PID '{1}'.", tableDescription, tablePid),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult MissingTableDescriptionAsSuffix(IValidate test, IReadable referenceNode, IReadable positionNode, string tableDescription, string columnDescription, string columnPid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckDescriptionTag,
+                ErrorId = ErrorIds.MissingTableDescriptionAsSuffix,
+                FullId = "2.14.10",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Missing table description '{0}' in round brackets at the end of column description '{1}'. Column PID '{2}'.", tableDescription, columnDescription, columnPid),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorCompare
@@ -202,6 +246,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint DuplicatedValue = 6;
         public const uint WrongCasing_Sub = 7;
         public const uint WrongCasing = 8;
+        public const uint MissingTableDescriptionAsSuffixes = 9;
+        public const uint MissingTableDescriptionAsSuffix = 10;
     }
 
     /// <summary>
