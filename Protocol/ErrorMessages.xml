@@ -4070,6 +4070,39 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="9">
+								<Name>MissingTableDescriptionAsSuffixes</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing table description '{0}' in round brackets at the end of column descriptions. Table PID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">tableDescription</InputParameter>
+										<InputParameter id="1">tablePid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="10">
+								<Name>MissingTableDescriptionAsSuffix</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing table description '{0}' in round brackets at the end of column description '{1}'. Column PID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">tableDescription</InputParameter>
+										<InputParameter id="1">columnDescription</InputParameter>
+										<InputParameter id="2">columnPid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="15">
