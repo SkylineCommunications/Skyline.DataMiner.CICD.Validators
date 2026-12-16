@@ -3,8 +3,6 @@
     using System;
     using System.Linq;
 
-    using AutoMapper;
-
     using Microsoft.CodeAnalysis;
 
     using Skyline.DataMiner.CICD.CSharpAnalysis.Interfaces;
@@ -13,14 +11,6 @@
 
     internal static class ValidationResultExtensions
     {
-        private static readonly MapperConfiguration _csharpValidationResultMapperConfig
-            = new MapperConfiguration(cfg =>
-            {
-                cfg.AllowNullCollections = true;
-                cfg.AllowNullDestinationValues = true;
-                cfg.CreateMap<IValidationResult, CSharpValidationResult>();
-            });
-
         public static ICSharpValidationResult WithCSharp<T>(this IValidationResult result, ICSharpObject<T> csharp) where T : SyntaxNode
         {
             if (result == null)
@@ -218,13 +208,38 @@
                 throw new ArgumentNullException(nameof(result));
             }
 
-            if (!(result is ICSharpValidationResult csharpResult))
+            if (result is ICSharpValidationResult csharpResult)
             {
-                var mapper = _csharpValidationResultMapperConfig.CreateMapper();
-                csharpResult = mapper.Map<CSharpValidationResult>(result);
+                return csharpResult;
             }
 
-            return csharpResult;
+#pragma warning disable CS0618
+            return new CSharpValidationResult
+            {
+                SubResults = result.SubResults?.ToList(),
+                CheckId = result.CheckId,
+                ErrorId = result.ErrorId,
+                FullId = result.FullId,
+                Category = result.Category,
+                Severity = result.Severity,
+                Certainty = result.Certainty,
+                Source = result.Source,
+                FixImpact = result.FixImpact,
+                GroupDescription = result.GroupDescription,
+                Description = result.Description,
+                HowToFix = result.HowToFix,
+                ExampleCode = result.ExampleCode,
+                Details = result.Details,
+                ReferenceNode = result.ReferenceNode,
+                HasCodeFix = result.HasCodeFix,
+                PositionNode = result.PositionNode,
+                AutoFixWarnings = result.AutoFixWarnings?.ToList(),
+                DveExport = result.DveExport,
+                Line = result.Line,
+                DescriptionFormat = result.DescriptionFormat,
+                DescriptionParameters = result.DescriptionParameters?.ToArray(),
+            };
+#pragma warning restore CS0618
         }
     }
 }
