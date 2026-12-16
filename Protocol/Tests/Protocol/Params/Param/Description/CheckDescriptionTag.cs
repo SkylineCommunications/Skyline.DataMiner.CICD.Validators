@@ -12,6 +12,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Attributes;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Extensions;
     using Skyline.DataMiner.CICD.Validators.Protocol.Generic;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Helpers;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
 
     [Test(CheckId.CheckDescriptionTag, Category.Param)]
@@ -21,6 +22,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         {
             List<IValidationResult> results = new List<IValidationResult>();
             List<IValidationResult> casingResults = new List<IValidationResult>();
+
+            ValidateHelper helper = new ValidateHelper(this, context, results);
 
             var parameters = context.EachParamWithValidId().ToList();
 
@@ -32,94 +35,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                     continue;
                 }
 
-                var description = param.Description;
-                (GenericStatus status, string descriptionRaw, string _) = GenericTests.CheckBasics(description, isRequired: true);
-
-                // Missing
-                if (status.HasFlag(GenericStatus.Missing))
-                {
-                    if (IsDescriptionMandatory(param))
-                    {
-                        results.Add(Error.MissingTag(this, param, param, param.Id.RawValue));
-                    }
-
-                    continue;
-                }
-
-                // Empty
-                if (status.HasFlag(GenericStatus.Empty))
-                {
-                    if (IsDescriptionMandatory(param))
-                    {
-                        results.Add(Error.EmptyTag(this, param, description, param.Id.RawValue));
-                    }
-
-                    continue;
-                }
-
-                // Title Casing
-                if (!context.Helpers.TitleCasing.IsTitleCase(descriptionRaw, out string expectedDescription))
-                {
-                    //Dictionary<Enum, object> extraData = new Dictionary<Enum, object>
-                    //{
-                    //    { ExtraData.ExpectedDescription, expectedDescription },
-                    //};
-
-                    var error = Error.WrongCasing_Sub(this, param, description, descriptionRaw, expectedDescription, param.Id.RawValue)
-                                     .WithExtraData(ExtraData.ExpectedDescription, expectedDescription);
-
-                    casingResults.Add(error);
-                    //casingResults.Add(Error.WrongCasing_Sub(this, param, description, descriptionRaw, expectedDescription, param.Id.RawValue, null, extraData));
-                }
-
-                // Untrimmed
-                if (status.HasFlag(GenericStatus.Untrimmed))
-                {
-                    results.Add(Error.UntrimmedTag(this, param, description, param.Id.RawValue, descriptionRaw));
-                    continue;
-                }
-            }
-
-            foreach (IParamsParam param in parameters.Where(p => p.IsTable() && !String.IsNullOrWhiteSpace(p.Description?.Value)))
-            {
-                string tableDescription = param.Description.Value.Trim();
-                List<IValidationResult> subResults = new List<IValidationResult>();
-
-                foreach ((uint? _, string _, IParamsParam columnParam) in param.GetColumns(context.ProtocolModel.RelationManager, returnBaseColumnsIfDuplicateAs: false))
-                {
-                    // Columns created through duplicateAs belong to the source table and must not be checked here.
-                    if (columnParam == null)
-                    {
-                        continue;
-                    }
-
-                    AddColumnDescriptionResult(columnParam);
-
-                    if (columnParam.TryGetWrite(context.ProtocolModel.RelationManager, out var writeColumn))
-                    {
-                        AddColumnDescriptionResult(writeColumn);
-                    }
-                }
-
-                if (subResults.Count > 1)
-                {
-                    results.Add(Error.MissingTableDescriptionAsSuffixes(this, param, param, tableDescription, param.Id.RawValue)
-                                     .WithSubResults(subResults.ToArray()));
-                }
-                else if (subResults.Count == 1)
-                {
-                    results.Add(subResults[0]);
-                }
-
-                void AddColumnDescriptionResult(IParamsParam column)
-                {
-                    if (!String.IsNullOrWhiteSpace(column.Description?.Value) &&
-                        !column.Description.Value.EndsWith($" ({tableDescription})"))
-                    {
-                        subResults.Add(Error.MissingTableDescriptionAsSuffix(this, column, column.Description, tableDescription, column.Description.RawValue, column.Id?.RawValue)
-                                            .WithExtraData(ExtraData.TableDescription, tableDescription));
-                    }
-                }
+                GenericStatus status = helper.ValidateBasics(param, casingResults);
+                helper.ValidateTablesAndColumns(param, status);
             }
 
             // Duplicate (Non-title)
@@ -152,13 +69,6 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
             }
 
             return results;
-
-            bool IsDescriptionMandatory(IParamsParam param)
-            {
-                return !param.IsButton() &&
-                       !param.IsPageButton() &&
-                       !param.IsTitleEnd();
-            }
         }
 
         public List<IValidationResult> Compare(MajorChangeCheckContext context)
@@ -268,5 +178,118 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     {
         ExpectedDescription,
         TableDescription,
+    }
+
+    internal class ValidateHelper : ValidateHelperBase
+    {
+	    public ValidateHelper(IValidate test, ValidatorContext context, List<IValidationResult> results) : base(test, context, results)
+	    {
+	    }
+
+		public GenericStatus ValidateBasics(IParamsParam param, List<IValidationResult> casingResults)
+        {
+            var description = param.Description;
+            (GenericStatus status, string descriptionRaw, string _) = GenericTests.CheckBasics(description, isRequired: true);
+
+            // Missing
+            if (status.HasFlag(GenericStatus.Missing))
+            {
+                if (IsDescriptionMandatory())
+                {
+                    results.Add(Error.MissingTag(test, param, param, param.Id.RawValue));
+                }
+
+                return status;
+            }
+
+            // Empty
+            if (status.HasFlag(GenericStatus.Empty))
+            {
+                if (IsDescriptionMandatory())
+                {
+                    results.Add(Error.EmptyTag(test, param, description, param.Id.RawValue));
+                }
+
+                return status;
+            }
+
+            // Title Casing
+            if (!context.Helpers.TitleCasing.IsTitleCase(descriptionRaw, out string expectedDescription))
+            {
+                //Dictionary<Enum, object> extraData = new Dictionary<Enum, object>
+                //{
+                //    { ExtraData.ExpectedDescription, expectedDescription },
+                //};
+
+                var error = Error.WrongCasing_Sub(test, param, description, descriptionRaw, expectedDescription, param.Id.RawValue)
+                                 .WithExtraData(ExtraData.ExpectedDescription, expectedDescription);
+
+                casingResults.Add(error);
+                //casingResults.Add(Error.WrongCasing_Sub(this, param, description, descriptionRaw, expectedDescription, param.Id.RawValue, null, extraData));
+            }
+
+            // Untrimmed
+            if (status.HasFlag(GenericStatus.Untrimmed))
+            {
+                results.Add(Error.UntrimmedTag(test, param, description, param.Id.RawValue, descriptionRaw));
+            }
+
+            return status;
+
+            bool IsDescriptionMandatory()
+            {
+	            return !param.IsButton() &&
+	                   !param.IsPageButton() &&
+	                   !param.IsTitleEnd();
+            }
+        }
+
+        public void ValidateTablesAndColumns(IParamsParam param, GenericStatus status)
+        {
+	        if (!param.IsTable() || status.HasFlag(GenericStatus.Missing) || status.HasFlag(GenericStatus.Empty))
+	        {
+                // If the param is not a table, or if the description is missing or empty, we don't need to check the columns.
+                return;
+	        }
+
+	        string tableDescription = param.Description.Value.Trim();
+	        List<IValidationResult> subResults = new List<IValidationResult>();
+
+	        foreach ((uint? _, string _, IParamsParam columnParam) in param.GetColumns(context.ProtocolModel.RelationManager, returnBaseColumnsIfDuplicateAs: false))
+	        {
+		        // Columns created through duplicateAs belong to the source table and must not be checked here.
+		        if (columnParam == null)
+		        {
+			        continue;
+		        }
+
+		        AddColumnDescriptionResult(columnParam);
+
+		        if (columnParam.TryGetWrite(context.ProtocolModel.RelationManager, out var writeColumn))
+		        {
+			        AddColumnDescriptionResult(writeColumn);
+		        }
+	        }
+
+	        if (subResults.Count > 1)
+	        {
+		        results.Add(Error.MissingTableDescriptionAsSuffixes(test, param, param, tableDescription, param.Id.RawValue)
+		                         .WithSubResults(subResults.ToArray()));
+	        }
+	        else if (subResults.Count == 1)
+	        {
+		        results.Add(subResults[0]);
+	        }
+
+	        void AddColumnDescriptionResult(IParamsParam column)
+	        {
+		        if (!String.IsNullOrWhiteSpace(column.Description?.Value) &&
+		            !column.Description.Value.EndsWith($" ({tableDescription})"))
+		        {
+			        subResults.Add(Error.MissingTableDescriptionAsSuffix(test, column, column.Description, tableDescription, column.Description.RawValue, column.Id?.RawValue)
+			                            .WithExtraData(ExtraData.TableDescription, tableDescription));
+		        }
+	        }
+        }
     }
 }
