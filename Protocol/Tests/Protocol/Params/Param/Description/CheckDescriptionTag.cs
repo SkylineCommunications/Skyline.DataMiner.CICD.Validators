@@ -112,6 +112,18 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 newDescriptionValue = Regex.Replace(newDescriptionValue, @"(\[idx\])", String.Empty, RegexOptions.IgnoreCase).Trim();
                 oldDescriptionValue = Regex.Replace(oldDescriptionValue, @"(\[idx\])", String.Empty, RegexOptions.IgnoreCase).Trim();
 
+                // Adding the table name as suffix to a column description is allowed
+                if (newParam.TryGetTable(context.NewProtocolModel.RelationManager, out IParamsParam tableParam) &&
+                    !String.IsNullOrWhiteSpace(tableParam.Description?.Value))
+                {
+                    string tableSuffix = Regex.Replace($"({tableParam.Description.Value})", @"\s*", String.Empty).Replace("[idx]", String.Empty);
+                    if (newDescriptionValue.EndsWith(tableSuffix, StringComparison.OrdinalIgnoreCase) &&
+                        !oldDescriptionValue.EndsWith(tableSuffix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        newDescriptionValue = newDescriptionValue.Substring(0, newDescriptionValue.Length - tableSuffix.Length);
+                    }
+                }
+
                 if (!oldDescriptionValue.Equals(newDescriptionValue, StringComparison.OrdinalIgnoreCase))
                 {
                     results.Add(ErrorCompare.UpdatedValue(newParam, newParam, newPid, oldParam.Description?.RawValue, newParam.Description?.RawValue));
