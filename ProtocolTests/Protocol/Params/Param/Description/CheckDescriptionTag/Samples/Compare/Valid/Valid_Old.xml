@@ -153,6 +153,7 @@
 			<ArrayOptions index="0">
 				<ColumnOption idx="0" pid="501" type="retrieved" options=""/>
 				<ColumnOption idx="1" pid="502" type="retrieved" options=""/>
+				<ColumnOption idx="2" pid="503" type="retrieved" options=""/>
 			</ArrayOptions>
 			<Display>
 				<RTDisplay>true</RTDisplay>
@@ -169,6 +170,15 @@
 		<Param id="502">
 			<Name>DisplayedTable_Column2</Name>
 			<Description>Column 2 (My Displayed Table)</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<Param id="503">
+			<Name>DisplayedTable_Column3</Name>
+			<Description>Column 3</Description>
 			<Type>read</Type>
 			<Display>
 				<RTDisplay>true</RTDisplay>
