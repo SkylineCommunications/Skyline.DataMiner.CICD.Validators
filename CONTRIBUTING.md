@@ -1,69 +1,140 @@
-# How to contribute
+# Contributing to Skyline.DataMiner.CICD.Validators
 
-## Add error message(s)
+Before adding or modifying a check, read [ARCHITECTURE.md](ARCHITECTURE.md) to understand the three check engines (`Protocol` Validator, Major Change Checker, and `Protocol.Features`), cross-check ordering (`CrossData` / `TestOrder`), and the automated meta-test invariants.
 
-Set the `Validator Management Tool` project as startup project. Click on the 'Start' button (Debug > Start Debugging).
+---
 
-In the tool, you can add new error messages via the *Add Check...* button. This will open a new screen which has several fields that need to be filled in. If you are unsure about some of the fields, don't hesitate to contact [Data-Acquisition](mailto:support.data-acquisition@skyline.be) for more information.
+## Before You Start: Extend an Existing Check vs. Add a New One
 
-- *Category*: Top level tags fall under 'Protocol' and then the lower tags like within the Param tag fall under 'Param'. Similar for the others.
-- *Namespace*: This is the 'path' for the tag/attribute. In case there is no check yet for that tag, then you can create a new namespace via the *Add new Namespace...* button.
-- *Check Name*: This is the name of the class that will be generated. We use 'CheckABCTag', 'CheckABCAttribute' for checks on specific tags or attributes. In case of a check that involves bigger scenarios, then it just needs to start with 'Check'. QActions have also an exception: When it is a C# analysis check, it starts with 'CSharp'.
-- *Error Message Name*: This is the name of the error message. This will become a method when generating the code.
-- *Description*: Provide a meaningful description with the necessary placeholders. Similar like `String.Format` you can use `{0}` as placeholders. In case of a more generic error message, you can use the templates. This can be toggled via the checkbox on the right.
-- *Description Parameters*: These are the placeholders from the Description.
+1. **Search `Protocol/ErrorMessages.xml` and `Protocol/Tests/` first** for the target XML tag, attribute, or QAction API.
+2. **Extend an existing check** (by adding a new `<ErrorMessage>` ID under the existing `<Check>`) whenever a check already exists for that exact tag/attribute (for example, adding a new column validation rule to `CheckDescriptionTag` or a new option rule to `CheckOptionsAttribute`).
+3. **Create a new check** (next sequential `Check/@id` in the matching `<Category>`) only when validating a tag, attribute, scenario, or QAction API that has no existing check class:
+   - Tag checks: `Check<Tag>Tag` (e.g., `CheckNameTag`)
+   - Attribute checks: `Check<Attr>Attribute` (e.g., `CheckIdAttribute`)
+   - Cross-tag / scenario checks: `Check<Scenario>` (e.g., `CheckConnections`, `CheckColumnNames`)
+   - C# QAction checks: `CSharp<Scenario>` (e.g., `CSharpSLProtocolSetParameter`)
 
-  - Left column is the argument name if nothing is filled in in the right column.
-  - Right column can be prefilled with fixed values (in case when you are using the templates). These will not show up as arguments then.
+---
 
-- *Source*: Either Validator (Validate) or MajorChangeChecker (Compare)
-- *Severity:* Specify the severity level. To choose the right severity, you can follow the following guide:
+## Authoring Workflow
 
-  - Critical: This type of error will have a critical impact on the system or will fully prevent the driver from working. It may also draw your attention to something that needs to be fixed for administrative reasons.
-  - Major: This type of error will prevent part of the driver from working as expected. Example: A specific driver feature will not work.
-  - Minor: This type of error will not prevent the driver from working, but will have some impact. It may draw your attention to something that was not implemented according to the best practice guidelines. Example: Bad performance, Not user-friendly, etc.
-  - Warning: This type of error reveals something that will not have any impact.Example: Unused XML elements or attributes.
+### Option A: Using `Validator Management Tool` (Windows WPF GUI)
 
-- *Certainty*: Specify the certainty level.
+Set `Validator Management Tool` as the startup project in Visual Studio and start debugging (Debug > Start Debugging).
 
-  - Certain: An error has been detected and needs to be fixed.
-  - Uncertain: A possible error has been detected and needs to be fixed once verified.
+Click **Add Check...** to define new error messages (if unsure about metadata choices, contact [Data-Acquisition](mailto:support.data-acquisition@skyline.be)):
 
-- *Fix Impact*: Would there be a breaking change when fixing the error?
-- *Has Code Fix*: Is there an automatic fix possible?
-- *How To Fix*: Optional field that can describe the steps needed on how to fix the issue.
-- *Example Code*: Optional field that can describe how the correct syntax would be.
-- *Details*: Optional field that can give extra information regarding the error.
+- **Category**: Top-level tags fall under `Protocol`; child tags fall under their owning category (`Param`, `QAction`, `Group`, `Trigger`, `Action`, `Timer`, `HTTP`, `Pair`, `Command`, `Response`, `Ports`, `Relation`, `Topology`, `Chain`, `ParameterGroup`, `ExportRule`, `TreeControl`, `PortSettings`).
+- **Namespace**: XML hierarchy path to the tag/attribute (e.g., `Protocol.Params.Param.Description`). Create a namespace via **Add new Namespace...** only if none exists yet.
+- **Check Name**: `Check<X>Tag`, `Check<X>Attribute`, `Check<Scenario>`, or `CSharp<Scenario>`.
+- **Error Message Name**: PascalCase method name generated on `Error` / `ErrorCompare` (append `_Sub` for sub-result-only errors).
+- **Description & Description Parameters**: Use `{0}`, `{1}`, ... placeholders or select a reusable **DescriptionTemplate**. Left column = C# method parameter name (`camelCase`); right column = fixed value baked into the description (omitted from the C# signature).
+- **Source**: `Validator` (`IValidate`) or `MajorChangeChecker` (`ICompare`).
+- **Severity**:
+  - `Critical`: Critical system impact, completely prevents the connector from working, or required for administrative reasons.
+  - `Major`: Prevents part of the connector from working as expected (e.g., a specific feature will fail).
+  - `Minor`: Does not break functionality, but violates best-practice guidelines (e.g., performance, UX).
+  - `Warning`: Unused XML elements/attributes or informational cleanup with no runtime impact.
+  - `BubbleUp`: Container result whose effective severity equals the maximum severity of its `SubResults`.
+- **Certainty**: `Certain` (confirmed issue) or `Uncertain` (possible issue needing verification).
+- **Fix Impact**: Whether resolving the finding introduces a breaking change (`Breaking` or `NonBreaking`).
+- **Has Code Fix**: Whether `ICodeFix` implements an automatic fix.
+- **Documentation (`How To Fix`, `Example Code`, `Details`)**: Added directly in the generated Markdown file under `Documentation/checks/` (see below).
 
-After clicking *Add* it will add the error message to the list. If wanted, you can add other error messages or modify existing ones.
+When finished, click **Save** (updates `Protocol/ErrorMessages.xml`) and **Generate Code** (regenerates `Protocol/Error Messages/` and scaffolds any missing files in `Protocol/Tests/`, `ProtocolTests/`, and `Documentation/checks/`).
 
-When finished, click *Save* so that the changes are saved to the XML that holds all the error messages. Then click *Generate Code* on the left to start the generation of the C# files. This will generate the Error classes, the check file itself and the unit test files.
+### Option B: Using GitHub Copilot Agents & Skills
 
-## Prepare unit tests
+This repository ships Copilot instructions, modular skills (`.github/skills/`), and custom agents (`.github/agents/`):
 
-In the `ProtocolTests` project are all the unit tests for the Validator & MajorChangeChecker. You can find your check by following the namespace (Protocol > Params > ...).
+- **`@validator-check-developer`**: Orchestrates end-to-end check authoring across `Protocol/ErrorMessages.xml`, T4-parity `Protocol/Error Messages/**/*.cs` updates, `Documentation/checks/**/*.md`, check/codefix/compare/feature implementation, unit tests, and meta-test gates without requiring the Windows WPF GUI.
+- **`@validator-check-reviewer`**: Reviews working-tree changes or PRs against placement rules, T4 codegen parity, DataMiner domain edge cases (`RTDisplay`, `duplicateAs`, Read/Write pairs, DVE exports, internal PIDs), `ICodeFix` safety, and meta-test compliance.
 
-Remove all the \[Ignore\] tags and add the necessary error messages. You can have a look at other unit tests how it is done.
+---
 
-In the *Samples* folder you can add or modify the XML files to hold the scenario that should throw the error message.
+## Check Implementation Checklist
 
-## Start developing
+### 1. Prepare Unit Tests (`ProtocolTests`)
 
-In the `Protocol` project under the *Tests* folder you can find the same structure as ProtocolTests.
+Locate the check folder matching its namespace (`ProtocolTests/Protocol/.../<CheckName>/`):
 
-Uncomment the attribute and comment out the interfaces and methods that aren't needed:
+- Remove `[Ignore]` attributes from generated test methods once implemented.
+- Author `Samples/Validate/Valid/Valid.xml` covering edge cases that must **not** trigger false positives, plus `Samples/Validate/Invalid/<ErrorName>.xml` for each error message.
+- If `HasCodeFix` is true, add expected post-fix XML files under `Samples/Codefix/<ErrorName>.xml` and test methods in `CodeFix`.
+- If `ICompare` is implemented, add `<Case>_Old.xml` and `<Case>_New.xml` pairs under `Samples/Compare/Valid/` and `Samples/Compare/Invalid/`.
+- Delete any unused scaffolded `.xml` sample files (`RoslynUnitTests.CheckFiles` fails if orphan `.xml` files exist).
+- Ensure every sample `<Protocol>` root declares `xmlns="http://www.skyline.be/validatorProtocolUnitTest"`.
+- Use `Generic.FullValidate` (instead of `Generic.Validate`) when testing checks that emit or depend on `CrossData` (such as `CheckRTDisplayTag` / `RTDisplayExpected`).
 
-- IValidate - Validate(): Validator check
-- ICodeFix - Fix(): If 'Has Code Fix' is true
-- ICompare - Compare(): Major Change check
+### 2. Implement the Check (`Protocol/Tests`)
 
-## Create pull request
+Locate the check class (`Protocol/Tests/<NamespacePath>/<CheckName>.cs`):
 
-When finished, create a pull request so that we can review and merge your code.
+- Uncomment `[Test(CheckId.<CheckName>, Category.<Cat>)]` (add `TestOrder.Post1` only when intentionally consuming `CrossData` written in earlier passes).
+- Remove unused interfaces and commented stubs (`IValidate`, `ICodeFix`, `ICompare`).
+- Keep the check class **stateless**: never add instance/static fields (other than `const` and `Regex`) or properties. Put state and helper methods inside `internal class ValidateHelper : ValidateHelperBase` or `internal class QActionAnalyzer : QActionAnalyzerBase` in the **same** `.cs` file.
+- Guard against missing XML sections (`NoProtocol.xml`, `NoSubChildren.xml`) using `context.Each*WithValidId()` or null-conditional checks.
+- Verify DataMiner domain edge cases where applicable:
+  - `SLElement` / `RTDisplay` relevance (`param.IsInSLElement(...)`)
+  - Table `duplicateAs` handling (`returnBaseColumnsIfDuplicateAs: false`) and Write column resolution (`TryGetWrite`)
+  - Read/Write parameter pairs (`ParamHelper.IsValidParamAssociation`)
+  - Buttons, PageButtons, TitleBegin/TitleEnd, and internal PIDs (`ParamHelper.IsInternalPid`)
+  - Exported DVE protocol execution (`Validator.RunValidate` re-runs checks on `GetAllExportedProtocols()`)
+  - Cross-TFM compatibility (`net48` and `net10.0`, `ImplicitUsings=disable`, `Nullable=disable`)
 
-## Contributing to the validator documentation
+### 3. Update Check Documentation (`Documentation/checks`)
 
-To contribute to the validator docs, navigate to the Documentation folder and update the markdown file of the check.
-Note that you can provide links to the official DataMiner docs repo by using xref links as the xref folder contains a the xref map of DataMiner docs.
-For example if you want to add a link to e.g a tag in the Protocol schema, use the following xref instead of an http link:
-`[Params tag](xref:Protocol.Params)`.
+Edit the check's Markdown file at `Documentation/checks/{Source}/{NamespacePath}/{CheckName}/{Source}_{CategoryId}_{CheckId}_{ErrorId}.md`:
+
+- **Never delete or modify** the `<!-- DON'T TOUCH ME - I'M USED BY VALIDATOR DOC AUTO-GENERATION CODE -->` comment marker.
+- Uncomment `### Details` and/or `### Example code` to add clear guidance and valid XML/C# examples.
+- Link to DataMiner protocol schema documentation using `xref:` links resolved via `Documentation/xref/dataminerdocsxef.yml`, for example:
+  `[Params tag](xref:Protocol.Params)`
+
+---
+
+## Contributing a Feature Check (`Protocol.Features`)
+
+1. Create a class implementing `IFeatureCheck` under `Protocol.Features/Features/<DMVersion>/<FeatureName>.cs` decorated with `[MinDataMinerVersions("<main>", "<feature>")]` (and optional `[MaxDataMinerVersions(...)]`).
+2. Populate non-empty `Title`, `Description`, and `ReleaseNotes` IDs, and implement null-safe `CheckIfUsed(FeatureCheckContext)`.
+3. Add unit tests under `Protocol.FeaturesTests/Features/<DMVersion>/`.
+
+---
+
+## Local Verification Commands
+
+Run these commands from the repository root before opening a pull request:
+
+```powershell
+# 1. Build the full solution (required for ProtocolTests.SchemaGenerator & RoslynUnitTests)
+dotnet build Skyline.DataMiner.CICD.Validators.sln --configuration Release
+
+# 2. Run targeted unit tests for your check (fast iteration)
+dotnet test ProtocolTests/ProtocolTests.csproj --framework net10.0 --configuration Release --no-build --filter "FullyQualifiedName~ProtocolTests.<NamespacePath>.<CheckName>"
+
+# 3. Run ProtocolTests meta-tests (structure, basics, statelessness, Roslyn, files, XSD)
+dotnet test ProtocolTests/ProtocolTests.csproj --framework net10.0 --configuration Release --no-build --filter "FullyQualifiedName~ProtocolTests.CheckTests|FullyQualifiedName~ProtocolTests.BasicChecks|FullyQualifiedName~ProtocolTests.RoslynUnitTests"
+
+# 4. Run Protocol.FeaturesTests and ValidatorErrorsToMarkdownTests
+dotnet test Protocol.FeaturesTests/Protocol.FeaturesTests.csproj --framework net10.0 --configuration Release --no-build
+dotnet test ValidatorErrorsToMarkdownTests/ValidatorErrorsToMarkdownTests.csproj --framework net10.0 --configuration Release --no-build
+
+# 5. Cross-TFM verification (required on Windows for net48 + QAction/Roslyn checks)
+dotnet test ProtocolTests/ProtocolTests.csproj --framework net48 --configuration Release --no-build --filter "FullyQualifiedName~ProtocolTests.<NamespacePath>.<CheckName>"
+
+# 6. Full test suite (matches CI pull_request.yml)
+dotnet test Skyline.DataMiner.CICD.Validators.sln --configuration Release --no-build
+```
+
+> **Note:** Building the solution in `Release` updates `schemaLocation` in `ProtocolTests/ValidatorUnitTestProtocols.g.xsd` to `bin\Release\...`. Revert that single-line diff before committing unless you intentionally updated `Skyline.DataMiner.XmlSchemas.Protocol`.
+
+### Verifying DocFX Generation Locally (Optional)
+
+```powershell
+dotnet build ./ValidatorErrorsToMarkdown/ValidatorErrorsToMarkdown.csproj --configuration Release -nodeReuse:false
+./ValidatorErrorsToMarkdown/bin/Release/net10.0/Skyline.DataMiner.CICD.Tools.ValidatorErrorsToMarkdown --inputFilePath ./Protocol/ErrorMessages.xml --outputDirectoryPath ./Documentation/checks
+docfx build ./Documentation/docfx.json --warningsAsErrors
+```
+
+*(Restore any generated changes in `Documentation/checks/` afterward if you only wanted to test DocFX locally — the `Docs` workflow generates and deploys those tables on `main`.)*
+
