@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest" unknownAttr="1">
+	<Params>
+		<Param id="1" unknownParamAttr="2" />
+	</Params>
+</Protocol>

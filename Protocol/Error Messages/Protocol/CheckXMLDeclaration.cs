@@ -33,11 +33,57 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.CheckXMLDecl
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult MissingDeclaration(IValidate test, IReadable referenceNode, IReadable positionNode)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckXMLDeclaration,
+                ErrorId = ErrorIds.MissingDeclaration,
+                FullId = "1.18.2",
+                Category = Category.Protocol,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Missing XML declaration.",
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult MissingEncoding(IValidate test, IReadable referenceNode, IReadable positionNode)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckXMLDeclaration,
+                ErrorId = ErrorIds.MissingEncoding,
+                FullId = "1.18.3",
+                Category = Category.Protocol,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Missing 'encoding' attribute in XML declaration.",
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint InvalidDeclaration = 1;
+        public const uint MissingDeclaration = 2;
+        public const uint MissingEncoding = 3;
     }
 
     /// <summary>

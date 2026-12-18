@@ -3,6 +3,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.CheckXMLDecl
     using System;
     using System.Collections.Generic;
 
+    using Skyline.DataMiner.CICD.Parsers.Common.XmlEdit;
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common;
@@ -16,16 +17,28 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.CheckXMLDecl
         {
             List<IValidationResult> results = new List<IValidationResult>();
 
-            string encoding = context.Document.Declaration?.Encoding;
+            if (context?.Document == null || context.ProtocolModel?.Protocol == null || context.ProtocolModel.IsExportedProtocolModel)
+            {
+                return results;
+            }
+
+            var protocol = context.ProtocolModel.Protocol;
+            var declaration = context.Document.Declaration;
+            if (declaration == null)
+            {
+                results.Add(Error.MissingDeclaration(this, protocol, protocol));
+                return results;
+            }
+
+            string encoding = declaration.Encoding;
             if (encoding == null)
             {
-                // No encoding == OK (default is UTF-8)
+                results.Add(Error.MissingEncoding(this, protocol, protocol));
                 return results;
             }
 
             if (!String.Equals(encoding, "UTF-8", StringComparison.OrdinalIgnoreCase))
             {
-                var protocol = context.ProtocolModel.Protocol;
                 results.Add(Error.InvalidDeclaration(this, protocol, protocol, encoding, "UTF-8"));
             }
 
@@ -36,15 +49,41 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.CheckXMLDecl
         {
             CodeFixResult result = new CodeFixResult();
 
+            if (context?.Document == null)
+            {
+                result.Message = "XML document is null.";
+                return result;
+            }
+
             switch (context.Result.ErrorId)
             {
                 case ErrorIds.InvalidDeclaration:
+                case ErrorIds.MissingEncoding:
                     {
-                        // Change to UTF-8
                         var declaration = context.Document.Declaration;
                         if (declaration != null)
                         {
                             declaration.Encoding = "UTF-8";
+                            result.Success = true;
+                        }
+                        else
+                        {
+                            result.Message = "XML declaration is null.";
+                        }
+
+                        break;
+                    }
+
+                case ErrorIds.MissingDeclaration:
+                    {
+                        context.Document.Declaration = new XmlDeclaration("1.0")
+                        {
+                            Encoding = "utf-8",
+                        };
+
+                        if (context.Document.Children.Count >= 2 && !(context.Document.Children[1] is XmlText))
+                        {
+                            context.Document.Children.Insert(1, new XmlText(Environment.NewLine));
                         }
 
                         result.Success = true;

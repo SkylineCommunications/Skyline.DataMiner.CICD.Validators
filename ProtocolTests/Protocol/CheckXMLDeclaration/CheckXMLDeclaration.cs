@@ -34,38 +34,12 @@ namespace ProtocolTests.Protocol.CheckXMLDeclaration
         }
 
         [TestMethod]
-        public void Protocol_CheckXMLDeclaration_ValidNoDeclaration()
+        public void Protocol_CheckXMLDeclaration_ValidUppercaseUtf8Declaration()
         {
             Generic.ValidateData data = new Generic.ValidateData
             {
                 TestType = Generic.TestType.Valid,
-                FileName = "ValidNoDeclaration.xml",
-                ExpectedResults = new List<IValidationResult>()
-            };
-
-            Generic.Validate(test, data);
-        }
-
-        [TestMethod]
-        public void Protocol_CheckXMLDeclaration_ValidNoDeclaration2()
-        {
-            Generic.ValidateData data = new Generic.ValidateData
-            {
-                TestType = Generic.TestType.Valid,
-                FileName = "Valid.xml",
-                ExpectedResults = new List<IValidationResult>()
-            };
-
-            Generic.Validate(test, data);
-        }
-
-        [TestMethod]
-        public void Protocol_CheckXMLDeclaration_ValidDeclarationWithoutEncoding()
-        {
-            Generic.ValidateData data = new Generic.ValidateData
-            {
-                TestType = Generic.TestType.Valid,
-                FileName = "ValidDeclarationWithoutEncoding.xml",
+                FileName = "ValidUppercaseUtf8Declaration.xml",
                 ExpectedResults = new List<IValidationResult>()
             };
 
@@ -92,6 +66,54 @@ namespace ProtocolTests.Protocol.CheckXMLDeclaration
             Generic.Validate(test, data);
         }
 
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingDeclaration()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "ValidNoDeclaration",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MissingDeclaration(null, null, null),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingDeclaration2()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "Valid",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MissingDeclaration(null, null, null),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingEncoding()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "ValidDeclarationWithoutEncoding",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MissingEncoding(null, null, null),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
         #endregion
     }
 
@@ -106,6 +128,39 @@ namespace ProtocolTests.Protocol.CheckXMLDeclaration
             Generic.FixData data = new Generic.FixData
             {
                 FileNameBase = "InvalidDeclaration",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingDeclaration()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "ValidNoDeclaration",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingDeclaration2()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "Valid",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingEncoding()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "ValidDeclarationWithoutEncoding",
             };
 
             Generic.Fix(codeFix, data);
@@ -132,6 +187,54 @@ namespace ProtocolTests.Protocol.CheckXMLDeclaration
                 FixImpact = FixImpact.NonBreaking,
                 GroupDescription = String.Empty,
                 Description = "Invalid XML encoding '1'. Possible values '2'.",
+                HasCodeFix = true
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingDeclaration()
+        {
+            // Create ErrorMessage
+            var message = Error.MissingDeclaration(null, null, null);
+
+            var expected = new ValidationResult
+            {
+                ErrorId = 2,
+                FullId = "1.18.2",
+                Category = Category.Protocol,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = String.Empty,
+                Description = "Missing XML declaration.",
+                HasCodeFix = true
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckXMLDeclaration_MissingEncoding()
+        {
+            // Create ErrorMessage
+            var message = Error.MissingEncoding(null, null, null);
+
+            var expected = new ValidationResult
+            {
+                ErrorId = 3,
+                FullId = "1.18.3",
+                Category = Category.Protocol,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = String.Empty,
+                Description = "Missing 'encoding' attribute in XML declaration.",
                 HasCodeFix = true
             };
 

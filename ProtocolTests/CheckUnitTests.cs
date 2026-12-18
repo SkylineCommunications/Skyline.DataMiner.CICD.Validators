@@ -1416,6 +1416,15 @@
                 @"Protocol\Type\CheckTypeTag\Samples\Validate\Valid\Valid_OtherSyntax.xml",
                 @"Protocol\QActions\QAction\CSharpCoreInterAppBrokerSupport\Samples\Validate\Invalid\InvalidInterAppReplyLogic\protocol.xml",
                 @"Protocol\QActions\QAction\CSharpCoreInterAppBrokerSupport\Samples\Validate\Valid\Valid\protocol.xml",
+                @"Protocol\CheckXmlWellFormedness\Samples\Validate\Invalid\NotWellFormed.xml",
+                @"Protocol\CheckXmlWellFormedness\Samples\Validate\Invalid\DtdProhibited.xml",
+                @"Protocol\CheckXmlWellFormedness\Samples\Validate\Invalid\UnescapedAmpersand.xml",
+                @"Protocol\CheckXmlSchema\Samples\Validate\Valid\Valid_NoXmlns.xml",
+                @"Protocol\CheckXmlSchema\Samples\Validate\Valid\Valid_ProtocolNamespace.xml",
+                @"Protocol\CheckXmlSchema\Samples\Validate\Valid\Valid_Deduplicated.xml",
+                @"Protocol\CheckXmlSchema\Samples\Validate\Valid\Valid_NotWellFormed.xml",
+                @"Protocol\CheckXmlSchema\Samples\Validate\Invalid\UnknownElement.xml",
+                @"Protocol\CheckXmlSchema\Samples\Validate\Invalid\UnknownAttribute.xml",
             };
 
             const string NAMESPACE = "http://www.skyline.be/validatorProtocolUnitTest";

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckXmlSchema_Valid</Name>
+	<Version>1.0.0.1</Version>
+	<Type>virtual</Type>
+
+	<Params>
+		<Param id="1" trending="false">
+			<Name>SampleRead</Name>
+			<Description>Sample Read</Description>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1000">
+			<Name>SampleTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1001">
+			<Name>SampleColumn</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" name="Run" encoding="csharp" triggers="1">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+	<Groups>
+		<Group id="1">
+			<Name>SampleGroup</Name>
+			<Type>poll</Type>
+			<Content>
+				<Param>1</Param>
+			</Content>
+		</Group>
+	</Groups>
+
+	<Timers>
+		<Timer id="1">
+			<Name>SampleTimer</Name>
+			<Time>10000</Time>
+			<Interval>75</Interval>
+			<Content>
+				<Group>1</Group>
+			</Content>
+		</Timer>
+	</Timers>
+</Protocol>

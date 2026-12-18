@@ -1937,6 +1937,32 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>True</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>MissingDeclaration</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing XML declaration.</Format>
+									<InputParameters />
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>MissingEncoding</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing 'encoding' attribute in XML declaration.</Format>
+									<InputParameters />
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="21">
@@ -2835,6 +2861,97 @@
 									</InputParameters>
 								</Description>
 								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
+					<Check id="32">
+						<Name namespace="Protocol">CheckXmlWellFormedness</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>NotWellFormed</Name>
+								<GroupDescription />
+								<Description>
+									<Format>XML is not well-formed (line {0}, position {1}): {2}</Format>
+									<InputParameters>
+										<InputParameter id="0">lineNumber</InputParameter>
+										<InputParameter id="1">linePosition</InputParameter>
+										<InputParameter id="2">xmlErrorMessage</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
+					<Check id="33">
+						<Name namespace="Protocol">CheckXmlSchema</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>UnknownElement</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Unknown XML element '{0}' in '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">elementName</InputParameter>
+										<InputParameter id="1">parentPath</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>UnknownAttribute</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Unknown XML attribute '{0}' in '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">attributeName</InputParameter>
+										<InputParameter id="1">elementPath</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>DuplicateElement</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Duplicate XML element '{0}' in '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">elementName</InputParameter>
+										<InputParameter id="1">parentPath</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="4">
+								<Name>InvalidSchemaValue</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Invalid XML schema value in '{0}'. {1}</Format>
+									<InputParameters>
+										<InputParameter id="0">target</InputParameter>
+										<InputParameter id="1">schemaError</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
 								<Certainty>Certain</Certainty>
 								<Source>Validator</Source>
 								<FixImpact>NonBreaking</FixImpact>
