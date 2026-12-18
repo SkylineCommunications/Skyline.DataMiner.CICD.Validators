@@ -1,0 +1,23 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+    <Name>Valid XML Only</Name>
+    <Version>1.0.0.1</Version>
+    <Params>
+        <Param id="1">
+            <Name>dummy</Name>
+            <Description>dummy</Description>
+            <Type>dummy</Type>
+        </Param>
+    </Params>
+    <QActions>
+        <QAction id="1" name="QAction 1" encoding="csharp">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+    </QActions>
+</Protocol>

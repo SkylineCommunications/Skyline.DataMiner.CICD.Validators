@@ -1,0 +1,9 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+    <Name>Missing QAction Project</Name>
+    <Version>1.0.0.1</Version>
+    <QActions>
+        <QAction id="1" name="Project 1" encoding="csharp" />
+        <QAction id="2" name="Missing Explicit CSharp" encoding="csharp" />
+        <QAction id="3" name="Missing Default CSharp" />
+    </QActions>
+</Protocol>

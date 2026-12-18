@@ -1,0 +1,63 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+    <Name>TestProtocol</Name>
+    <Version>1.0.0.1</Version>
+    <Params>
+        <Param id="1">
+            <Name>dummy</Name>
+            <Description>dummy</Description>
+            <Type>dummy</Type>
+        </Param>
+    </Params>
+    <QActions>
+        <QAction id="1" name="First" encoding="csharp" dllImport="[ProtocolName].[ProtocolVersion].QAction.2.dll;[ProtocolName].[ProtocolVersion].CustomDll.dll">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="2" name="Second" encoding="csharp" dllImport="TestProtocol.1.0.0.1.QAction.4.dll">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="3" name="Third" encoding="csharp" options="precompile;dllname=CustomDll">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="4" name="Fourth" encoding="csharp" dllImport="[ProtocolName].[ProtocolVersion].QAction_5.dll;TestProtocol.1.0.0.1.CustomFive.dll">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="5" name="Fifth" encoding="csharp" options="dllname=CustomFive">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+    </QActions>
+</Protocol>

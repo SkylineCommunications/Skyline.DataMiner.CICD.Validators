@@ -29,12 +29,24 @@
             // Opening the solution.
             Solution solution = workspace.OpenSolutionAsync(solutionPath).Result;
 
-            ProtocolSolution protocolSolution = ProtocolSolution.Load(solutionPath);
-            ProtocolModel protocolModel = new ProtocolModel(protocolSolution.ProtocolDocument);
+            XmlDocument protocolDocument;
+            string protocolXmlPath = Path.Combine(Path.GetDirectoryName(solutionPath), "protocol.xml");
+            if (File.Exists(protocolXmlPath))
+            {
+                string protocolCode = File.ReadAllText(protocolXmlPath);
+                protocolDocument = new Parser(protocolCode).Document;
+            }
+            else
+            {
+                ProtocolSolution protocolSolution = ProtocolSolution.Load(solutionPath);
+                protocolDocument = protocolSolution.ProtocolDocument;
+            }
+
+            ProtocolModel protocolModel = new ProtocolModel(protocolDocument);
 
             QActionCompilationModel qActionCompilationModel = new QActionCompilationModel(protocolModel, solution);
 
-            return new ProtocolInputData(protocolModel, protocolSolution.ProtocolDocument, qActionCompilationModel);
+            return new ProtocolInputData(protocolModel, protocolDocument, qActionCompilationModel);
         }
 
         public static ProtocolInputData GetProtocolInputDataFromXml(string xmlCode)

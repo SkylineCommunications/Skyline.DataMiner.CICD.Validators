@@ -1,0 +1,7 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+    <Name>Unlinked QAction Project</Name>
+    <Version>1.0.0.1</Version>
+    <QActions>
+        <QAction id="1" name="Project 1" encoding="csharp" />
+    </QActions>
+</Protocol>

@@ -1,0 +1,63 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+    <Name>MyProtocol</Name>
+    <Version>1.0.0.1</Version>
+    <Params>
+        <Param id="1">
+            <Name>dummy</Name>
+            <Description>dummy</Description>
+            <Type>dummy</Type>
+        </Param>
+    </Params>
+    <QActions>
+        <QAction id="10" name="HigherIdAppearsFirst" encoding="csharp" options="precompile">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="1" name="SharedCustomDll" encoding="csharp" options="precompile;dllname=SharedLib">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="5" name="Consumer" encoding="csharp" dllImport="[ProtocolName].[ProtocolVersion].QAction.10.dll;[ProtocolName].[ProtocolVersion].SharedLib.dll;MyProtocol.1.0.0.1.QAction.1.dll;Newtonsoft.Json.dll">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="20" name="** Auto-generated Class Library **" encoding="csharp">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+        <QAction id="30" name="NonExistingTarget" encoding="csharp" dllImport="[ProtocolName].[ProtocolVersion].QAction.999.dll">
+            <![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
+    {
+    }
+}]]>
+        </QAction>
+    </QActions>
+</Protocol>
