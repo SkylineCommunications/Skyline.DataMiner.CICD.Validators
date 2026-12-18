@@ -99,6 +99,28 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult StaticEntryPointWithStaticMembers(IValidate test, IReadable referenceNode, IReadable positionNode, string entryPointClass, string memberName, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CSharpCheckEntryPoints,
+                ErrorId = ErrorIds.StaticEntryPointWithStaticMembers,
+                FullId = "3.12.5",
+                Category = Category.QAction,
+                Severity = Severity.Major,
+                Certainty = Certainty.Uncertain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Static entry point class '{0}' contains static member '{1}' which is not safe across SLScripting processes or Swarming. QAction ID '{2}'.", entryPointClass, memberName, qactionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
@@ -107,6 +129,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
         public const uint UnexpectedAccessModifierForEntryPointMethod = 2;
         public const uint UnexpectedAccessModifierForEntryPointClass = 3;
         public const uint UnexpectedArg0TypeForEntryPointMethod = 4;
+        public const uint StaticEntryPointWithStaticMembers = 5;
     }
 
     /// <summary>

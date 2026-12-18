@@ -146,6 +146,54 @@ internal class ExtraRandomClass
 	}
 }]]>
         </QAction>
+
+		<QAction id="2000" name="StaticEntryPoint_ExemptMembers" encoding="csharp" entryPoint="StaticEntry.Run;NonStaticEntry.Run" triggers="1;2">
+			<![CDATA[using System;
+using System.Text.RegularExpressions;
+
+using Skyline.DataMiner.Scripting;
+
+public enum SampleMode
+{
+	Auto = 0,
+	Manual = 1,
+}
+
+public static class StaticEntry
+{
+	public const int ConstInt = 5;
+	private const string ConstString = "abc";
+	private static readonly int ReadonlyInt = 10;
+	private static readonly string ReadonlyString = "hello";
+	private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(30);
+	private static readonly Regex Pattern = new Regex(".*");
+	private static readonly int? NullableInt = 1;
+	private static readonly SampleMode Mode = SampleMode.Auto;
+
+	public static string GetterOnlyProp { get; } = "val";
+	public static int ExpressionProp => 42;
+	public static SampleMode EnumProp => SampleMode.Manual;
+
+	public static void Run(SLProtocol protocol)
+	{
+	}
+
+	private class NestedHelper
+	{
+		private static int _nestedStatic;
+	}
+}
+
+public class NonStaticEntry
+{
+	private static int _counter;
+
+	public static void Run(SLProtocol protocol)
+	{
+		_counter++;
+	}
+}]]>
+		</QAction>
 	</QActions>
 
 </Protocol>

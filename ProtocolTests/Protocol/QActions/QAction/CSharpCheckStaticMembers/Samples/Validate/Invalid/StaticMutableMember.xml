@@ -1,0 +1,75 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckStaticMembers_StaticMutableMember</Name>
+	<Version>1.0.0.1</Version>
+
+	<QActions>
+		<QAction id="1" name="PreCompile_MutableStaticMembers" encoding="csharp" options="precompile">
+			<![CDATA[using System.Collections.Generic;
+using System.Text;
+
+namespace System.Collections.Immutable
+{
+	public sealed class ImmutableArray<T>
+	{
+	}
+}
+
+public static class SharedState
+{
+	public static int Counter;
+	public static string LastMessage = "";
+	public static readonly List<int> Items = new List<int>();
+	public static readonly int[] Numbers = new int[3];
+	public static readonly object SyncLock = new object();
+	public static readonly StringBuilder Builder = new StringBuilder();
+	public static readonly System.Collections.Immutable.ImmutableArray<List<int>> MutableImmutableArray = new System.Collections.Immutable.ImmutableArray<List<int>>();
+
+	public static int MutableProp { get; set; }
+	public static string PrivateSetProp { get; private set; }
+	public static Dictionary<string, int> DictProp { get; } = new Dictionary<string, int>();
+}]]>
+		</QAction>
+
+		<QAction id="10" name="NonStaticEntryPoint_AndHelperClass" encoding="csharp" triggers="1">
+			<![CDATA[using System.Collections.Concurrent;
+
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	private static int _a, _b;
+	private static readonly ConcurrentDictionary<string, string> _cache = new ConcurrentDictionary<string, string>();
+	public static bool IsInitialized { get; set; }
+
+	public static void Run(SLProtocol protocol)
+	{
+	}
+}
+
+internal static class Helper
+{
+	public static int HelperCount;
+}]]>
+		</QAction>
+
+		<QAction id="20" name="StaticEntryPoint_NestedClass" encoding="csharp" triggers="2">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+	// Handled by 3.12.5, skipped by 3.50.2
+	public static int IgnoredByCheck50;
+
+	public static void Run(SLProtocol protocol)
+	{
+	}
+
+	private class InnerHelper
+	{
+		public static int InnerCount;
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>

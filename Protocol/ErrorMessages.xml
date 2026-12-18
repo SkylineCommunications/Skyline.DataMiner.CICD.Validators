@@ -9731,6 +9731,23 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="5">
+								<Name>StaticEntryPointWithStaticMembers</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Static entry point class '{0}' contains static member '{1}' which is not safe across SLScripting processes or Swarming. QAction ID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">entryPointClass</InputParameter>
+										<InputParameter id="1">memberName</InputParameter>
+										<InputParameter id="2">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Uncertain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="13">
@@ -11200,6 +11217,45 @@
 								</Description>
 								<Severity>Critical</Severity>
 								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
+					<Check id="50">
+						<Name namespace="Protocol.QActions.QAction">CSharpCheckStaticMembers</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>StaticSLProtocol</Name>
+								<GroupDescription />
+								<Description>
+									<Format>SLProtocol member '{0}' in class '{1}' should never be stored in a static field or property. QAction ID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">memberName</InputParameter>
+										<InputParameter id="1">className</InputParameter>
+										<InputParameter id="2">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>StaticMutableMember</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Static member '{0}' in class '{1}' stores mutable or shared state which is not safe across SLScripting processes or Swarming. QAction ID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">memberName</InputParameter>
+										<InputParameter id="1">className</InputParameter>
+										<InputParameter id="2">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Uncertain</Certainty>
 								<Source>Validator</Source>
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
