@@ -1,0 +1,48 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckRowAttribute_InvalidRowOnStandaloneTrigger</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<Param id="1">
+			<Name>StandaloneRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2">
+			<Name>StandaloneWrite</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="3">
+			<Name>StandaloneReadBit</Name>
+			<Type>read bit</Type>
+		</Param>
+		<Param id="100">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="101" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="101">
+			<Name>ColumnRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="200">
+			<Name>MyMatrix</Name>
+			<Type>array</Type>
+			<Measurement>
+				<Type>matrix</Type>
+			</Measurement>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" triggers="1" row="true" />
+		<QAction id="2" triggers="2" row="true" />
+		<QAction id="3" triggers="3" row="true" />
+		<QAction id="4" triggers="1;101" row="true" />
+		<QAction id="5" triggers="1;2" row="true" />
+		<QAction id="6" triggers="1;1" row="true" />
+		<QAction id="7" triggers="200" row="true" />
+	</QActions>
+
+</Protocol>

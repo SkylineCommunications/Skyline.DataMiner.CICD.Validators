@@ -1,0 +1,46 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckTriggersAttribute_ExcessiveAttributeOnTimer</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<Param id="1">
+			<Name>MyParam</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2">
+			<Name>MyParam2</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" triggers="1" row="true" />
+		<QAction id="2" triggers="1;2" />
+		<QAction id="3" triggers="" />
+	</QActions>
+
+	<Groups>
+		<Group id="100" />
+		<Group id="101" />
+		<Group id="102" />
+	</Groups>
+
+	<Timers>
+		<Timer id="1" options="qaction:1">
+			<Content>
+				<Group>100</Group>
+			</Content>
+		</Timer>
+		<Timer id="2" options="qactionBefore:2">
+			<Content>
+				<Group>101</Group>
+			</Content>
+		</Timer>
+		<Timer id="3" options="qactionAfter:3">
+			<Content>
+				<Group>102</Group>
+			</Content>
+		</Timer>
+	</Timers>
+
+</Protocol>

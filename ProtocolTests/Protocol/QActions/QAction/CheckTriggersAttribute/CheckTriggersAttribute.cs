@@ -2,10 +2,13 @@ namespace ProtocolTests.Protocol.QActions.QAction.CheckTriggersAttribute
 {
     using System.Collections.Generic;
 
+    using FluentAssertions;
+
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Extensions;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAction.CheckTriggersAttribute;
@@ -60,6 +63,41 @@ namespace ProtocolTests.Protocol.QActions.QAction.CheckTriggersAttribute
                 ExpectedResults = new List<IValidationResult>
                 {
                     Error.EmptyAttribute(null, null, null, "1")
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void QAction_CheckTriggersAttribute_ExcessiveAttributeOnPrecompile()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "ExcessiveAttributeOnPrecompile",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.ExcessiveAttributeOnPrecompile(null, null, null, "1"),
+                    Error.ExcessiveAttributeOnPrecompile(null, null, null, "2")
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void QAction_CheckTriggersAttribute_ExcessiveAttributeOnTimer()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "ExcessiveAttributeOnTimer",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.ExcessiveAttributeOnTimer(null, null, null, "1"),
+                    Error.ExcessiveAttributeOnTimer(null, null, null, "2"),
+                    Error.ExcessiveAttributeOnTimer(null, null, null, "3")
                 }
             };
 
@@ -147,6 +185,34 @@ namespace ProtocolTests.Protocol.QActions.QAction.CheckTriggersAttribute
     }
 
     [TestClass]
+    public class CodeFix
+    {
+        private readonly ICodeFix check = new CheckTriggersAttribute();
+
+        [TestMethod]
+        public void QAction_CheckTriggersAttribute_ExcessiveAttributeOnPrecompile()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "ExcessiveAttributeOnPrecompile",
+            };
+
+            Generic.Fix(check, data);
+        }
+
+        [TestMethod]
+        public void QAction_CheckTriggersAttribute_ExcessiveAttributeOnTimer()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "ExcessiveAttributeOnTimer",
+            };
+
+            Generic.Fix(check, data);
+        }
+    }
+
+    [TestClass]
     public class ErrorMessages
     {
         [TestMethod]
@@ -171,6 +237,46 @@ namespace ProtocolTests.Protocol.QActions.QAction.CheckTriggersAttribute
 
             // Assert
             Assert.AreEqual(description, message.Description);
+        }
+
+        [TestMethod]
+        public void QAction_CheckTriggersAttribute_ExcessiveAttributeOnPrecompile()
+        {
+            // Create ErrorMessage
+            var message = Error.ExcessiveAttributeOnPrecompile(null, null, null, "qactionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Excessive attribute 'triggers' in QAction 'qactionId' with 'options' containing 'precompile'.",
+                HasCodeFix = true,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void QAction_CheckTriggersAttribute_ExcessiveAttributeOnTimer()
+        {
+            // Create ErrorMessage
+            var message = Error.ExcessiveAttributeOnTimer(null, null, null, "qactionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Excessive attribute 'triggers' in QAction 'qactionId' triggered by a multi-threaded timer.",
+                HasCodeFix = true,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
         }
 
         [TestMethod]

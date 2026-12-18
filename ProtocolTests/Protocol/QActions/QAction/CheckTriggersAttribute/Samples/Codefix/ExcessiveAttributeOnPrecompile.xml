@@ -1,0 +1,17 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckTriggersAttribute_ExcessiveAttributeOnPrecompile</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<Param id="1">
+			<Name>MyParam</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" options="precompile" />
+		<QAction id="2" options="queued;precompile" />
+	</QActions>
+
+</Protocol>
