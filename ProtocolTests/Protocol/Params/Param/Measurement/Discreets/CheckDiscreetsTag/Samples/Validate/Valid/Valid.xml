@@ -15,5 +15,166 @@
 				</Discreets>
 			</Measurement>
 		</Param>
+
+		<!-- Valid Read / Write pair with extra read-only discreets and extra write-only discreet -->
+		<Param id="100">
+			<Name>Mode</Name>
+			<Description>Mode</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+					<Discreet>
+						<Display>N/A</Display>
+						<Value>-1</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Unknown</Display>
+						<Value>99</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="150">
+			<Name>Mode</Name>
+			<Description>Mode</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Reset</Display>
+						<Value>2</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Valid ReadBit / WriteBit pair -->
+		<Param id="200">
+			<Name>BitMode</Name>
+			<Description>Bit Mode</Description>
+			<Type>read bit</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Enabled</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="250">
+			<Name>BitMode</Name>
+			<Description>Bit Mode</Description>
+			<Type>write bit</Type>
+			<Measurement>
+				<Type>togglebutton</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Enabled</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Pagebutton ellipsis and whitespace difference excluded -->
+		<Param id="300">
+			<Name>PageAction</Name>
+			<Description>Page Action</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Settings</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="350">
+			<Name>PageAction</Name>
+			<Description>Page Action</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>pagebutton</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Settings...</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Dependent discreets with dependencyValues -->
+		<Param id="400">
+			<Name>DepControl</Name>
+			<Description>Dependency Control</Description>
+			<Type>read</Type>
+		</Param>
+		<Param id="401">
+			<Name>DependentMode</Name>
+			<Description>Dependent Mode</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets dependencyId="400">
+					<Discreet dependencyValues="1">
+						<Display>Mode A</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet dependencyValues="2">
+						<Display>Mode B</Display>
+						<Value>0</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="451">
+			<Name>DependentMode</Name>
+			<Description>Dependent Mode</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets dependencyId="400">
+					<Discreet dependencyValues="1">
+						<Display>Mode A</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet dependencyValues="2">
+						<Display>Mode B</Display>
+						<Value>0</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
 	</Params>
 </Protocol>

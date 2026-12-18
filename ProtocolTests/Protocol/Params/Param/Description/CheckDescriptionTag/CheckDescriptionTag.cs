@@ -2,10 +2,13 @@ namespace ProtocolTests.Protocol.Params.Param.Description.CheckDescriptionTag
 {
     using System.Collections.Generic;
 
+    using FluentAssertions;
+
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Extensions;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param.Description.CheckDescriptionTag;
@@ -107,6 +110,41 @@ namespace ProtocolTests.Protocol.Params.Param.Description.CheckDescriptionTag
             };
 
             Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MismatchingNames()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MismatchingNames",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MismatchingNames(null, null, null, "150", "PairWriteName", "100", "PairReadName", "Pair Status"),
+                    Error.MismatchingNames(null, null, null, "250", "BitWriteName", "200", "BitReadName", "Bit Status"),
+                    Error.MismatchingNames(null, null, null, "350", "WriteBitName", "300", "ReadBitWriteName", "Bit Control"),
+                    Error.MismatchingNames(null, null, null, "450", "ReverseOrderWrite", "400", "ReverseOrderRead", "Reverse Order"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MismatchingNames_Dve()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MismatchingNames_Dve",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MismatchingNames(null, null, null, "1052", "DveChildModeWrite", "1002", "DveChildModeRead", "Mode (DVE Child)"),
+                }
+            };
+
+            Generic.FullValidate(test, data);
         }
 
         [TestMethod]
@@ -247,6 +285,24 @@ namespace ProtocolTests.Protocol.Params.Param.Description.CheckDescriptionTag
     [TestClass]
     public class ErrorMessages
     {
+        [TestMethod]
+        public void Param_CheckDescriptionTag_MismatchingNames()
+        {
+            var message = Error.MismatchingNames(null, null, null, "150", "WriteName", "100", "ReadName", "Param Desc");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Minor,
+                Certainty = Certainty.Uncertain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Write Param '150' has Name 'WriteName' which differs from paired Param '100' Name 'ReadName'. Param Description 'Param Desc'.",
+                HasCodeFix = false,
+            };
+
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
         [TestMethod]
         public void Param_CheckDescriptionTag_MissingTableDescriptionAsSuffix()
         {

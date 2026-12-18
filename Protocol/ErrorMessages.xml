@@ -3238,6 +3238,25 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="12">
+								<Name>MismatchingDescriptions</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Write Param '{0}' has Description '{1}' which differs from paired Param '{2}' Description '{3}'. Param Name '{4}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">writePid</InputParameter>
+										<InputParameter id="1">writeDescription</InputParameter>
+										<InputParameter id="2">pairedPid</InputParameter>
+										<InputParameter id="3">pairedDescription</InputParameter>
+										<InputParameter id="4">paramName</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Uncertain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="4">
@@ -4102,6 +4121,25 @@
 								<Source>Validator</Source>
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="11">
+								<Name>MismatchingNames</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Write Param '{0}' has Name '{1}' which differs from paired Param '{2}' Name '{3}'. Param Description '{4}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">writePid</InputParameter>
+										<InputParameter id="1">writeName</InputParameter>
+										<InputParameter id="2">pairedPid</InputParameter>
+										<InputParameter id="3">pairedName</InputParameter>
+										<InputParameter id="4">paramDescription</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Uncertain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
@@ -7230,6 +7268,26 @@
 										<InputParameter id="0" value="Measurement/Discreets">tagName</InputParameter>
 										<InputParameter id="1">paramDisplayType</InputParameter>
 										<InputParameter id="2">pid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>MismatchingDiscreets</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Write Param '{0}' Discreet '{1}' (Value '{2}') does not match read Param '{3}' Discreet '{4}' (Value '{5}').</Format>
+									<InputParameters>
+										<InputParameter id="0">writePid</InputParameter>
+										<InputParameter id="1">writeDisplay</InputParameter>
+										<InputParameter id="2">writeValue</InputParameter>
+										<InputParameter id="3">readPid</InputParameter>
+										<InputParameter id="4">readDisplay</InputParameter>
+										<InputParameter id="5">readValue</InputParameter>
 									</InputParameters>
 								</Description>
 								<Severity>Major</Severity>

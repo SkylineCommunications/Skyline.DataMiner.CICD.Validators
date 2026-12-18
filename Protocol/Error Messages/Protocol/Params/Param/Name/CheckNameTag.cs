@@ -237,6 +237,28 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult MismatchingDescriptions(IValidate test, IReadable referenceNode, IReadable positionNode, string writePid, string writeDescription, string pairedPid, string pairedDescription, string paramName)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckNameTag,
+                ErrorId = ErrorIds.MismatchingDescriptions,
+                FullId = "2.2.12",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Uncertain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Write Param '{0}' has Description '{1}' which differs from paired Param '{2}' Description '{3}'. Param Name '{4}'.", writePid, writeDescription, pairedPid, pairedDescription, paramName),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorCompare
@@ -277,6 +299,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint LoggerTableColumnNameChanged = 9;
         public const uint RTDisplayExpectedOnContextMenu = 10;
         public const uint RTDisplayExpectedOnQActionFeedback = 11;
+        public const uint MismatchingDescriptions = 12;
     }
 
     /// <summary>

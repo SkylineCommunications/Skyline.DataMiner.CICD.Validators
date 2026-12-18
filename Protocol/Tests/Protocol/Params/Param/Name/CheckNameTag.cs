@@ -11,6 +11,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Attributes;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Extensions;
     using Skyline.DataMiner.CICD.Validators.Protocol.Generic;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Helpers;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
 
     [Test(CheckId.CheckNameTag, Category.Param)]
@@ -19,6 +20,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public List<IValidationResult> Validate(ValidatorContext context)
         {
             List<IValidationResult> results = new List<IValidationResult>();
+
+            ValidateHelper helper = new ValidateHelper(this, context, results);
 
             Dictionary<string, List<IParamsParam>> paramsPerNames = new Dictionary<string, List<IParamsParam>>(StringComparer.OrdinalIgnoreCase);
             foreach (IParamsParam param in context.EachParamWithValidId())
@@ -107,6 +110,11 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
                 if (ParamHelper.IsValidParamAssociation(sameNameParams))
                 {
+                    if (sameNameParams.Count == 2 && !context.ProtocolModel.IsExportedProtocolModel)
+                    {
+                        helper.ValidatePairedDescriptions(sameNameParams, paramName);
+                    }
+
                     continue;
                 }
 
@@ -199,6 +207,65 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
             }
 
             return results;
+        }
+    }
+
+    internal class ValidateHelper : ValidateHelperBase
+    {
+        public ValidateHelper(IValidate test, ValidatorContext context, List<IValidationResult> results)
+            : base(test, context, results)
+        {
+        }
+
+        public void ValidatePairedDescriptions(IList<IParamsParam> sameNameParams, string paramName)
+        {
+            if (sameNameParams == null || sameNameParams.Count != 2)
+            {
+                return;
+            }
+
+            IParamsParam param1 = sameNameParams[0];
+            IParamsParam param2 = sameNameParams[1];
+
+            IParamsParam writeParam = param1.IsWrite() ? param1 : param2;
+            IParamsParam pairedParam = ReferenceEquals(writeParam, param1) ? param2 : param1;
+
+            if (!pairedParam.IsInSLElement(context.ProtocolModel.RelationManager) ||
+                !writeParam.IsInSLElement(context.ProtocolModel.RelationManager))
+            {
+                return;
+            }
+
+            if (!RequiresDescription(pairedParam) || !RequiresDescription(writeParam))
+            {
+                return;
+            }
+
+            string pairedDescription = pairedParam.Description?.Value?.Trim();
+            string writeDescription = writeParam.Description?.Value?.Trim();
+
+            if (String.IsNullOrWhiteSpace(pairedDescription) || String.IsNullOrWhiteSpace(writeDescription))
+            {
+                return;
+            }
+
+            if (!String.Equals(writeDescription, pairedDescription, StringComparison.OrdinalIgnoreCase))
+            {
+                results.Add(Error.MismatchingDescriptions(
+                    test,
+                    writeParam,
+                    writeParam.Name,
+                    writeParam.Id?.RawValue,
+                    writeDescription,
+                    pairedParam.Id?.RawValue,
+                    pairedDescription,
+                    writeParam.Name?.Value ?? paramName));
+            }
+        }
+
+        private static bool RequiresDescription(IParamsParam param)
+        {
+            return !param.IsButton() && !param.IsPageButton() && !param.IsTitleEnd();
         }
     }
 }

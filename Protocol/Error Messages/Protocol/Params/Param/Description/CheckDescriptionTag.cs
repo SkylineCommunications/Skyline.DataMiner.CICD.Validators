@@ -187,6 +187,28 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult MismatchingNames(IValidate test, IReadable referenceNode, IReadable positionNode, string writePid, string writeName, string pairedPid, string pairedName, string paramDescription)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckDescriptionTag,
+                ErrorId = ErrorIds.MismatchingNames,
+                FullId = "2.14.11",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Uncertain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Write Param '{0}' has Name '{1}' which differs from paired Param '{2}' Name '{3}'. Param Description '{4}'.", writePid, writeName, pairedPid, pairedName, paramDescription),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorCompare
@@ -248,6 +270,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint WrongCasing = 8;
         public const uint MissingTableDescriptionAsSuffixes = 9;
         public const uint MissingTableDescriptionAsSuffix = 10;
+        public const uint MismatchingNames = 11;
     }
 
     /// <summary>
