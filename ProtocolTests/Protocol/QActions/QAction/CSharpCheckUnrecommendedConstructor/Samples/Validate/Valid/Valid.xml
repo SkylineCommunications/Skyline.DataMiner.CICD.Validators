@@ -40,5 +40,25 @@ public class QAction
 	}
 }]]>
 		</QAction>
+		<QAction id="3" name="ValidConstructor_CustomBinaryFormatter" encoding="csharp">
+			<![CDATA[using MyCustomNamespace;
+
+using Skyline.DataMiner.Scripting;
+
+namespace MyCustomNamespace
+{
+	public class BinaryFormatter
+	{
+	}
+}
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		var formatter = new BinaryFormatter();
+	}
+}]]>
+		</QAction>
 	</QActions>
 </Protocol>

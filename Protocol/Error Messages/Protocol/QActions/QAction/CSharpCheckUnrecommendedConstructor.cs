@@ -33,11 +33,34 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult UnrecommendedBinaryFormatterConstructor(IValidate test, IReadable referenceNode, IReadable positionNode, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CSharpCheckUnrecommendedConstructor,
+                ErrorId = ErrorIds.UnrecommendedBinaryFormatterConstructor,
+                FullId = "3.36.2",
+                Category = Category.QAction,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Constructor '{0}' ('{1}') is unrecommended. QAction ID '{2}'.", "BinaryFormatter", "System.Runtime.Serialization.Formatters.Binary", qactionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint UnrecommendedXmlSerializerConstructor = 1;
+        public const uint UnrecommendedBinaryFormatterConstructor = 2;
     }
 
     /// <summary>

@@ -59,6 +59,25 @@ namespace ProtocolTests.Protocol.QActions.QAction.CSharpCheckUnrecommendedConstr
             Generic.Validate(check, data);
         }
 
+        [TestMethod]
+        public void QAction_CSharpCheckUnrecommendedConstructor_UnrecommendedBinaryFormatterConstructor()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "UnrecommendedBinaryFormatterConstructor",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.UnrecommendedBinaryFormatterConstructor(null, null, null, "1"),
+                    Error.UnrecommendedBinaryFormatterConstructor(null, null, null, "2"),
+                    Error.UnrecommendedBinaryFormatterConstructor(null, null, null, "3"),
+                    Error.UnrecommendedBinaryFormatterConstructor(null, null, null, "4"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
         #endregion
     }
 
@@ -78,6 +97,26 @@ namespace ProtocolTests.Protocol.QActions.QAction.CSharpCheckUnrecommendedConstr
                 FixImpact = FixImpact.NonBreaking,
                 GroupDescription = "",
                 Description = "Constructor 'unrecommendedConstructor' ('constructorNamespace') is unrecommended. QAction ID 'qactionId'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void QAction_CSharpCheckUnrecommendedConstructor_UnrecommendedBinaryFormatterConstructor()
+        {
+            // Create ErrorMessage
+            var message = Error.UnrecommendedBinaryFormatterConstructor(null, null, null, "qactionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Constructor 'BinaryFormatter' ('System.Runtime.Serialization.Formatters.Binary') is unrecommended. QAction ID 'qactionId'.",
                 HasCodeFix = false,
             };
 

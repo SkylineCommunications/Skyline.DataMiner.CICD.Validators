@@ -1,5 +1,6 @@
 namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAction.CSharpCheckUnrecommendedConstructor
 {
+    using System;
     using System.Collections.Generic;
     using System.Text;
 
@@ -69,6 +70,31 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
         public override void CheckObjectCreation(ObjectCreationClass objectCreation)
         {
             CheckXmlSerializerConstructor(objectCreation);
+            CheckBinaryFormatterConstructor(objectCreation);
+        }
+
+        private void CheckBinaryFormatterConstructor(ObjectCreationClass objectCreation)
+        {
+            var symbol = RoslynHelper.GetSymbol(objectCreation.SyntaxNode.Type, semanticModel);
+            if (symbol == null || !String.Equals(symbol.Name, "BinaryFormatter", StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            bool isBinaryFormatter =
+                RoslynHelper.CheckIfCertainClass(symbol, semanticModel, solution, "mscorlib", "System.Runtime.Serialization.Formatters.Binary") ||
+                RoslynHelper.CheckIfCertainClass(symbol, semanticModel, solution, "System.Runtime.Serialization.Formatters", "System.Runtime.Serialization.Formatters.Binary") ||
+                RoslynHelper.CheckIfCertainClass(symbol, semanticModel, solution, "netstandard", "System.Runtime.Serialization.Formatters.Binary") ||
+                (symbol is INamedTypeSymbol namedType &&
+                 namedType.TypeKind != TypeKind.Error &&
+                 String.Equals(namedType.ContainingNamespace?.ToDisplayString(), "System.Runtime.Serialization.Formatters.Binary", StringComparison.Ordinal));
+
+            if (!isBinaryFormatter)
+            {
+                return;
+            }
+
+            results.Add(Error.UnrecommendedBinaryFormatterConstructor(test, qAction, qAction, qAction.Id.RawValue).WithCSharp(objectCreation));
         }
 
         private void CheckXmlSerializerConstructor(ObjectCreationClass objectCreation)

@@ -1,13 +1,83 @@
-﻿<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
-	
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+
 	<Params>
-		<Param id="1001"/>
+		<Param id="1001">
+			<Name>Password_Standalone</Name>
+			<Type>read</Type>
+			<Interprete>
+				<Type>string</Type>
+				<DefaultValue></DefaultValue>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type options="password">string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1002">
+			<Name>Password_HiddenRead</Name>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1003">
+			<Name>Password_HiddenRead</Name>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type options="password">string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1004">
+			<Name>Password_PairBoth</Name>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type options="fixed;password">string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1005">
+			<Name>Password_PairBoth</Name>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type options="password">string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1006">
+			<Name>Password_HiddenReadWriteRef</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1007">
+			<Name>Password_HiddenReadWriteRef</Name>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type options="password">string</Type>
+			</Measurement>
+		</Param>
 	</Params>
-	
+
 	<HTTP>
-		<Session id="1" name="Password Dynamic" password="1001">
+		<Session id="1" name="Password Standalone" password="1001">
 		</Session>
-		<Session id="2" name="Password Hard-coded" password="test">
+		<Session id="2" name="No Password Attribute">
+		</Session>
+		<Session id="3" name="Password Hidden Read With Masked Write" password="1002">
+		</Session>
+		<Session id="4" name="Password Both Masked" password="1004">
+		</Session>
+		<Session id="5" name="Password Masked Write With Hidden Read" password="1007">
 		</Session>
 	</HTTP>
 

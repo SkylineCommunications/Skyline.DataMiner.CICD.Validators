@@ -10898,6 +10898,22 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>UnrecommendedBinaryFormatterConstructor</Name>
+								<GroupDescription />
+								<Description templateId="100008">
+									<InputParameters>
+										<InputParameter id="0" value="BinaryFormatter">typeUnrecommendedConstructor</InputParameter>
+										<InputParameter id="1" value="System.Runtime.Serialization.Formatters.Binary">constructorNamespace</InputParameter>
+										<InputParameter id="2">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="37">
@@ -14251,6 +14267,54 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>HardcodedCredential</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Invalid value '{0}' in attribute 'password'. Expected a Param ID instead of a hardcoded or empty credential. HTTP Session ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">passwordValue</InputParameter>
+										<InputParameter id="1">sessionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>CredentialParamWithDefaultValue</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Param '{0}' referenced by 'password' attribute has a 'DefaultValue' tag. HTTP Session ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">paramId</InputParameter>
+										<InputParameter id="1">sessionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="4">
+								<Name>MissingPasswordOption</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing value 'password' in attribute 'Measurement/Type@options' for Param '{0}'. HTTP Session ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">paramId</InputParameter>
+										<InputParameter id="1">sessionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="5">
@@ -14271,6 +14335,38 @@
 									</InputParameters>
 								</Description>
 								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>HardcodedCredential</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Invalid value '{0}' in attribute 'userName'. Expected a Param ID instead of a hardcoded or empty credential. HTTP Session ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">userNameValue</InputParameter>
+										<InputParameter id="1">sessionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>CredentialParamWithDefaultValue</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Param '{0}' referenced by 'userName' attribute has a 'DefaultValue' tag. HTTP Session ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">paramId</InputParameter>
+										<InputParameter id="1">sessionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
 								<Certainty>Certain</Certainty>
 								<Source>Validator</Source>
 								<FixImpact>NonBreaking</FixImpact>
