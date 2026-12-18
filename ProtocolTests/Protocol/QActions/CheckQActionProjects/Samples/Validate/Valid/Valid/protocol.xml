@@ -1,0 +1,10 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+    <Name>Valid QAction Projects</Name>
+    <Version>1.0.0.1</Version>
+    <QActions>
+        <QAction id="1" name="Project 1" encoding="csharp" />
+        <QAction id="2" name="Project 2" />
+        <QAction id="3" name="JS QAction" encoding="jscript" />
+        <QAction id="999" name="** Auto-generated Class Library **" encoding="csharp" />
+    </QActions>
+</Protocol>

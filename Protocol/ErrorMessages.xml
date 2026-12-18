@@ -11206,6 +11206,77 @@
 							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
+					<Check id="47">
+						<Name namespace="Protocol.QActions">CheckQActionCompilationOrder</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>IncorrectPrecompileOrder</Name>
+								<GroupDescription />
+								<Description>
+									<Format>QAction '{0}' references QAction '{1}', which must appear before it in protocol.xml.</Format>
+									<InputParameters>
+										<InputParameter id="0">referringQActionId</InputParameter>
+										<InputParameter id="1">referencedQActionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>CircularQActionReference</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Circular reference detected between QActions: '{0}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">cyclePath</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
+					<Check id="48">
+						<Name namespace="Protocol.QActions">CheckQActionProjects</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>MissingQActionProject</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing QAction project in solution for QAction ID '{0}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>UnlinkedQActionProject</Name>
+								<GroupDescription />
+								<Description>
+									<Format>QAction project '{0}' is not linked to any QAction in protocol.xml.</Format>
+									<InputParameters>
+										<InputParameter id="0">projectName</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
 				</Checks>
 			</Category>
 			<Category id="4">
