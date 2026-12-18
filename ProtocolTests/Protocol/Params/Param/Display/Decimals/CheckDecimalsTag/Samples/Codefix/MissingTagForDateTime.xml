@@ -1,0 +1,38 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="1">
+			<Name>DateTimeMissingDecimals</Name>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>8</Decimals>
+			</Display>
+			<Measurement>
+				<Type options="datetime">number</Type>
+			</Measurement>
+		</Param>
+
+		<Param id="2">
+			<Name>DateMissingDisplay</Name>
+			<Type>read</Type>
+			<Display>
+				<Decimals>8</Decimals>
+			</Display>
+			<Measurement>
+				<Type options="date">number</Type>
+			</Measurement>
+		</Param>
+
+		<Param id="3">
+			<Name>DateTimeMinuteWriteMissingDecimals</Name>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>8</Decimals>
+			</Display>
+			<Measurement>
+				<Type options="datetime:minute">number</Type>
+			</Measurement>
+		</Param>
+	</Params>
+</Protocol>

@@ -209,6 +209,50 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult UnsupportedHeaderOptionOnDateTimeColumn(IValidate test, IReadable referenceNode, IReadable positionNode, string headerOption, string columnPid, string tablePid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckOptionsAttribute,
+                ErrorId = ErrorIds.UnsupportedHeaderOptionOnDateTimeColumn,
+                FullId = "2.38.10",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Unsupported header option '{0}' on DateTime column '{1}'. Table PID '{2}'.", headerOption, columnPid, tablePid),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult MissingDisableHeaderSumOnDateTimeColumn(IValidate test, IReadable referenceNode, IReadable positionNode, string columnPid, string tablePid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckOptionsAttribute,
+                ErrorId = ErrorIds.MissingDisableHeaderSumOnDateTimeColumn,
+                FullId = "2.38.11",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Missing 'disableHeaderSum' option in 'ColumnOption@options' for monitored DateTime column '{0}'. Table PID '{1}'.", columnPid, tablePid),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
@@ -222,6 +266,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint ForeignKeyColumnInvalidInterpreteType = 7;
         public const uint ForeignKeyColumnInvalidMeasurementType = 8;
         public const uint ForeignKeyColumnInvalidType = 9;
+        public const uint UnsupportedHeaderOptionOnDateTimeColumn = 10;
+        public const uint MissingDisableHeaderSumOnDateTimeColumn = 11;
     }
 
     /// <summary>
