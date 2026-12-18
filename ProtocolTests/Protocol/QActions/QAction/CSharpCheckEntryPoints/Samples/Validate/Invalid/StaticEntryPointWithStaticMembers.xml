@@ -1,0 +1,68 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckEntryPoints_StaticEntryPointWithStaticMembers</Name>
+	<Version>1.0.0.1</Version>
+
+	<QActions>
+		<QAction id="10" name="DefaultStaticClass_MutableStaticMembers" encoding="csharp" triggers="1">
+			<![CDATA[using System;
+using System.Collections.Generic;
+
+using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+	private const int ExemptConst = 1;
+	private static readonly string ExemptReadonlyString = "ok";
+	public static TimeSpan ExemptGetterProp { get; } = TimeSpan.Zero;
+
+	// Owned by 3.50.1 StaticSLProtocol, should not double-report as 3.12.5
+	private static SLProtocol _protocol;
+	public static SLProtocolExt ProtocolProp { get; }
+
+	private static int _counter;
+	private static readonly List<int> _items = new List<int>();
+	private static readonly object _lock = new object();
+
+	public static int MutableProp { get; set; }
+	public static string PrivateSetProp { get; private set; }
+	public static List<string> MutableGetterOnlyProp { get; } = new List<string>();
+
+	public static void Run(SLProtocol protocol)
+	{
+		_protocol = protocol;
+	}
+}]]>
+		</QAction>
+
+		<QAction id="20" name="CustomStaticClass_MultiDeclaratorAndInternalSetter" entryPoint="CustomEntry.Execute" encoding="csharp" triggers="2">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class CustomEntry
+{
+	private static int _a, _b;
+	public static bool Flag { get; internal set; }
+
+	public static void Execute(SLProtocol protocol)
+	{
+	}
+}]]>
+		</QAction>
+
+		<QAction id="30" name="PartialStaticClass" encoding="csharp" triggers="3">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public static partial class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+	}
+}
+
+public partial class QAction
+{
+	private static string _nonReadonly;
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>

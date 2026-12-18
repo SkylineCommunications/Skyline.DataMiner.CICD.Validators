@@ -1,0 +1,63 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckStaticMembers_StaticSLProtocol</Name>
+	<Version>1.0.0.1</Version>
+
+	<QActions>
+		<QAction id="1" name="PreCompile_StaticSLProtocol" encoding="csharp" options="precompile">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class PrecompiledHolder
+{
+	public static SLProtocol DirectField;
+	public static readonly SLProtocolExt ReadonlyExtField = null;
+
+	public static SLProtocol GetterOnlyProp { get; }
+	public static SLProtocolExt ExprProp => null;
+}]]>
+		</QAction>
+
+		<QAction id="10" name="StaticEntryPoint_StaticSLProtocol" encoding="csharp" triggers="1">
+			<![CDATA[using System.Collections.Generic;
+
+using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+	private static SLProtocol _entryPointProtocol;
+	private static readonly List<SLProtocol> _protocolList = new List<SLProtocol>();
+
+	public static void Run(SLProtocol protocol)
+	{
+		_entryPointProtocol = protocol;
+	}
+}]]>
+		</QAction>
+
+		<QAction id="20" name="NonStaticEntryPoint_WrappersAndNested" encoding="csharp" triggers="2">
+			<![CDATA[using System;
+using System.Collections.Concurrent;
+
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	private static SLProtocol[] _protocolArray;
+	private static readonly Lazy<SLProtocol> _lazyProtocol = null;
+	private static Tuple<int, SLProtocol> _protocolTuple;
+	private static (int Id, SLProtocol Protocol) _protocolValueTuple;
+
+	public static ConcurrentDictionary<int, SLProtocolExt> ProtocolMap { get; } = new ConcurrentDictionary<int, SLProtocolExt>();
+
+	public void Run(SLProtocol protocol)
+	{
+	}
+
+	private class NestedHelper
+	{
+		internal static SLProtocol NestedProtocol;
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>

@@ -17,6 +17,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
     using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Attributes;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Extensions;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Helpers;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
 
     [Test(CheckId.CSharpCheckEntryPoints, Category.QAction)]
@@ -47,6 +48,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
                 analyzer.CheckRemainingEntryPoints();
                 analyzer.CheckAccessModifiersEntryPoints();
                 analyzer.CheckArg0TypeEntryPoints();
+                analyzer.CheckStaticEntryPointMembers();
             }
 
             return results;
@@ -78,6 +80,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
         private readonly IDictionary<MethodClass, ClassClass> methodsNotPublic;
         private readonly IDictionary<MethodClass, ClassClass> protocolArguments;
         private readonly List<string> classOfEntrypoints;
+        private readonly List<(string EntryPointClass, string MemberName, SyntaxNode LocationNode)> staticMembersInStaticEntryPoint;
 
         public QActionAnalyzer(IValidate test, IQActionsQAction qAction, List<IValidationResult> results, IReadOnlyList<QActionEntryPoints.EntryPoint> entryPoints)
         {
@@ -90,6 +93,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
             protocolArguments = new Dictionary<MethodClass, ClassClass>();
             classesNotPublic = new List<ClassClass>();
             classOfEntrypoints = new List<string>();
+            staticMembersInStaticEntryPoint = new List<(string, string, SyntaxNode)>();
 
             foreach (var entryPoint in entryPoints)
             {
@@ -107,9 +111,16 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
 
         public override void CheckClass(ClassClass classClass)
         {
-            if (classOfEntrypoints.Contains(classClass.Name) && classClass.Access != AccessModifier.Public)
+            bool isEntryPointClass = classOfEntrypoints.Contains(classClass.Name);
+
+            if (isEntryPointClass && classClass.Access != AccessModifier.Public)
             {
                 classesNotPublic.Add(classClass);
+            }
+
+            if (isEntryPointClass && QActionStaticMemberHelper.IsStaticClass(classClass, semanticModel))
+            {
+                CollectStaticMembersInStaticEntryPoint(classClass);
             }
 
             foreach (var method in classClass.Methods)
@@ -175,9 +186,60 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
             }
         }
 
+        public void CheckStaticEntryPointMembers()
+        {
+            foreach ((string entryPointClass, string memberName, SyntaxNode locationNode) in staticMembersInStaticEntryPoint)
+            {
+                results.Add(Error.StaticEntryPointWithStaticMembers(test, qAction, qAction, entryPointClass, memberName, qAction.Id.RawValue).WithCSharp(locationNode));
+            }
+        }
+
         public void UpdateSemanticModel(SemanticModel semanticModel)
         {
             this.semanticModel = semanticModel;
+        }
+
+        private void CollectStaticMembersInStaticEntryPoint(ClassClass classClass)
+        {
+            foreach (FieldClass field in classClass.Fields)
+            {
+                foreach (var member in QActionStaticMemberHelper.GetStaticFieldMembers(field, semanticModel))
+                {
+                    // Let 3.50.1 (CSharpCheckStaticMembers.StaticSLProtocol) own SLProtocol members exclusively.
+                    if (QActionStaticMemberHelper.ContainsSLProtocolType(member.TypeSymbol, member.TypeSyntax))
+                    {
+                        continue;
+                    }
+
+                    if (member.IsReadOnly && QActionStaticMemberHelper.IsImmutableType(member.TypeSymbol))
+                    {
+                        continue;
+                    }
+
+                    staticMembersInStaticEntryPoint.Add((classClass.Name, member.MemberName, member.LocationNode));
+                }
+            }
+
+            foreach (PropertyClass property in classClass.Properties)
+            {
+                if (!QActionStaticMemberHelper.TryGetStaticPropertyMember(property, semanticModel, out ITypeSymbol typeSymbol, out bool isGetterOnly, out _, out _))
+                {
+                    continue;
+                }
+
+                // Let 3.50.1 (CSharpCheckStaticMembers.StaticSLProtocol) own SLProtocol members exclusively.
+                if (QActionStaticMemberHelper.ContainsSLProtocolType(typeSymbol, property.SyntaxNode.Type))
+                {
+                    continue;
+                }
+
+                if (isGetterOnly && QActionStaticMemberHelper.IsImmutableType(typeSymbol))
+                {
+                    continue;
+                }
+
+                staticMembersInStaticEntryPoint.Add((classClass.Name, property.Name, property.SyntaxNode));
+            }
         }
     }
 }

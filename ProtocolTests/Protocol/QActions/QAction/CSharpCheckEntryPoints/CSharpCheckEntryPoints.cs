@@ -155,6 +155,36 @@ namespace ProtocolTests.Protocol.QActions.QAction.CSharpCheckEntryPoints
             Generic.Validate(check, data);
         }
 
+        [TestMethod]
+        public void QAction_CSharpCheckEntryPoints_StaticEntryPointWithStaticMembers()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "StaticEntryPointWithStaticMembers",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    // QAction 10
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "_counter", "10"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "_items", "10"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "_lock", "10"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "MutableProp", "10"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "PrivateSetProp", "10"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "MutableGetterOnlyProp", "10"),
+
+                    // QAction 20
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "CustomEntry", "_a", "20"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "CustomEntry", "_b", "20"),
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "CustomEntry", "Flag", "20"),
+
+                    // QAction 30
+                    Error.StaticEntryPointWithStaticMembers(null, null, null, "QAction", "_nonReadonly", "30"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
         #endregion
     }
 
@@ -208,6 +238,30 @@ namespace ProtocolTests.Protocol.QActions.QAction.CSharpCheckEntryPoints
                 FixImpact = FixImpact.NonBreaking,
                 GroupDescription = "",
                 Description = "Entry point '1.2' not found in QAction. QAction ID 3.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void QAction_CSharpCheckEntryPoints_StaticEntryPointWithStaticMembers()
+        {
+            // Create ErrorMessage
+            var message = Error.StaticEntryPointWithStaticMembers(null, null, null, "1", "2", "3");
+
+            var expected = new ValidationResult()
+            {
+                ErrorId = 5,
+                FullId = "3.12.5",
+                Category = Category.QAction,
+                Severity = Severity.Major,
+                Certainty = Certainty.Uncertain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Static entry point class '1' contains static member '2' which is not safe across SLScripting processes or Swarming. QAction ID '3'.",
                 HasCodeFix = false,
             };
 

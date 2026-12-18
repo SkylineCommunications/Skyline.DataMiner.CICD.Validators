@@ -1,0 +1,137 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckStaticMembers_Valid</Name>
+	<Version>1.0.0.1</Version>
+
+	<QActions>
+		<QAction id="1" name="PreCompile_ValidStaticImmutables" encoding="csharp" options="precompile">
+			<![CDATA[using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+
+using Skyline.DataMiner.Scripting;
+
+namespace System.Collections.Immutable
+{
+	public sealed class ImmutableArray<T>
+	{
+	}
+
+	public sealed class ImmutableDictionary<TKey, TValue>
+	{
+	}
+}
+
+namespace Skyline.Protocol
+{
+	public enum ConnectionMode
+	{
+		Http = 0,
+		Snmp = 1,
+	}
+
+	public static class ConstantsAndImmutables
+	{
+		public const int MaxRetries = 3;
+		public const string DefaultTag = "default";
+		public const ConnectionMode DefaultMode = ConnectionMode.Http;
+
+		private static readonly bool BoolVal = true;
+		private static readonly byte ByteVal = 1;
+		private static readonly sbyte SByteVal = -1;
+		private static readonly char CharVal = 'a';
+		private static readonly short ShortVal = -2;
+		private static readonly ushort UShortVal = 2;
+		private static readonly int IntVal = 42;
+		private static readonly uint UIntVal = 42u;
+		private static readonly long LongVal = 42L;
+		private static readonly ulong ULongVal = 42UL;
+		private static readonly float FloatVal = 1.5f;
+		private static readonly double DoubleVal = 2.5;
+		private static readonly decimal DecimalVal = 3.5m;
+		private static readonly string StringVal = "immutable";
+		private static readonly IntPtr IntPtrVal = IntPtr.Zero;
+		private static readonly UIntPtr UIntPtrVal = UIntPtr.Zero;
+		private static readonly ConnectionMode EnumVal = ConnectionMode.Snmp;
+
+		private static readonly DateTime DateVal = new DateTime(2026, 1, 1);
+		private static readonly DateTimeOffset DateOffsetVal = DateTimeOffset.MinValue;
+		private static readonly TimeSpan TimeSpanVal = TimeSpan.FromSeconds(10);
+		private static readonly Guid GuidVal = Guid.Empty;
+		private static readonly Version VersionVal = new Version(1, 0);
+		private static readonly Uri UriVal = new Uri("https://example.com");
+		private static readonly Type TypeVal = typeof(ConstantsAndImmutables);
+		private static readonly Assembly AssemblyVal = typeof(ConstantsAndImmutables).Assembly;
+		private static readonly Regex RegexVal = new Regex(@"^\d+$");
+		private static readonly CultureInfo CultureVal = CultureInfo.InvariantCulture;
+		private static readonly Encoding EncodingVal = Encoding.UTF8;
+		private static readonly TimeZoneInfo TimeZoneVal = TimeZoneInfo.Utc;
+		private static readonly DBNull DbNullVal = DBNull.Value;
+
+		private static readonly int? NullableInt = 1;
+		private static readonly DateTime? NullableDate = null;
+		private static readonly ConnectionMode? NullableEnum = ConnectionMode.Http;
+
+		private static readonly ImmutableArray<int> ImmutableInts = new ImmutableArray<int>();
+		private static readonly ImmutableDictionary<string, int> ImmutableMap = new ImmutableDictionary<string, int>();
+
+		public static string GetterOnlyString { get; } = "readonly";
+		public static int ExpressionInt => 99;
+		public static TimeSpan CustomGetterTimeSpan { get { return TimeSpan.FromMinutes(1); } }
+		public static Regex GetterOnlyRegex { get; } = new Regex(".*");
+		public static ImmutableArray<string> GetterOnlyImmutableStrings { get; } = new ImmutableArray<string>();
+	}
+
+	public class InstanceHelper
+	{
+		private SLProtocol _protocol;
+		private readonly List<int> _items = new List<int>();
+		public int InstanceCounter { get; set; }
+
+		public InstanceHelper(SLProtocol protocol)
+		{
+			_protocol = protocol;
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="10" name="StaticEntryPoint_HandledByCheck3_12_5" encoding="csharp" triggers="1">
+			<![CDATA[using System.Collections.Generic;
+
+using Skyline.DataMiner.Scripting;
+
+public static class QAction
+{
+	private static int _counter;
+	public static List<string> Items { get; } = new List<string>();
+	public static int Prop { get; set; }
+
+	public static void Run(SLProtocol protocol)
+	{
+	}
+}]]>
+		</QAction>
+
+		<QAction id="20" name="NonStaticEntryPoint_InstanceStateOnly" encoding="csharp" triggers="2">
+			<![CDATA[using System.Collections.Generic;
+
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	private SLProtocol _protocol;
+	private readonly Dictionary<string, int> _cache = new Dictionary<string, int>();
+
+	public void Run(SLProtocol protocol)
+	{
+		_protocol = protocol;
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>
