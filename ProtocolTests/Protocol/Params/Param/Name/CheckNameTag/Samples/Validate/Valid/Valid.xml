@@ -75,5 +75,97 @@
 				<Type>matrix</Type>
 			</Measurement>
         </Param>
+
+        <!-- Read / Write Pairs in SLElement with Consistent or Exempt Descriptions -->
+        <Param id="301">
+            <Name>ConsistentPair</Name>
+            <Description>Consistent Pair</Description>
+            <Type>read</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+        <Param id="351">
+            <Name>ConsistentPair</Name>
+            <Description>Consistent Pair</Description>
+            <Type>write</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+
+        <!-- Case-only description difference is handled by CheckDescriptionTag -->
+        <Param id="302">
+            <Name>CaseDiffDescriptionPair</Name>
+            <Description>Case Diff Pair</Description>
+            <Type>read</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+        <Param id="352">
+            <Name>CaseDiffDescriptionPair</Name>
+            <Description>case diff pair</Description>
+            <Type>write</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+
+        <!-- Not both in SLElement -->
+        <Param id="303">
+            <Name>HiddenWritePair</Name>
+            <Description>Hidden Write Pair Read</Description>
+            <Type>read</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+        <Param id="353">
+            <Name>HiddenWritePair</Name>
+            <Description>Hidden Write Pair Write</Description>
+            <Type>write</Type>
+            <Display>
+                <RTDisplay>false</RTDisplay>
+            </Display>
+        </Param>
+
+        <!-- Button / PageButton do not require matching description -->
+        <Param id="304">
+            <Name>ButtonPair</Name>
+            <Description>Button Pair</Description>
+            <Type>read</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+        <Param id="354">
+            <Name>ButtonPair</Name>
+            <Description>Trigger Action</Description>
+            <Type>write</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+            <Measurement>
+                <Type>button</Type>
+            </Measurement>
+        </Param>
+
+        <!-- Missing / empty description handled by CheckDescriptionTag -->
+        <Param id="305">
+            <Name>MissingDescPair</Name>
+            <Description>Missing Desc Pair</Description>
+            <Type>read</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
+        <Param id="355">
+            <Name>MissingDescPair</Name>
+            <Type>write</Type>
+            <Display>
+                <RTDisplay>true</RTDisplay>
+            </Display>
+        </Param>
     </Params>
 </Protocol>

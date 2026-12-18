@@ -195,6 +195,41 @@
 				<ColumnOption idx="1" pid="11002" options=";view=1002" />
 			</ArrayOptions>
 		</Param>
+
+		<!-- Case-only Name difference allowed under OrdinalIgnoreCase -->
+		<Param id="12000">
+			<Name>CaseDiffName</Name>
+			<Description>Case Diff Name</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="12050">
+			<Name>casediffname</Name>
+			<Description>Case Diff Name</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- Missing Name on one param is handled by CheckNameTag -->
+		<Param id="12100">
+			<Name>MissingNamePartner</Name>
+			<Description>Missing Name Partner</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="12150">
+			<Description>Missing Name Partner</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
 	</Params>
 	
 </Protocol>

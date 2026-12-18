@@ -1,0 +1,80 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<!-- Standalone Read/Write -->
+		<Param id="100">
+			<Name>PairReadWrite</Name>
+			<Description>Pair Status</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="150">
+			<Name>PairReadWrite</Name>
+			<Description>Set Pair Status</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- ReadBit / WriteBit -->
+		<Param id="200">
+			<Name>PairBit</Name>
+			<Description>Bit State</Description>
+			<Type>read bit</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="250">
+			<Name>PairBit</Name>
+			<Description>Bit Control</Description>
+			<Type>write bit</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- Exported Read/Write (in SLElement via export) -->
+		<Param id="300" export="true">
+			<Name>ExportedPair</Name>
+			<Description>Exported Value</Description>
+			<Type>read</Type>
+		</Param>
+		<Param id="350" export="true">
+			<Name>ExportedPair</Name>
+			<Description>Exported Setting</Description>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Table Column Read/Write -->
+		<Param id="1000">
+			<Name>MyTable</Name>
+			<Description>My Table</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1001">
+			<Name>MyTableColumn</Name>
+			<Description>Column Read (My Table)</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1051">
+			<Name>MyTableColumn</Name>
+			<Description>Column Write (My Table)</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+	</Params>
+</Protocol>

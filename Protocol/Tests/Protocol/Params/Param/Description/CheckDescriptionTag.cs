@@ -40,8 +40,10 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
             }
 
             // Duplicate (Non-title)
+            var nonTitleParams = parameters.Where(p => !p.IsTitle()).ToList();
+
             var duplicateResults = GenericTests.CheckDuplicates(
-                items: parameters.Where(p => !p.IsTitle()),
+                items: nonTitleParams,
                 getDuplicationIdentifier: p => p.Description?.Value,
                 getId: p => p.Id?.RawValue,
                 isValidDuplicate: ParamHelper.IsValidParamAssociation,
@@ -50,6 +52,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 );
 
             results.AddRange(duplicateResults);
+
+            helper.ValidatePairedNames(nonTitleParams);
 
             // Duplicate (title begin)
             var duplicateTitleResults = GenericTests.CheckDuplicates(
@@ -302,6 +306,56 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 			                            .WithExtraData(ExtraData.TableDescription, tableDescription));
 		        }
 	        }
+        }
+
+        public void ValidatePairedNames(IEnumerable<IParamsParam> nonTitleParams)
+        {
+            if (context.ProtocolModel.IsExportedProtocolModel)
+            {
+                return;
+            }
+
+            var groups = nonTitleParams.GroupBy(p => p.Description?.Value?.Trim(), StringComparer.OrdinalIgnoreCase);
+            foreach (var group in groups)
+            {
+                if (String.IsNullOrWhiteSpace(group.Key))
+                {
+                    continue;
+                }
+
+                List<IParamsParam> sameDescriptionParams = group.ToList();
+                if (sameDescriptionParams.Count != 2 || !ParamHelper.IsValidParamAssociation(sameDescriptionParams))
+                {
+                    continue;
+                }
+
+                IParamsParam param1 = sameDescriptionParams[0];
+                IParamsParam param2 = sameDescriptionParams[1];
+
+                IParamsParam writeParam = param1.IsWrite() ? param1 : param2;
+                IParamsParam pairedParam = ReferenceEquals(writeParam, param1) ? param2 : param1;
+
+                string writeName = writeParam.Name?.Value?.Trim();
+                string pairedName = pairedParam.Name?.Value?.Trim();
+
+                if (String.IsNullOrWhiteSpace(writeName) || String.IsNullOrWhiteSpace(pairedName))
+                {
+                    continue;
+                }
+
+                if (!String.Equals(writeName, pairedName, StringComparison.OrdinalIgnoreCase))
+                {
+                    results.Add(Error.MismatchingNames(
+                        test,
+                        writeParam,
+                        writeParam.Description,
+                        writeParam.Id?.RawValue,
+                        writeName,
+                        pairedParam.Id?.RawValue,
+                        pairedName,
+                        writeParam.Description?.Value ?? group.Key));
+                }
+            }
         }
     }
 }

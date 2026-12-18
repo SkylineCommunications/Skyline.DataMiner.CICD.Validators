@@ -33,11 +33,34 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult MismatchingDiscreets(IValidate test, IReadable referenceNode, IReadable positionNode, string writePid, string writeDisplay, string writeValue, string readPid, string readDisplay, string readValue)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckDiscreetsTag,
+                ErrorId = ErrorIds.MismatchingDiscreets,
+                FullId = "2.51.2",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Write Param '{0}' Discreet '{1}' (Value '{2}') does not match read Param '{3}' Discreet '{4}' (Value '{5}').", writePid, writeDisplay, writeValue, readPid, readDisplay, readValue),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint MissingTag = 1;
+        public const uint MismatchingDiscreets = 2;
     }
 
     /// <summary>

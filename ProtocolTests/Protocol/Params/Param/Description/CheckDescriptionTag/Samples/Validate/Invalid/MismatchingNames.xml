@@ -1,0 +1,57 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<!-- Read / Write -->
+		<Param id="100">
+			<Name>PairReadName</Name>
+			<Description>Pair Status</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="150">
+			<Name>PairWriteName</Name>
+			<Description>Pair Status</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- ReadBit / Write -->
+		<Param id="200">
+			<Name>BitReadName</Name>
+			<Description>Bit Status</Description>
+			<Type>read bit</Type>
+		</Param>
+		<Param id="250">
+			<Name>BitWriteName</Name>
+			<Description>Bit Status</Description>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Read / WriteBit -->
+		<Param id="300">
+			<Name>ReadBitWriteName</Name>
+			<Description>Bit Control</Description>
+			<Type>read</Type>
+		</Param>
+		<Param id="350">
+			<Name>WriteBitName</Name>
+			<Description>Bit Control</Description>
+			<Type>write bit</Type>
+		</Param>
+
+		<!-- Write before Read in XML -->
+		<Param id="450">
+			<Name>ReverseOrderWrite</Name>
+			<Description>Reverse Order</Description>
+			<Type>write</Type>
+		</Param>
+		<Param id="400">
+			<Name>ReverseOrderRead</Name>
+			<Description>Reverse Order</Description>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

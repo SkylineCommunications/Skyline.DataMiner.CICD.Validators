@@ -1,0 +1,70 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>DVE Parent</Name>
+	<Type options="unicode;exportProtocol:DVE Parent - Child:1000:noElementPrefix">virtual</Type>
+
+	<Params>
+		<Param id="1000">
+			<Name>DveChild</Name>
+			<Description>DVE Child</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options=";export=200" />
+				<ColumnOption idx="2" pid="1052" type="retrieved" options=";export=250" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1001">
+			<Name>DveChildInstance</Name>
+			<Description>Instance (DVE Child)</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay onAppLevel="true">true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1002" export="true">
+			<Name>DveChildState</Name>
+			<Description>State (DVE Child)</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="1052" export="true">
+			<Name>DveChildState</Name>
+			<Description>State (DVE Child)</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+	</Params>
+</Protocol>

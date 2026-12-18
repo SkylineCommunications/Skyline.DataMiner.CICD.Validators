@@ -145,6 +145,41 @@ namespace ProtocolTests.Protocol.Params.Param.Name.CheckNameTag
         }
 
         [TestMethod]
+        public void Param_CheckNameTag_MismatchingDescriptions()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MismatchingDescriptions",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MismatchingDescriptions(null, null, null, "150", "Set Pair Status", "100", "Pair Status", "PairReadWrite"),
+                    Error.MismatchingDescriptions(null, null, null, "250", "Bit Control", "200", "Bit State", "PairBit"),
+                    Error.MismatchingDescriptions(null, null, null, "350", "Exported Setting", "300", "Exported Value", "ExportedPair"),
+                    Error.MismatchingDescriptions(null, null, null, "1051", "Column Write (My Table)", "1001", "Column Read (My Table)", "MyTableColumn"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckNameTag_MismatchingDescriptions_Dve()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MismatchingDescriptions_Dve",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MismatchingDescriptions(null, null, null, "1052", "Mode Write (DVE Child)", "1002", "Mode Read (DVE Child)", "DveChildMode"),
+                }
+            };
+
+            Generic.FullValidate(check, data);
+        }
+
+        [TestMethod]
         public void Param_CheckNameTag_RestrictedName()
         {
             Generic.ValidateData data = new Generic.ValidateData
@@ -373,6 +408,26 @@ namespace ProtocolTests.Protocol.Params.Param.Name.CheckNameTag
     [TestClass]
     public class ErrorMessages
     {
+        [TestMethod]
+        public void Param_CheckNameTag_MismatchingDescriptions()
+        {
+            // Create ErrorMessage
+            var message = Error.MismatchingDescriptions(null, null, null, "150", "Write Desc", "100", "Read Desc", "ParamName");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Minor,
+                Certainty = Certainty.Uncertain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Write Param '150' has Description 'Write Desc' which differs from paired Param '100' Description 'Read Desc'. Param Name 'ParamName'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
         [TestMethod]
         public void Param_CheckNameTag_UnrecommendedChars()
         {

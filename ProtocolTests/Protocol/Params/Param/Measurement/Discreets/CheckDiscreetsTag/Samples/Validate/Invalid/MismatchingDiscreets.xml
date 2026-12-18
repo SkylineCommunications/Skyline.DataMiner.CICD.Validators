@@ -1,0 +1,228 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<!-- Same Value, differing Display -->
+		<Param id="100">
+			<Name>DisplayMismatch</Name>
+			<Description>Display Mismatch</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="150">
+			<Name>DisplayMismatch</Name>
+			<Description>Display Mismatch</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Same Display, differing Value -->
+		<Param id="200">
+			<Name>ValueMismatch</Name>
+			<Description>Value Mismatch</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="250">
+			<Name>ValueMismatch</Name>
+			<Description>Value Mismatch</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>2</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Swapped discreets -->
+		<Param id="300">
+			<Name>SwappedDiscreets</Name>
+			<Description>Swapped Discreets</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>On</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="350">
+			<Name>SwappedDiscreets</Name>
+			<Description>Swapped Discreets</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>On</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Off</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- ReadBit / WriteBit with togglebutton -->
+		<Param id="400">
+			<Name>BitToggleMismatch</Name>
+			<Description>Bit Toggle Mismatch</Description>
+			<Type>read bit</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Low</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>High</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="450">
+			<Name>BitToggleMismatch</Name>
+			<Description>Bit Toggle Mismatch</Description>
+			<Type>write bit</Type>
+			<Measurement>
+				<Type>togglebutton</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Low</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Active</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Dependent discreets mismatching on same dependencyValues -->
+		<Param id="500">
+			<Name>DepRef</Name>
+			<Description>Dep Ref</Description>
+			<Type>read</Type>
+		</Param>
+		<Param id="501">
+			<Name>DependentMismatch</Name>
+			<Description>Dependent Mismatch</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets dependencyId="500">
+					<Discreet dependencyValues="1">
+						<Display>Mode A</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet dependencyValues="2">
+						<Display>Mode B</Display>
+						<Value>0</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="551">
+			<Name>DependentMismatch</Name>
+			<Description>Dependent Mismatch</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets dependencyId="500">
+					<Discreet dependencyValues="1">
+						<Display>Mode C</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet dependencyValues="2">
+						<Display>Mode B</Display>
+						<Value>0</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+
+		<!-- Non-pagebutton ellipsis/whitespace difference should still be flagged -->
+		<Param id="600">
+			<Name>NonPagebuttonEllipsis</Name>
+			<Description>Non Pagebutton Ellipsis</Description>
+			<Type>read</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Settings</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="650">
+			<Name>NonPagebuttonEllipsis</Name>
+			<Description>Non Pagebutton Ellipsis</Description>
+			<Type>write</Type>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Settings...</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+	</Params>
+</Protocol>
