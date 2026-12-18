@@ -275,6 +275,50 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult NonAscendingParamId(IValidate test, IReadable referenceNode, IReadable positionNode, string pid, string previousPid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckIdAttribute,
+                ErrorId = ErrorIds.NonAscendingParamId,
+                FullId = "2.1.15",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Param ID '{0}' is not in ascending order. Previous Param ID '{1}'.", pid, previousPid),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult TableColumnIdGap(IValidate test, IReadable referenceNode, IReadable positionNode, string missingPids, string tablePid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckIdAttribute,
+                ErrorId = ErrorIds.TableColumnIdGap,
+                FullId = "2.1.16",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Uncertain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Gap(s) in column PIDs '{0}'. Table PID '{1}'.", missingPids, tablePid),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorCompare
@@ -317,6 +361,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint MissingParam = 12;
         public const uint UntrimmedAttribute = 13;
         public const uint RTDisplayExpectedOnSpectrumParam = 14;
+        public const uint NonAscendingParamId = 15;
+        public const uint TableColumnIdGap = 16;
     }
 
     /// <summary>

@@ -1,0 +1,121 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+
+	<Params>
+		<!-- 1. Single read column gap (missing 1003); duplicated into view table 5000 via duplicateAs -->
+		<Param id="1000">
+			<Name>SingleReadGapTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" />
+				<ColumnOption idx="2" pid="1004" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001" duplicateAs="5001">
+			<Name>SingleReadGapTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002" duplicateAs="5002">
+			<Name>SingleReadGapTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1004" duplicateAs="5004">
+			<Name>SingleReadGapTable_Col4</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 2. Multi-PID read gap (2003..2005) and paired write gap (2053) -->
+		<Param id="2000">
+			<Name>ReadAndWriteGapTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" />
+				<ColumnOption idx="1" pid="2002" type="retrieved" />
+				<ColumnOption idx="2" pid="2006" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>ReadAndWriteGapTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2002">
+			<Name>ReadAndWriteGapTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2006">
+			<Name>ReadAndWriteGapTable_Col6</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2051">
+			<Name>ReadAndWriteGapTable_Instance</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="2052">
+			<Name>ReadAndWriteGapTable_Col2</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="2054">
+			<Name>ReadAndWriteGapTable_Col6</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- 3. Legacy Type@id table syntax with 2 missing PIDs (3003, 3004) -->
+		<Param id="3000">
+			<Name>LegacyGapTable</Name>
+			<Type id="3001;3002;3005">array</Type>
+			<ArrayOptions index="0" />
+		</Param>
+		<Param id="3001">
+			<Name>LegacyGapTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3002">
+			<Name>LegacyGapTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3005">
+			<Name>LegacyGapTable_Col5</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 4. Table with outlier displaykey column 4009 and genuine gap 4003 -->
+		<Param id="4000">
+			<Name>DisplayKeyWithGapTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="4001" type="retrieved" />
+				<ColumnOption idx="1" pid="4002" type="retrieved" />
+				<ColumnOption idx="2" pid="4004" type="retrieved" />
+				<ColumnOption idx="3" pid="4009" type="displaykey" />
+			</ArrayOptions>
+		</Param>
+		<Param id="4001">
+			<Name>DisplayKeyWithGapTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="4002">
+			<Name>DisplayKeyWithGapTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="4004">
+			<Name>DisplayKeyWithGapTable_Col4</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="4009">
+			<Name>DisplayKeyWithGapTable_DK</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 5. View table using duplicateAs columns must NOT duplicate TableColumnIdGap -->
+		<Param id="5000">
+			<Name>ViewTableDuplicateAs</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";volatile;view=1000">
+				<ColumnOption idx="0" pid="5001" options=";view=1001" />
+				<ColumnOption idx="1" pid="5002" options=";view=1002" />
+				<ColumnOption idx="2" pid="5004" options=";view=1004" />
+			</ArrayOptions>
+		</Param>
+	</Params>
+
+</Protocol>
