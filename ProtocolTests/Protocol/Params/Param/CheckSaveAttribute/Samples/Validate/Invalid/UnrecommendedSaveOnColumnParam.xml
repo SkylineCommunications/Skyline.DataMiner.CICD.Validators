@@ -1,0 +1,42 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="1000">
+			<Name>Table1</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" />
+				<ColumnOption idx="2" pid="1003" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001" save="true">
+			<Name>Table1_ReadCol</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002" save="true">
+			<Name>Table1_ReadBitCol</Name>
+			<Type>read bit</Type>
+		</Param>
+		<Param id="1003" save="true">
+			<Name>Table1_ResponseCol</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="2000">
+			<Name>Table2</Name>
+			<Type id="2001">array</Type>
+			<ArrayOptions index="0" />
+		</Param>
+		<Param id="2001" save="true">
+			<Name>Table2_LegacyCol</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+	<Responses>
+		<Response id="1">
+			<Content>
+				<Param>1003</Param>
+			</Content>
+		</Response>
+	</Responses>
+</Protocol>

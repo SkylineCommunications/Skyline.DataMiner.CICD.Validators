@@ -1,0 +1,20 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="1000">
+			<Name>SimpleTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" />
+		</Param>
+		<Param id="2000">
+			<Name>TableWithColumns</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>TableWithColumns_PK</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

@@ -1,0 +1,12 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="100">
+			<Name>EmptySave</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="101">
+			<Name>WhitespaceSave</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

@@ -1,0 +1,23 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="100">
+			<Name>ReadFalse</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="101">
+			<Name>WriteFalse</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="102">
+			<Name>TableFalse</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="103" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="103">
+			<Name>ColumnFalse</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>
