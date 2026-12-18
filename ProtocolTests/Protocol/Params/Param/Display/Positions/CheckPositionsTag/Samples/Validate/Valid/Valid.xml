@@ -1,7 +1,11 @@
 ﻿<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
-	
+
 	<Params>
+		<!-- Distinct positions -->
 		<Param id="1">
+			<Name>Param_Page1_0_0</Name>
+			<Description>Param Page1 0 0</Description>
+			<Type>read</Type>
 			<Display>
 				<RTDisplay>true</RTDisplay>
 				<Positions>
@@ -13,6 +17,262 @@
 				</Positions>
 			</Display>
 		</Param>
+		<Param id="2">
+			<Name>Param_Page1_0_1</Name>
+			<Description>Param Page1 0 1</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="3">
+			<Name>Param_Page1_1_0</Name>
+			<Description>Param Page1 1 0</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>1</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="4">
+			<Name>Param_Page2_0_0</Name>
+			<Description>Param Page2 0 0</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Valid Read/Write pair -->
+		<Param id="10">
+			<Name>ReadWrite</Name>
+			<Description>Read Write</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="11">
+			<Name>ReadWrite</Name>
+			<Description>Read Write</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Valid ReadBit/WriteBit pair -->
+		<Param id="20">
+			<Name>ReadBitWriteBit</Name>
+			<Description>ReadBit WriteBit</Description>
+			<Type>read bit</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="21">
+			<Name>ReadBitWriteBit</Name>
+			<Description>ReadBit WriteBit</Description>
+			<Type>write bit</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Valid ReadBit/Write pair -->
+		<Param id="22">
+			<Name>ReadBitWrite</Name>
+			<Description>ReadBit Write</Description>
+			<Type>read bit</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>4</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="23">
+			<Name>ReadBitWrite</Name>
+			<Description>ReadBit Write</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>4</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Valid Matrix Array/Write pair -->
+		<Param id="30">
+			<Name>Matrix</Name>
+			<Description>Matrix</Description>
+			<Type options="dimensions=8,8">array</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>5</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>matrix</Type>
+			</Measurement>
+		</Param>
+		<Param id="31">
+			<Name>Matrix</Name>
+			<Description>Matrix</Description>
+			<Type options="dimensions=8,8">write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>5</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>matrix</Type>
+			</Measurement>
+		</Param>
+
+		<!-- Intra-param duplicate position (handled by 2.22 CheckPageTag, not 2.57) -->
+		<Param id="40">
+			<Name>IntraParamDuplicate</Name>
+			<Description>Intra Param Duplicate</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>6</Row>
+					</Position>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>6</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Non-RTDisplay param sharing position with RTDisplay=true Param 1 -->
+		<Param id="50">
+			<Name>NotDisplayed_RTFalse</Name>
+			<Description>Not Displayed RTFalse</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="51">
+			<Name>NotDisplayed_NoRT</Name>
+			<Description>Not Displayed NoRT</Description>
+			<Type>read</Type>
+			<Display>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Incomplete position tags should be safely skipped -->
+		<Param id="60">
+			<Name>IncompletePosition</Name>
+			<Description>Incomplete Position</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+					</Position>
+					<Position>
+						<Page>Page1</Page>
+						<Row>0</Row>
+					</Position>
+					<Position>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
 	</Params>
-	
+
 </Protocol>

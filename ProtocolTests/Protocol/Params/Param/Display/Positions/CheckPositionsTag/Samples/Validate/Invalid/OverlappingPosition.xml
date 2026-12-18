@@ -1,0 +1,380 @@
+﻿<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+
+	<Params>
+		<!-- Two standalone read params at Page1 (0, 0) -->
+		<Param id="1">
+			<Name>Param1</Name>
+			<Description>Param 1</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="2">
+			<Name>Param2</Name>
+			<Description>Param 2</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Case-insensitive and untrimmed page/row/column match at Page1 (1, 0) -->
+		<Param id="10">
+			<Name>Param10</Name>
+			<Description>Param 10</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page> Page1 </Page>
+						<Column> 0 </Column>
+						<Row> 1 </Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="11">
+			<Name>Param11</Name>
+			<Description>Param 11</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>page1</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Two read params with same description at Page1 (2, 0) -->
+		<Param id="20">
+			<Name>SameDesc_Read1</Name>
+			<Description>Same Description</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="21">
+			<Name>SameDesc_Read2</Name>
+			<Description>Same Description</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Read and Write with DIFFERENT descriptions at Page1 (3, 0) -->
+		<Param id="30">
+			<Name>MismatchedPair_Read</Name>
+			<Description>Voltage</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="31">
+			<Name>MismatchedPair_Write</Name>
+			<Description>Current</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Read and standalone Button at Page1 (4, 0) -->
+		<Param id="40">
+			<Name>ReadAndButton_Read</Name>
+			<Description>Status</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>4</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="41">
+			<Name>ReadAndButton_Btn</Name>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>4</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>button</Type>
+			</Measurement>
+		</Param>
+
+		<!-- Table and standalone param at Page2 (0, 0) -->
+		<Param id="1000">
+			<Name>Table1</Name>
+			<Description>Table 1</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="1001">
+			<Name>Table1_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="100">
+			<Name>ParamOnTablePos</Name>
+			<Description>Param On Table Pos</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Two tables at Page2 (1, 0) -->
+		<Param id="2000">
+			<Name>Table2</Name>
+			<Description>Table 2</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="2001">
+			<Name>Table2_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3000">
+			<Name>Table3</Name>
+			<Description>Table 3</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="3001" type="retrieved" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="3001">
+			<Name>Table3_Instance</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Non-matrix array + write with matching description at Page2 (2, 0) -->
+		<Param id="4000">
+			<Name>NonMatrixArray</Name>
+			<Description>Non Matrix</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="4001" type="retrieved" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="4001">
+			<Name>NonMatrixArray_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="4002">
+			<Name>NonMatrixWrite</Name>
+			<Description>Non Matrix</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Three params at Page3 (0, 0) -->
+		<Param id="300">
+			<Name>Triple_Read</Name>
+			<Description>Triple</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page3</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="301">
+			<Name>Triple_Write</Name>
+			<Description>Triple</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page3</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="302">
+			<Name>Triple_Extra</Name>
+			<Description>Triple Extra</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page3</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Intra-param duplicate + colliding second param at Page4 (0, 0) -->
+		<Param id="400">
+			<Name>MultiPos_And_IntraDup</Name>
+			<Description>MultiPos And IntraDup</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page4</Page>
+						<Column>1</Column>
+						<Row>5</Row>
+					</Position>
+					<Position>
+						<Page>Page4</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+					<Position>
+						<Page>Page4</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="401">
+			<Name>MultiPos_Collider</Name>
+			<Description>MultiPos Collider</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page4</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+	</Params>
+
+</Protocol>
