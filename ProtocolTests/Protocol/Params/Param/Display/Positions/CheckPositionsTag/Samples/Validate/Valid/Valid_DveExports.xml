@@ -1,0 +1,152 @@
+﻿<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>DVE Parent</Name>
+	<Type options="unicode;disableViewRefresh;exportProtocol:DVE Parent - Child 1:1000;exportProtocol:DVE Parent - Child 2:2000">virtual</Type>
+
+	<ExportRules>
+		<ExportRule name="RTDisplay to true" table="*" tag="Protocol/Params/Param/Display/RTDisplay" value="true" />
+		<ExportRule name="Move Param 102 on DVE 1000" table="1000" tag="Protocol/Params/Param/Display/Positions/Position/Row" whereTag="Protocol/Params/Param/Name" whereValue="Dve1000_MovedByRule" value="2" />
+	</ExportRules>
+
+	<Params>
+		<!-- Main only at Page1 (0, 0) -->
+		<Param id="1">
+			<Name>Main_Only</Name>
+			<Description>Main Only</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Exported DVE 1000 table -->
+		<Param id="1000">
+			<Name>DVE_Child1</Name>
+			<Description>DVE Child 1</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options=""/>
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1001">
+			<Name>DVE_Child1_Instance</Name>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- Exported DVE 2000 table -->
+		<Param id="2000">
+			<Name>DVE_Child2</Name>
+			<Description>DVE Child 2</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options=""/>
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="2001">
+			<Name>DVE_Child2_Instance</Name>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- DVE 1000 only at Page1 (0, 0) (same as Main_Only, valid since RTDisplay=false on Main) -->
+		<Param id="101" export="1000">
+			<Name>Dve1000_Only</Name>
+			<Description>DVE 1000 Only</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- DVE 2000 only at Page1 (0, 0) (same as Main_Only & Dve1000_Only, valid since separate DVE) -->
+		<Param id="201" export="2000">
+			<Name>Dve2000_Only</Name>
+			<Description>DVE 2000 Only</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- DVE 1000 param moved by ExportRule from Row 0 to Row 2 -->
+		<Param id="102" export="1000">
+			<Name>Dve1000_MovedByRule</Name>
+			<Description>DVE 1000 Moved By Rule</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Valid Read/Write pair exported to DVE 1000 -->
+		<Param id="110" export="1000">
+			<Name>Dve1000_ReadWrite</Name>
+			<Description>DVE 1000 Read Write</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="111" export="1000">
+			<Name>Dve1000_ReadWrite</Name>
+			<Description>DVE 1000 Read Write</Description>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+	</Params>
+
+</Protocol>

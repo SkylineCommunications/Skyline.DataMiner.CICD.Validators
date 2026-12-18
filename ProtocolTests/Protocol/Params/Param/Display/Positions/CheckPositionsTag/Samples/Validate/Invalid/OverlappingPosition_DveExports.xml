@@ -1,0 +1,95 @@
+﻿<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>DVE Parent</Name>
+	<Type options="unicode;disableViewRefresh;exportProtocol:DVE Parent - Child 1:1000">virtual</Type>
+
+	<ExportRules>
+		<ExportRule name="RTDisplay to true" table="*" tag="Protocol/Params/Param/Display/RTDisplay" value="true" />
+	</ExportRules>
+
+	<Params>
+		<!-- Collide on Main: Param 1 (Main only) and Param 2 (Main + DVE) at Page1 (0, 0) -->
+		<Param id="1">
+			<Name>Main_Only</Name>
+			<Description>Main Only</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="2" export="1000">
+			<Name>Main_And_Dve</Name>
+			<Description>Main And DVE</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page1</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+
+		<!-- Exported DVE 1000 table -->
+		<Param id="1000">
+			<Name>DVE_Child1</Name>
+			<Description>DVE Child 1</Description>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options=""/>
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+		<Param id="1001">
+			<Name>DVE_Child1_Instance</Name>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+		</Param>
+
+		<!-- Collide only on DVE 1000 (not on Main because RTDisplay=false) -->
+		<Param id="101" export="1000">
+			<Name>Dve1000_Param1</Name>
+			<Description>DVE 1000 Param 1</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+		<Param id="102" export="1000">
+			<Name>Dve1000_Param2</Name>
+			<Description>DVE 1000 Param 2</Description>
+			<Type>read</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Page2</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+		</Param>
+	</Params>
+
+</Protocol>

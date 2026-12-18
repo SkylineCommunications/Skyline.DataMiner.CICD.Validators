@@ -55,12 +55,58 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult OverlappingPosition(IValidate test, IReadable referenceNode, IReadable positionNode, string pageName, string rowPosition, string columnPosition, string paramIds)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckPositionsTag,
+                ErrorId = ErrorIds.OverlappingPosition,
+                FullId = "2.57.3",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Overlapping positions on Page '{0}', Row '{1}', Column '{2}'. Param IDs '{3}'.", pageName, rowPosition, columnPosition, paramIds),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult OverlappingPosition_Sub(IValidate test, IReadable referenceNode, IReadable positionNode, string pageName, string rowPosition, string columnPosition, string pid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckPositionsTag,
+                ErrorId = ErrorIds.OverlappingPosition_Sub,
+                FullId = "2.57.4",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Overlapping position on Page '{0}', Row '{1}', Column '{2}' for Param '{3}'.", pageName, rowPosition, columnPosition, pid),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint EmptyTag = 1;
         public const uint RTDisplayExpected = 2;
+        public const uint OverlappingPosition = 3;
+        public const uint OverlappingPosition_Sub = 4;
     }
 
     /// <summary>

@@ -7575,6 +7575,42 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>OverlappingPosition</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Overlapping positions on Page '{0}', Row '{1}', Column '{2}'. Param IDs '{3}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">pageName</InputParameter>
+										<InputParameter id="1">rowPosition</InputParameter>
+										<InputParameter id="2">columnPosition</InputParameter>
+										<InputParameter id="3">paramIds</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="4">
+								<Name>OverlappingPosition_Sub</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Overlapping position on Page '{0}', Row '{1}', Column '{2}' for Param '{3}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">pageName</InputParameter>
+										<InputParameter id="1">rowPosition</InputParameter>
+										<InputParameter id="2">columnPosition</InputParameter>
+										<InputParameter id="3">pid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="58">
