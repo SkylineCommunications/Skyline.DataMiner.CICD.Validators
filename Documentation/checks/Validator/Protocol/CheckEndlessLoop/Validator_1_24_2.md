@@ -11,7 +11,7 @@ uid: Validator_1_24_2
 
 ### Details
 
-Uncertain because not all paths could be completed due to conditions in the flow of the loop.
+Uncertain because not all paths could be completed due to conditions in the flow of the loop (such as XML conditions or conditional C# control flow / table-wide updates affecting read columns).
 
 <!-- Uncomment to add example code -->
 <!--### Example code-->

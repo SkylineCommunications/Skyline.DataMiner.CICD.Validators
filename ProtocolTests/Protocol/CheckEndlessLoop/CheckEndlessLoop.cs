@@ -72,6 +72,19 @@ namespace ProtocolTests.Protocol.CheckEndlessLoop
             Generic.Validate(check, data);
         }
 
+        [TestMethod]
+        public void Protocol_CheckEndlessLoop_Valid_QAction()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "Valid_QAction",
+                ExpectedResults = new List<IValidationResult>()
+            };
+
+            Generic.Validate(check, data);
+        }
+
         #endregion
 
         #region Invalid Checks
@@ -323,6 +336,139 @@ namespace ProtocolTests.Protocol.CheckEndlessLoop
             };
 
             Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckEndlessLoop_EndlessLoop_QAction()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "EndlessLoop_QAction",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.EndlessLoop(null, null, null, @"Trigger 200->Action 200->Param 201->QAction 200->Param 200->Trigger 200"),
+                    Error.EndlessLoop(null, null, null, @"Trigger 300->Action 300->Param 300->QAction 300->Trigger 300"),
+                    Error.EndlessLoop(null, null, null, @"Trigger 400->Action 400->Param 400->QAction 400->Trigger 400"),
+                    Error.EndlessLoop(null, null, null, @"Action 410->Param 410->QAction 410->Action 410"),
+                    Error.EndlessLoop(null, null, null, @"QAction 100->Param 100->QAction 100"),
+                    Error.EndlessLoop(null, null, null, @"QAction 500->Param 501->QAction 501->Param 500->QAction 500"),
+                    Error.EndlessLoop(null, null, null, @"QAction 600->Param 600->QAction 600"),
+                    Error.EndlessLoop(null, null, null, @"QAction 610->Param 610->QAction 610"),
+                    Error.EndlessLoop(null, null, null, @"QAction 700->Param 700->QAction 700"),
+                    Error.EndlessLoop(null, null, null, @"QAction 710->Param 712->QAction 710"),
+                    Error.EndlessLoop(null, null, null, @"QAction 720->Param 720->QAction 720"),
+                    Error.EndlessLoop(null, null, null, @"QAction 800->Param 802->QAction 800"),
+                    Error.EndlessLoop(null, null, null, @"QAction 810->Param 812->QAction 810"),
+                    Error.EndlessLoop(null, null, null, @"QAction 820->Param 822->QAction 820"),
+                    Error.EndlessLoop(null, null, null, @"QAction 830->Param 830->QAction 830"),
+                    Error.EndlessLoop(null, null, null, @"QAction 900->Param 900->QAction 900"),
+                    Error.EndlessLoop(null, null, null, @"QAction 910->Param 910->QAction 910"),
+                    Error.EndlessLoop(null, null, null, @"QAction 920->Param 920->QAction 920"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1000->Param 1000->QAction 1000"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1001->Param 1001->QAction 1001"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1002->Param 1002->QAction 1002"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1003->Param 1003->QAction 1003"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1004->Param 1004->QAction 1004"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1005->Param 1005->QAction 1005"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1006->Param 1006->QAction 1006"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1007->Param 1007->QAction 1007"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1050->Param 1050->QAction 1050"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1060->Param 1062->QAction 1060"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1070->Param 1070->QAction 1070"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1100->Param 1100->QAction 1100"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1200->Param 1200->QAction 1200"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1210->Param 1210->QAction 1210"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1220->Param 1220->QAction 1220"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1230->Param 1230->QAction 1230"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1240->Param 1240->QAction 1240"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1250->Param 1250->QAction 1250"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1260->Param 1262->QAction 1260"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckEndlessLoop_PotentialEndlessLoop_QAction()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "PotentialEndlessLoop_QAction",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 100->Param 100->QAction 100"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 200->Param 200->QAction 200"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 300->Param 300->QAction 300"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 400->Param 400->QAction 400"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 500->Param 500->QAction 500"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 600->Param 600->QAction 600"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 700->Param 700->QAction 700"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 800->Param 800->QAction 800"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 900->Param 900->QAction 900"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 1000->Param 1000->QAction 1000"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 1100->Param 1102->QAction 1100"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 1200->Param 1200->QAction 1200"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 1300->Param 1300->QAction 1300"),
+                    Error.PotentialEndlessLoop(null, null, null, @"QAction 1400->Param 1400->QAction 1400"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void Protocol_CheckEndlessLoop_FullValidate_EndlessLoop_QAction()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "EndlessLoop_QAction",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.EndlessLoop(null, null, null, @"Trigger 200->Action 200->Param 201->QAction 200->Param 200->Trigger 200"),
+                    Error.EndlessLoop(null, null, null, @"Trigger 300->Action 300->Param 300->QAction 300->Trigger 300"),
+                    Error.EndlessLoop(null, null, null, @"Trigger 400->Action 400->Param 400->QAction 400->Trigger 400"),
+                    Error.EndlessLoop(null, null, null, @"Action 410->Param 410->QAction 410->Action 410"),
+                    Error.EndlessLoop(null, null, null, @"QAction 100->Param 100->QAction 100"),
+                    Error.EndlessLoop(null, null, null, @"QAction 500->Param 501->QAction 501->Param 500->QAction 500"),
+                    Error.EndlessLoop(null, null, null, @"QAction 600->Param 600->QAction 600"),
+                    Error.EndlessLoop(null, null, null, @"QAction 610->Param 610->QAction 610"),
+                    Error.EndlessLoop(null, null, null, @"QAction 700->Param 700->QAction 700"),
+                    Error.EndlessLoop(null, null, null, @"QAction 710->Param 712->QAction 710"),
+                    Error.EndlessLoop(null, null, null, @"QAction 720->Param 720->QAction 720"),
+                    Error.EndlessLoop(null, null, null, @"QAction 800->Param 802->QAction 800"),
+                    Error.EndlessLoop(null, null, null, @"QAction 810->Param 812->QAction 810"),
+                    Error.EndlessLoop(null, null, null, @"QAction 820->Param 822->QAction 820"),
+                    Error.EndlessLoop(null, null, null, @"QAction 830->Param 830->QAction 830"),
+                    Error.EndlessLoop(null, null, null, @"QAction 900->Param 900->QAction 900"),
+                    Error.EndlessLoop(null, null, null, @"QAction 910->Param 910->QAction 910"),
+                    Error.EndlessLoop(null, null, null, @"QAction 920->Param 920->QAction 920"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1000->Param 1000->QAction 1000"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1001->Param 1001->QAction 1001"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1002->Param 1002->QAction 1002"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1003->Param 1003->QAction 1003"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1004->Param 1004->QAction 1004"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1005->Param 1005->QAction 1005"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1006->Param 1006->QAction 1006"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1007->Param 1007->QAction 1007"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1050->Param 1050->QAction 1050"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1060->Param 1062->QAction 1060"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1070->Param 1070->QAction 1070"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1100->Param 1100->QAction 1100"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1200->Param 1200->QAction 1200"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1210->Param 1210->QAction 1210"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1220->Param 1220->QAction 1220"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1230->Param 1230->QAction 1230"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1240->Param 1240->QAction 1240"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1250->Param 1250->QAction 1250"),
+                    Error.EndlessLoop(null, null, null, @"QAction 1260->Param 1262->QAction 1260"),
+                }
+            };
+
+            Generic.FullValidate(check, data);
         }
 
         #endregion
