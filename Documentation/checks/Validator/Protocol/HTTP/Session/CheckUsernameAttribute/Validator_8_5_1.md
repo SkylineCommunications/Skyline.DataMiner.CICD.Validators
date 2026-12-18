@@ -11,7 +11,7 @@ uid: Validator_8_5_1
 
 ### Details
 
-Use this attribute to specify a hardcoded username or the id of an existing parameter containing the username.
+Use this attribute to specify the ID of an existing parameter containing the username.
 
 <!-- Uncomment to add example code -->
 <!--### Example code-->

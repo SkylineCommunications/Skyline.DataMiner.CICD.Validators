@@ -33,11 +33,57 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.HTTP.Session
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult HardcodedCredential(IValidate test, IReadable referenceNode, IReadable positionNode, string userNameValue, string sessionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckUsernameAttribute,
+                ErrorId = ErrorIds.HardcodedCredential,
+                FullId = "8.5.2",
+                Category = Category.HTTP,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Invalid value '{0}' in attribute 'userName'. Expected a Param ID instead of a hardcoded or empty credential. HTTP Session ID '{1}'.", userNameValue, sessionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult CredentialParamWithDefaultValue(IValidate test, IReadable referenceNode, IReadable positionNode, string paramId, string sessionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckUsernameAttribute,
+                ErrorId = ErrorIds.CredentialParamWithDefaultValue,
+                FullId = "8.5.3",
+                Category = Category.HTTP,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Param '{0}' referenced by 'userName' attribute has a 'DefaultValue' tag. HTTP Session ID '{1}'.", paramId, sessionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint NonExistingId = 1;
+        public const uint HardcodedCredential = 2;
+        public const uint CredentialParamWithDefaultValue = 3;
     }
 
     /// <summary>

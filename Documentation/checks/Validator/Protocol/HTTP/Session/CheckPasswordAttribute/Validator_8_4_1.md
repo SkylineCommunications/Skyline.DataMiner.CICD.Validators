@@ -11,7 +11,7 @@ uid: Validator_8_4_1
 
 ### Details
 
-Use this attribute to specify a hardcoded password or the id of an existing parameter containing the password.
+Use this attribute to specify the ID of an existing parameter containing the password.
 
 <!-- Uncomment to add example code -->
 <!--### Example code-->

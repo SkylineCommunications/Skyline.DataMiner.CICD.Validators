@@ -1,0 +1,55 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<QActions>
+		<QAction id="1" name="UnrecommendedConstructors_BinaryFormatter_Default" encoding="csharp">
+			<![CDATA[using System.Runtime.Serialization.Formatters.Binary;
+
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		var formatter = new BinaryFormatter();
+	}
+}]]>
+		</QAction>
+		<QAction id="2" name="UnrecommendedConstructors_BinaryFormatter_FullyQualified" encoding="csharp">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
+	}
+}]]>
+		</QAction>
+		<QAction id="3" name="UnrecommendedConstructors_BinaryFormatter_Overload" encoding="csharp">
+			<![CDATA[using System.Runtime.Serialization;
+using System.Runtime.Serialization.Formatters.Binary;
+
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		var formatter = new BinaryFormatter(null, new StreamingContext());
+	}
+}]]>
+		</QAction>
+		<QAction id="4" name="UnrecommendedConstructors_BinaryFormatter_Alias" encoding="csharp">
+			<![CDATA[using BF = System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;
+
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		var formatter = new BF();
+	}
+}]]>
+		</QAction>
+	</QActions>
+</Protocol>

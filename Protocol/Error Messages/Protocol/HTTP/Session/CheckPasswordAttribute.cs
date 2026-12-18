@@ -33,11 +33,80 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.HTTP.Session
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult HardcodedCredential(IValidate test, IReadable referenceNode, IReadable positionNode, string passwordValue, string sessionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckPasswordAttribute,
+                ErrorId = ErrorIds.HardcodedCredential,
+                FullId = "8.4.2",
+                Category = Category.HTTP,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Invalid value '{0}' in attribute 'password'. Expected a Param ID instead of a hardcoded or empty credential. HTTP Session ID '{1}'.", passwordValue, sessionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult CredentialParamWithDefaultValue(IValidate test, IReadable referenceNode, IReadable positionNode, string paramId, string sessionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckPasswordAttribute,
+                ErrorId = ErrorIds.CredentialParamWithDefaultValue,
+                FullId = "8.4.3",
+                Category = Category.HTTP,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Param '{0}' referenced by 'password' attribute has a 'DefaultValue' tag. HTTP Session ID '{1}'.", paramId, sessionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult MissingPasswordOption(IValidate test, IReadable referenceNode, IReadable positionNode, string paramId, string sessionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckPasswordAttribute,
+                ErrorId = ErrorIds.MissingPasswordOption,
+                FullId = "8.4.4",
+                Category = Category.HTTP,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Missing value 'password' in attribute 'Measurement/Type@options' for Param '{0}'. HTTP Session ID '{1}'.", paramId, sessionId),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint NonExistingId = 1;
+        public const uint HardcodedCredential = 2;
+        public const uint CredentialParamWithDefaultValue = 3;
+        public const uint MissingPasswordOption = 4;
     }
 
     /// <summary>

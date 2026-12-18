@@ -2,10 +2,13 @@ namespace ProtocolTests.Protocol.HTTP.Session.CheckUsernameAttribute
 {
     using System.Collections.Generic;
 
+    using FluentAssertions;
+
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.HTTP.Session.CheckUsernameAttribute;
 
@@ -65,6 +68,43 @@ namespace ProtocolTests.Protocol.HTTP.Session.CheckUsernameAttribute
             Generic.Validate(check, data);
         }
 
+        [TestMethod]
+        public void HTTP_CheckUsernameAttribute_HardcodedCredential()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "HardcodedCredential",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.HardcodedCredential(null, null, null, "admin", "1"),
+                    Error.HardcodedCredential(null, null, null, "", "2"),
+                    Error.HardcodedCredential(null, null, null, "   ", "3"),
+                    Error.HardcodedCredential(null, null, null, "+1001", "4"),
+                    Error.HardcodedCredential(null, null, null, "01001", "5"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void HTTP_CheckUsernameAttribute_CredentialParamWithDefaultValue()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "CredentialParamWithDefaultValue",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.CredentialParamWithDefaultValue(null, null, null, "1001", "1"),
+                    Error.CredentialParamWithDefaultValue(null, null, null, "1002", "2"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
         #endregion
     }
 
@@ -81,6 +121,46 @@ namespace ProtocolTests.Protocol.HTTP.Session.CheckUsernameAttribute
 
             // Assert
             Assert.AreEqual(description, message.Description);
+        }
+
+        [TestMethod]
+        public void HTTP_CheckUsernameAttribute_HardcodedCredential()
+        {
+            // Create ErrorMessage
+            var message = Error.HardcodedCredential(null, null, null, "userNameValue", "sessionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Invalid value 'userNameValue' in attribute 'userName'. Expected a Param ID instead of a hardcoded or empty credential. HTTP Session ID 'sessionId'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void HTTP_CheckUsernameAttribute_CredentialParamWithDefaultValue()
+        {
+            // Create ErrorMessage
+            var message = Error.CredentialParamWithDefaultValue(null, null, null, "paramId", "sessionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Param 'paramId' referenced by 'userName' attribute has a 'DefaultValue' tag. HTTP Session ID 'sessionId'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
         }
     }
 

@@ -1,13 +1,26 @@
-﻿<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
-	
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+
 	<Params>
-		<Param id="1001"/>
+		<Param id="1001">
+			<Name>UserName_Standalone</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>UserName_EmptyDefault</Name>
+			<Type>read</Type>
+			<Interprete>
+				<Type>string</Type>
+				<DefaultValue></DefaultValue>
+			</Interprete>
+		</Param>
 	</Params>
-	
+
 	<HTTP>
 		<Session id="1" name="UserName Dynamic" userName="1001">
 		</Session>
-		<Session id="2" name="UserName Hardcoded" userName="test">
+		<Session id="2" name="UserName Empty Default" userName="1002">
+		</Session>
+		<Session id="3" name="No UserName Attribute">
 		</Session>
 	</HTTP>
 
