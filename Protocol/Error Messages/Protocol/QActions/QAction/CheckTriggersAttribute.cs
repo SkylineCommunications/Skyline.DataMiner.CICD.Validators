@@ -143,6 +143,50 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult ExcessiveAttributeOnPrecompile(IValidate test, IReadable referenceNode, IReadable positionNode, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckTriggersAttribute,
+                ErrorId = ErrorIds.ExcessiveAttributeOnPrecompile,
+                FullId = "3.2.7",
+                Category = Category.QAction,
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Excessive attribute 'triggers' in QAction '{0}' with 'options' containing 'precompile'.", qactionId),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult ExcessiveAttributeOnTimer(IValidate test, IReadable referenceNode, IReadable positionNode, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckTriggersAttribute,
+                ErrorId = ErrorIds.ExcessiveAttributeOnTimer,
+                FullId = "3.2.8",
+                Category = Category.QAction,
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Excessive attribute 'triggers' in QAction '{0}' triggered by a multi-threaded timer.", qactionId),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
@@ -153,6 +197,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
         public const uint NonExistingParam = 4;
         public const uint NonExistingGroup = 5;
         public const uint DuplicateId = 6;
+        public const uint ExcessiveAttributeOnPrecompile = 7;
+        public const uint ExcessiveAttributeOnTimer = 8;
     }
 
     /// <summary>

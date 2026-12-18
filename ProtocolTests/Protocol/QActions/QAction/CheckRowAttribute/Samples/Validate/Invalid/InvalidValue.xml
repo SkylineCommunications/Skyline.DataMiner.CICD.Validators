@@ -1,0 +1,19 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckRowAttribute_InvalidValue</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<Param id="1">
+			<Name>StandaloneRead</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" triggers="1" row="invalid" />
+		<QAction id="2" triggers="1" row="1" />
+		<QAction id="3" triggers="1" row="0" />
+		<QAction id="4" triggers="1" row="  invalid  " />
+	</QActions>
+
+</Protocol>

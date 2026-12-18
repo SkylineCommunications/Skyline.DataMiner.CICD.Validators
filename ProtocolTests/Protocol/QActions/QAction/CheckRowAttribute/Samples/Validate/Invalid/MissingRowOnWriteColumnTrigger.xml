@@ -1,0 +1,76 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckRowAttribute_MissingRowOnWriteColumnTrigger</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<Param id="1">
+			<Name>StandaloneRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="100">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="101" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="102" type="retrieved" options="" />
+				<ColumnOption idx="2" pid="103" type="retrieved" options="" />
+				<ColumnOption idx="3" pid="105" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="101">
+			<Name>ColumnRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="102">
+			<Name>ColumnWrite</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="103">
+			<Name>ColumnPaired</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="104">
+			<Name>ColumnPaired</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="105">
+			<Name>ColumnBit</Name>
+			<Type>read bit</Type>
+		</Param>
+		<Param id="106">
+			<Name>ColumnBit</Name>
+			<Type>write bit</Type>
+		</Param>
+		<Param id="300">
+			<Name>ButtonTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="301" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="302" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="301">
+			<Name>ButtonTableKey</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="302">
+			<Name>ButtonColumn</Name>
+			<Type>write</Type>
+			<Measurement>
+				<Type>button</Type>
+			</Measurement>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" triggers="102" />
+		<QAction id="2" triggers="102" row="false" />
+		<QAction id="3" triggers="104" />
+		<QAction id="4" triggers="106" />
+		<QAction id="5" triggers="302" />
+		<QAction id="6" triggers="1;102" />
+		<QAction id="7" triggers="102;104" />
+		<QAction id="8" triggers="102;102" />
+	</QActions>
+
+</Protocol>

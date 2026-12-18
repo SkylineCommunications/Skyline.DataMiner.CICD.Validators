@@ -1,0 +1,28 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckRowAttribute_EmptyAttribute</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<Param id="1">
+			<Name>StandaloneRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="100">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="101" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="101">
+			<Name>ColumnRead</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" triggers="1" row="" />
+		<QAction id="2" triggers="101" row="   " />
+	</QActions>
+
+</Protocol>

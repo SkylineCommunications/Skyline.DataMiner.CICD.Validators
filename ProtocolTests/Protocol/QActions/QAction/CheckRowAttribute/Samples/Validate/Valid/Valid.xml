@@ -1,0 +1,169 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckRowAttribute_Valid</Name>
+	<Version>0.0.0.0</Version>
+
+	<Params>
+		<!-- Standalone params -->
+		<Param id="1">
+			<Name>StandaloneRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2">
+			<Name>StandaloneWrite</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="3">
+			<Name>StandaloneWriteBit</Name>
+			<Type>write bit</Type>
+		</Param>
+
+		<!-- Table and columns -->
+		<Param id="100">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="101" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="102" type="retrieved" options="" />
+				<ColumnOption idx="2" pid="103" type="retrieved" options="" />
+				<ColumnOption idx="3" pid="105" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="101">
+			<Name>ColumnRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="102">
+			<Name>ColumnWrite</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="103">
+			<Name>ColumnPaired</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="104">
+			<Name>ColumnPaired</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="105">
+			<Name>ColumnBit</Name>
+			<Type>read bit</Type>
+		</Param>
+		<Param id="106">
+			<Name>ColumnBit</Name>
+			<Type>write bit</Type>
+		</Param>
+
+		<!-- Table with button column -->
+		<Param id="300">
+			<Name>ButtonTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="301" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="302" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="301">
+			<Name>ButtonTableKey</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="302">
+			<Name>ButtonColumn</Name>
+			<Type>write</Type>
+			<Measurement>
+				<Type>button</Type>
+			</Measurement>
+		</Param>
+
+		<!-- Legacy Syntax 1 table (Type@id without ArrayOptions) & duplicateAs table -->
+		<Param id="400">
+			<Name>LegacyTable</Name>
+			<Type id="401;402">array</Type>
+		</Param>
+		<Param id="401">
+			<Name>LegacyRead</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="402">
+			<Name>LegacyWrite</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="410">
+			<Name>DuplicatedTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";duplicateAs:100" />
+		</Param>
+	</Params>
+
+	<QActions>
+		<!-- Standalone triggers without row -->
+		<QAction id="1" triggers="1" />
+		<QAction id="2" triggers="2" />
+		<QAction id="3" triggers="3" />
+
+		<!-- Bulk table / read column triggers without row -->
+		<QAction id="10" triggers="100" />
+		<QAction id="11" triggers="101" />
+		<QAction id="12" triggers="105" />
+
+		<!-- Row=true on table and read/write columns -->
+		<QAction id="20" triggers="100" row="true" />
+		<QAction id="21" triggers="101" row="true" />
+		<QAction id="22" triggers="102" row="true" />
+		<QAction id="23" triggers="104" row="true" />
+		<QAction id="24" triggers="105" row="true" />
+		<QAction id="25" triggers="106" row="true" />
+		<QAction id="26" triggers="302" row="true" />
+		<QAction id="27" triggers="100;101;102" row="true" />
+		<QAction id="28" triggers="400" row="true" />
+		<QAction id="29" triggers="402" row="true" />
+		<QAction id="30" triggers="410" row="true" />
+
+		<!-- Group triggers (Group IDs can overlap Param IDs without false positives) -->
+		<QAction id="100" options="group" triggers="100" row="true" />
+		<QAction id="101" options="group" triggers="102" />
+		<QAction id="102" options="group" triggers="1" row="true" />
+
+		<!-- Triggered by multi-threaded timers -->
+		<QAction id="200" row="true" />
+		<QAction id="201" row="true" />
+		<QAction id="202" row="true" />
+
+		<!-- Precompiled -->
+		<QAction id="300" options="precompile" />
+		<QAction id="301" options="precompile" triggers="1" row="true" />
+		<QAction id="302" options="precompile" triggers="102" />
+
+		<!-- DataMiner internal PIDs -->
+		<QAction id="400" triggers="65008" />
+		<QAction id="401" triggers="65024" row="true" />
+
+		<!-- Non-existing Param trigger (handled by CheckTriggersAttribute) -->
+		<QAction id="500" triggers="999" row="true" />
+		<QAction id="501" triggers="999" />
+	</QActions>
+
+	<Groups>
+		<Group id="1" />
+		<Group id="100" />
+		<Group id="102" />
+	</Groups>
+
+	<Timers>
+		<Timer id="1" options="qaction:200">
+			<Content>
+				<Group>100</Group>
+			</Content>
+		</Timer>
+		<Timer id="2" options="qactionBefore:201">
+			<Content>
+				<Group>100</Group>
+			</Content>
+		</Timer>
+		<Timer id="3" options="qactionAfter:202">
+			<Content>
+				<Group>100</Group>
+			</Content>
+		</Timer>
+	</Timers>
+
+</Protocol>

@@ -14,7 +14,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
 
     [Test(CheckId.CheckTriggersAttribute, Category.QAction)]
-    internal class CheckTriggersAttribute : IValidate/*, ICodeFix, ICompare*/
+    internal class CheckTriggersAttribute : IValidate, ICodeFix/*, ICompare*/
     {
         public List<IValidationResult> Validate(ValidatorContext context)
         {
@@ -33,16 +33,22 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
                 // No need to check this QAction further if it's a preCompile QAction
                 if (isPrecompile)
                 {
-                    // TODO: an excessive attribute should be thrown if triggers attribute is present
+                    if (triggers != null)
+                    {
+                        results.Add(Error.ExcessiveAttributeOnPrecompile(this, qAction, triggers, qAction.Id.RawValue));
+                    }
+
                     continue;
                 }
 
                 // No need to check this QAction further if triggered by a multi-threaded timer (qactionBefore)
                 if (qAction.GetTriggerTimers(context.ProtocolModel.RelationManager).Any())
                 {
-                    // TODO: an excessive attribute could potentially be thrown if triggers attribute is present
-                    // Indeed, when a QAction is directly triggered by the timer via qactionBefore or qactionAfter, it doesn't really make sense to also trigger it on a group.
-                    // The QAction triggered on group is meant to get data directly from that group while triggering it with qactionBefore or qactionAfter won't have that data available so such scenario shouldn't happen.
+                    if (triggers != null)
+                    {
+                        results.Add(Error.ExcessiveAttributeOnTimer(this, qAction, triggers, qAction.Id.RawValue));
+                    }
+
                     continue;
                 }
 
@@ -117,20 +123,38 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
             return results;
         }
 
-        ////public ICodeFixResult Fix(CodeFixContext context)
-        ////{
-        ////    CodeFixResult result = new CodeFixResult();
+        public ICodeFixResult Fix(CodeFixContext context)
+        {
+            CodeFixResult result = new CodeFixResult();
 
-        ////    switch (context.Result.ErrorId)
-        ////    {
+            switch (context.Result.ErrorId)
+            {
+                case ErrorIds.ExcessiveAttributeOnPrecompile:
+                case ErrorIds.ExcessiveAttributeOnTimer:
+                    if (!(context.Result.ReferenceNode is IQActionsQAction readQAction))
+                    {
+                        result.Message = "'readQAction' is null.";
+                        break;
+                    }
 
-        ////        default:
-        ////            result.Message = String.Format("This error ({0}) isn't implemented.", context.Result.ErrorId.ToString());
-        ////            break;
-        ////    }
+                    var editQAction = context.Protocol?.QActions?.Get(readQAction);
+                    if (editQAction == null)
+                    {
+                        result.Message = "'editQAction' is null.";
+                        break;
+                    }
 
-        ////    return result;
-        ////}
+                    editQAction.Triggers = null;
+                    result.Success = true;
+                    break;
+
+                default:
+                    result.Message = $"This error ({context.Result.ErrorId}) isn't implemented.";
+                    break;
+            }
+
+            return result;
+        }
 
         ////public List<IValidationResult> Compare(MajorChangeCheckContext context)
         ////{
