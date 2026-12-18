@@ -1,0 +1,269 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckSameTableDeadlock_Valid</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<Param id="10">
+			<Name>StandaloneRead</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="1000">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>MyTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>MyTable_Val</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1003">
+			<Name>MyTable_Val</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1004">
+			<Name>MyTable_Flag</Name>
+			<Type>write bit</Type>
+		</Param>
+
+		<Param id="2000">
+			<Name>OtherTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="2002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>OtherTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2002">
+			<Name>OtherTable_Val</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2003">
+			<Name>OtherTable_Val</Name>
+			<Type>write</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" name="PreCompile" encoding="csharp" options="precompile">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public static class SharedHelper
+{
+	public static void MutateMyTable(SLProtocol protocol)
+	{
+		protocol.SetRow(1000, "k", new object[] { "k", "v" });
+	}
+}]]>
+		</QAction>
+
+		<!-- No row="true" -->
+		<QAction id="10" name="NoRowAttr" encoding="csharp" triggers="1002">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.SetParameter(Parameter.Mytable.Pid.mytable_val, "v");
+		protocol.FillArray(Parameter.Mytable.tablePid, new object[] { new object[0] });
+		protocol.DeleteRow(1000, "k");
+		protocol.mytable.DeleteRow("k");
+	}
+}]]>
+		</QAction>
+
+		<!-- Queued QAction runs after lock release -->
+		<QAction id="11" name="QueuedQAction" encoding="csharp" triggers="1002" row="true" options="queued">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.SetParameter(1002, "v");
+		protocol.mytable.DeleteRow("k");
+	}
+}]]>
+		</QAction>
+
+		<!-- Group-triggered QAction -->
+		<QAction id="12" name="GroupQAction" encoding="csharp" triggers="100" row="true" options="group">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.FillArray(1000, new object[] { new object[0] });
+	}
+}]]>
+		</QAction>
+
+		<!-- Multithreaded timer QAction -->
+		<QAction id="13" name="TimerQAction" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.DeleteRow(1000, "k");
+	}
+}]]>
+		</QAction>
+
+		<!-- Write column trigger with row="true" mutating own table is VALID -->
+		<QAction id="14" name="WriteColumnTrigger" encoding="csharp" triggers="1003" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.SetParameterIndexByKey(1000, "k", 1, "v");
+		protocol.DeleteRow(1000, "k");
+		protocol.mytable.SetRow("k", new object[] { "k", "v" });
+		protocol.SetParameter(1002, "v");
+	}
+}]]>
+		</QAction>
+
+		<!-- Write bit column trigger with row="true" mutating own table is VALID -->
+		<QAction id="15" name="WriteBitColumnTrigger" encoding="csharp" triggers="1004" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.SetRow(1000, "k", new object[] { "k", "v" });
+	}
+}]]>
+		</QAction>
+
+		<!-- Mutating DIFFERENT table, standalone param, internal PID, or dynamic var is VALID -->
+		<QAction id="16" name="OtherTableAndStandalone" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.SetRow(2000, "k", new object[] { "k", "v" });
+		protocol.FillArray(Parameter.Othertable.tablePid, new object[] { new object[0] });
+		protocol.othertable.DeleteRow("k");
+		protocol.SetParameter(2002, "v");
+		protocol.SetParameterByName("OtherTable_Val", "v");
+
+		// Standalone param & internal PID
+		protocol.SetParameter(10, "v");
+		protocol.SetParameter(65001, "v");
+
+		// Non-static PID variable
+		int dynPid = protocol.GetTriggerParameter();
+		protocol.SetParameter(dynPid, "v");
+	}
+}]]>
+		</QAction>
+
+		<!-- Triggered by standalone read param with row="true" -->
+		<QAction id="17" name="StandaloneTrigger" encoding="csharp" triggers="10" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetRow(1000, "k", new object[] { "k", "v" });
+	}
+}]]>
+		</QAction>
+
+		<!-- Uncalled private helper mutating table 1000 while Run only mutates table 2000 -->
+		<QAction id="18" name="UncalledHelper" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetRow(2000, "k", new object[] { "k", "v" });
+	}
+
+	private static void UnusedHelper(SLProtocol protocol)
+	{
+		protocol.SetRow(1000, "k", new object[] { "k", "v" });
+	}
+}]]>
+		</QAction>
+
+		<!-- Recursive helper mutating only table 2000 -->
+		<QAction id="19" name="RecursiveSafeHelper" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		RecursiveUpdate(protocol, 3, 2000);
+	}
+
+	private static void RecursiveUpdate(SLProtocol protocol, int depth, int tablePid)
+	{
+		if (depth <= 0)
+		{
+			return;
+		}
+
+		protocol.SetRow(tablePid, "k", new object[] { "k", "v" });
+		RecursiveUpdate(protocol, depth - 1, tablePid);
+	}
+}]]>
+		</QAction>
+
+		<!-- Separate entry points for read col of 1000 and write col of 2000 -->
+		<QAction id="20" name="SeparateEntryPoints" encoding="csharp" triggers="1002;2003" entryPoint="QAction.OnRead;QAction.OnWrite" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void OnRead(SLProtocol protocol)
+	{
+		// Read column of 1000 mutating 2000 is safe
+		protocol.SetRow(2000, "k", new object[] { "k", "v" });
+	}
+
+	public static void OnWrite(SLProtocol protocol)
+	{
+		// Write column of 2000 mutating 2000 is valid
+		protocol.SetRow(2000, "k", new object[] { "k", "v" });
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+	<Groups>
+		<Group id="100" />
+	</Groups>
+
+	<Timers>
+		<Timer id="1" options="qactionBefore:13">
+			<Content>
+				<Group>100</Group>
+			</Content>
+		</Timer>
+	</Timers>
+
+</Protocol>
