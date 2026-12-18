@@ -10,5 +10,48 @@
 				<LengthType>next param</LengthType>
 			</Interprete>
 		</Param>
+		<Param id="11" save="true">
+			<Name>SavedDummyParam</Name>
+			<Type>dummy</Type>
+		</Param>
+		<Param id="12" save="true">
+			<Name>SavedFixedParam</Name>
+			<Type>fixed</Type>
+		</Param>
+		<Param id="13">
+			<Name>UnsavedReadParam</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="14">
+			<Name>UnsavedWriteParam</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="100">
+			<Name>TableWithoutSaveAttribute</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="101" type="retrieved" />
+				<ColumnOption idx="1" pid="102" type="retrieved" options=";save" />
+			</ArrayOptions>
+		</Param>
+		<Param id="101">
+			<Name>TableWithoutSaveAttribute_PK</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="102">
+			<Name>TableWithoutSaveAttribute_SavedCol</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="200" save="true">
+			<Name>SavedMatrix</Name>
+			<Type options="dimensions=4,4;columntypes=201:0-3">array</Type>
+			<Measurement>
+				<Type>matrix</Type>
+			</Measurement>
+		</Param>
+		<Param id="201">
+			<Name>SavedMatrix_Col</Name>
+			<Type>read</Type>
+		</Param>
 	</Params>
 </Protocol>

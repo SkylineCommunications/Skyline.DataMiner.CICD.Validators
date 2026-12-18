@@ -1,0 +1,59 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<!-- Retrieved saved column without Response (valid), SNMP unsaved column (valid), Response unsaved column (valid) -->
+		<Param id="1000">
+			<Name>NormalTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options=";save" />
+				<ColumnOption idx="1" pid="1002" type="snmp" options="" />
+				<ColumnOption idx="2" pid="1003" type="retrieved" options="" />
+				<ColumnOption idx="3" pid="1004" type="autoincrement" options=";save" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>NormalTable_RetrievedSaved</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>NormalTable_SnmpUnsaved</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1003">
+			<Name>NormalTable_ResponseUnsaved</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1004">
+			<Name>NormalTable_AutoIncrementSaved</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Base table with response column duplicated onto view table with ;save (duplicateAs must not leak response check onto view table) -->
+		<Param id="2000">
+			<Name>BaseTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001" duplicateAs="20001">
+			<Name>BaseTable_ResponseUnsaved</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="20000">
+			<Name>ViewTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";view=2000">
+				<ColumnOption idx="0" pid="20001" type="retrieved" options=";view=2001;save" />
+			</ArrayOptions>
+		</Param>
+	</Params>
+	<Responses>
+		<Response id="1">
+			<Content>
+				<Param>1003</Param>
+				<Param>2001</Param>
+			</Content>
+		</Response>
+	</Responses>
+</Protocol>

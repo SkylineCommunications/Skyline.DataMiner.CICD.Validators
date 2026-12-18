@@ -1,0 +1,16 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="100" save="true">
+			<Name>LeadingSpace</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="101" save="true">
+			<Name>TrailingSpace</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="102" save="true">
+			<Name>SurroundingSpaces</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

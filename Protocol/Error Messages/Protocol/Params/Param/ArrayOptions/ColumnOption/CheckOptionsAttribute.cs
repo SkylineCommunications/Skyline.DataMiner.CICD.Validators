@@ -209,6 +209,28 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult UnrecommendedSavedColumn(IValidate test, IReadable referenceNode, IReadable positionNode, string columnPid, string tablePid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckOptionsAttribute,
+                ErrorId = ErrorIds.UnrecommendedSavedColumn,
+                FullId = "2.38.12",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Unrecommended use of 'save' option in 'ColumnOption@options' attribute on column '{0}'. Table PID '{1}'.", columnPid, tablePid),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
@@ -222,6 +244,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint ForeignKeyColumnInvalidInterpreteType = 7;
         public const uint ForeignKeyColumnInvalidMeasurementType = 8;
         public const uint ForeignKeyColumnInvalidType = 9;
+        public const uint UnrecommendedSavedColumn = 12;
     }
 
     /// <summary>

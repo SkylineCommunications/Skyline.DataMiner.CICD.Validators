@@ -19,7 +19,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     using static Skyline.DataMiner.CICD.Models.Protocol.Read.ColumnOptionOptions;
 
     [Test(CheckId.CheckOptionsAttribute, Category.Param)]
-    internal class CheckOptionsAttribute : IValidate/*, ICodeFix, ICompare*/
+    internal class CheckOptionsAttribute : IValidate, ICodeFix/*, ICompare*/
     {
         public List<IValidationResult> Validate(ValidatorContext context)
         {
@@ -47,27 +47,81 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                     helper.CheckViewTable(hasFilterChange, column, options);
                     helper.CheckForeignKey(column, options);
                     helper.CheckOptionsRequiringRTDisplay(column, options);
-                    ////helper.CheckSave(column, options);
+                    helper.CheckSave(column, options);
                 }
             }
 
             return results;
         }
 
-        ////public ICodeFixResult Fix(CodeFixContext context)
-        ////{
-        ////    CodeFixResult result = new CodeFixResult();
+        public ICodeFixResult Fix(CodeFixContext context)
+        {
+            CodeFixResult result = new CodeFixResult();
 
-        ////    switch (context.Result.ErrorId)
-        ////    {
+            if (context.Protocol?.Params == null)
+            {
+                result.Message = "No Params found.";
+                return result;
+            }
 
-        ////        default:
-        ////            result.Message = $"This error ({context.Result.ErrorId.ToString()}) isn't implemented.";
-        ////            break;
-        ////    }
+            var tableReadNode = context.Result.ReferenceNode as IParamsParam;
+            if (tableReadNode == null)
+            {
+                result.Message = "'tableReadNode' is null.";
+                return result;
+            }
 
-        ////    return result;
-        ////}
+            var tableEditNode = context.Protocol.Params.Get(tableReadNode);
+            if (tableEditNode == null)
+            {
+                result.Message = "'tableEditNode' is null.";
+                return result;
+            }
+
+            switch (context.Result.ErrorId)
+            {
+                case ErrorIds.UnrecommendedSavedColumn:
+                    {
+                        if (!context.Result.ExtraData.TryGetValue(ExtraData.ColumnOption, out object extraObj) ||
+                            !(extraObj is ITypeColumnOption columnOptionReadNode))
+                        {
+                            result.Message = "ExtraData[ColumnOption] is not of type ITypeColumnOption.";
+                            return result;
+                        }
+
+                        var columnOptionEditNode = tableEditNode.ArrayOptions?.Get(columnOptionReadNode);
+                        if (columnOptionEditNode == null)
+                        {
+                            result.Message = "'columnOptionEditNode' is null.";
+                            return result;
+                        }
+
+                        if (columnOptionEditNode.Options?.Value != null)
+                        {
+                            List<string> options = columnOptionEditNode.Options.Value.Split(';').ToList();
+                            options.RemoveAll(o => String.Equals(o.Trim(), "save", StringComparison.OrdinalIgnoreCase));
+
+                            if (options.All(String.IsNullOrWhiteSpace))
+                            {
+                                columnOptionEditNode.Options = null;
+                            }
+                            else
+                            {
+                                columnOptionEditNode.Options.Value = String.Join(";", options);
+                            }
+                        }
+
+                        result.Success = true;
+                        break;
+                    }
+
+                default:
+                    result.Message = $"This error ({context.Result.ErrorId.ToString()}) isn't implemented.";
+                    break;
+            }
+
+            return result;
+        }
 
         ////public List<IValidationResult> Compare(MajorChangeCheckContext context)
         ////{
@@ -75,6 +129,11 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
         ////    return results;
         ////}
+    }
+
+    internal enum ExtraData
+    {
+        ColumnOption,
     }
 
     internal class ValidateHelper
@@ -87,6 +146,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
         private readonly IParamsParam tableParam;
         private readonly IEnumerable<(uint? idx, string pid, IParamsParam columnParam)> tableColumns;
+        private readonly IEnumerable<(uint? idx, string pid, IParamsParam columnParam)> ownTableColumns;
 
         public ValidateHelper(IValidate test, ValidatorContext context, List<IValidationResult> results, IParamsParam tableParam)
         {
@@ -98,6 +158,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
             this.tableParam = tableParam;
             this.tableColumns = tableParam.GetColumns(relationManager, returnBaseColumnsIfDuplicateAs: true);
+            this.ownTableColumns = tableParam.GetColumns(relationManager, returnBaseColumnsIfDuplicateAs: false);
         }
 
         public void CheckViewTable(bool hasFilterChange, ITypeColumnOption columnOption, ColumnOptionOptions options)
@@ -224,6 +285,31 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 }
 
                 // ForeignKey part more deeply handled by CheckForeignKey method
+            }
+        }
+
+        public void CheckSave(ITypeColumnOption columnOption, ColumnOptionOptions options)
+        {
+            if (!options.IsSaved)
+            {
+                return;
+            }
+
+            bool isSnmpColumn = columnOption.Type?.Value == EnumColumnOptionType.Snmp;
+
+            IParamsParam columnParam = null;
+            if (columnOption.Pid?.Value != null &&
+                TryGetColumn(ownTableColumns, Convert.ToString(columnOption.Pid.Value), out var column))
+            {
+                columnParam = column.param;
+            }
+
+            bool isResponsePopulated = columnParam != null && columnParam.GetResponses(relationManager).Any();
+
+            if (isSnmpColumn || isResponsePopulated)
+            {
+                results.Add(Error.UnrecommendedSavedColumn(test, tableParam, columnOption, columnOption.Pid?.RawValue, tableParam.Id.RawValue)
+                    .WithExtraData(ExtraData.ColumnOption, columnOption));
             }
         }
 
@@ -365,7 +451,12 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
         private bool TryGetColumn(string columnPid, out (uint? idx, string pid, IParamsParam param) column)
         {
-            foreach ((uint? idx, string pid, IParamsParam param) tableColumn in tableColumns)
+            return TryGetColumn(tableColumns, columnPid, out column);
+        }
+
+        private bool TryGetColumn(IEnumerable<(uint? idx, string pid, IParamsParam param)> columns, string columnPid, out (uint? idx, string pid, IParamsParam param) column)
+        {
+            foreach ((uint? idx, string pid, IParamsParam param) tableColumn in columns)
             {
                 if (tableColumn.pid != columnPid)
                 {

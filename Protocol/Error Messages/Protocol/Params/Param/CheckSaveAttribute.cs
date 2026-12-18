@@ -33,11 +33,172 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult EmptyAttribute(IValidate test, IReadable referenceNode, IReadable positionNode, string paramId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.EmptyAttribute,
+                FullId = "2.77.2",
+                Category = Category.Param,
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Empty attribute '{0}' in {1} '{2}'.", "Param@save", "Param", paramId),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult InvalidValue(IValidate test, IReadable referenceNode, IReadable positionNode, string attributeValue, string paramId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.InvalidValue,
+                FullId = "2.77.3",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Invalid value '{1}' in attribute '{0}'. Possible values '{2}'. {3} {4} '{5}'.", "Param@save", attributeValue, "true, false", "Param", "ID", paramId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult UntrimmedAttribute(IValidate test, IReadable referenceNode, IReadable positionNode, string paramId, string untrimmedValue)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.UntrimmedAttribute,
+                FullId = "2.77.4",
+                Category = Category.Param,
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Untrimmed attribute '{0}' in {1} '{2}'. Current value '{3}'.", "Param@save", "Param", paramId, untrimmedValue),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult ExcessiveFalseAttribute(IValidate test, IReadable referenceNode, IReadable positionNode, string paramId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.ExcessiveFalseAttribute,
+                FullId = "2.77.5",
+                Category = Category.Param,
+                Severity = Severity.Warning,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Excessive attribute 'Param@save' with value 'false'. Param ID '{0}'.", paramId),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult UnsupportedSaveOnWriteParam(IValidate test, IReadable referenceNode, IReadable positionNode, string paramType, string paramId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.UnsupportedSaveOnWriteParam,
+                FullId = "2.77.6",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Unsupported attribute '{0}' in combination with '{1}' '{2}'. {3} {4} '{5}'.", "Param@save", "Param/Type", paramType, "Param", "ID", paramId),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult UnrecommendedSaveOnColumnParam(IValidate test, IReadable referenceNode, IReadable positionNode, string columnPid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.UnrecommendedSaveOnColumnParam,
+                FullId = "2.77.7",
+                Category = Category.Param,
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Unrecommended use of 'Param@save' attribute on column Param '{0}'.", columnPid),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult UnsupportedSaveOnTable(IValidate test, IReadable referenceNode, IReadable positionNode, string tablePid)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckSaveAttribute,
+                ErrorId = ErrorIds.UnsupportedSaveOnTable,
+                FullId = "2.77.8",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Unsupported attribute '{0}' in {1} '{2}'.", "Param@save", "Table", tablePid),
+                HasCodeFix = true,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint UnrecommendedSavedReadParam = 1;
+        public const uint EmptyAttribute = 2;
+        public const uint InvalidValue = 3;
+        public const uint UntrimmedAttribute = 4;
+        public const uint ExcessiveFalseAttribute = 5;
+        public const uint UnsupportedSaveOnWriteParam = 6;
+        public const uint UnrecommendedSaveOnColumnParam = 7;
+        public const uint UnsupportedSaveOnTable = 8;
     }
 
     /// <summary>

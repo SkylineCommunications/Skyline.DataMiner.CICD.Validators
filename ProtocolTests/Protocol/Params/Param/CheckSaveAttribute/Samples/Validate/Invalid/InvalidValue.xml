@@ -1,0 +1,16 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="100" save="invalid">
+			<Name>InvalidSave</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="101" save="  1  ">
+			<Name>NumericSave</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="102" save="yes">
+			<Name>YesSave</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

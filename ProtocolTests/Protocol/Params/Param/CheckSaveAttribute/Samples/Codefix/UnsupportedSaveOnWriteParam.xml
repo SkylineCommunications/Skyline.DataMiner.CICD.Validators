@@ -1,0 +1,27 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="100">
+			<Name>WriteParam</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="101">
+			<Name>WriteBitParam</Name>
+			<Type>write bit</Type>
+		</Param>
+		<Param id="1000">
+			<Name>Table</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>Column</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1051">
+			<Name>Column</Name>
+			<Type>write</Type>
+		</Param>
+	</Params>
+</Protocol>

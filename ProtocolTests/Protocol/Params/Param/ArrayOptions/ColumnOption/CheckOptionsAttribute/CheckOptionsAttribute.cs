@@ -2,10 +2,13 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOpt
 {
     using System.Collections.Generic;
 
+    using FluentAssertions;
+
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOptionsAttribute;
 
@@ -75,6 +78,19 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOpt
             {
                 TestType = Generic.TestType.Valid,
                 FileName = "ValidRelations_RecursiveRelations",
+                ExpectedResults = new List<IValidationResult>()
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_ValidSavedColumns()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "ValidSavedColumns",
                 ExpectedResults = new List<IValidationResult>()
             };
 
@@ -282,7 +298,68 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOpt
             Generic.Validate(test, data);
         }
 
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_UnrecommendedSavedColumn()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "UnrecommendedSavedColumn",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.UnrecommendedSavedColumn(null, null, null, "1001", "1000"),
+                    Error.UnrecommendedSavedColumn(null, null, null, "1002", "1000"),
+                    Error.UnrecommendedSavedColumn(null, null, null, "2001", "2000"),
+                    Error.UnrecommendedSavedColumn(null, null, null, "2002", "2000"),
+                    Error.UnrecommendedSavedColumn(null, null, null, "3001", "3000"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
         #endregion
+    }
+
+    [TestClass]
+    public class CodeFix
+    {
+        private readonly ICodeFix codeFix = new CheckOptionsAttribute();
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_UnrecommendedSavedColumn()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "UnrecommendedSavedColumn",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+    }
+
+    [TestClass]
+    public class ErrorMessages
+    {
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_UnrecommendedSavedColumn()
+        {
+            // Create ErrorMessage
+            var message = Error.UnrecommendedSavedColumn(null, null, null, "columnPid", "tablePid");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Unrecommended use of 'save' option in 'ColumnOption@options' attribute on column 'columnPid'. Table PID 'tablePid'.",
+                HasCodeFix = true,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
     }
 
     [TestClass]

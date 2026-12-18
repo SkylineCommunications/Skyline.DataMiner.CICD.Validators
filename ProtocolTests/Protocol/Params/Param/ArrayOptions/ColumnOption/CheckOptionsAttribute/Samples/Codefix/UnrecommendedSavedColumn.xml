@@ -1,0 +1,72 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<!-- SNMP columns with ;save -->
+		<Param id="1000">
+			<Name>SnmpTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="snmp" />
+				<ColumnOption idx="1" pid="1002" type="snmp" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>SnmpTable_Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>SnmpTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Response-populated retrieved columns with ;save -->
+		<Param id="2000">
+			<Name>ResponseTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options=";indexColumn" />
+				<ColumnOption idx="1" pid="2002" type="retrieved" options="indexColumn" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>ResponseTable_Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2002">
+			<Name>ResponseTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Base table with SNMP+;save and duplicateAs view table (must emit once on base table only) -->
+		<Param id="3000">
+			<Name>BaseTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="3001" type="snmp" />
+			</ArrayOptions>
+		</Param>
+		<Param id="3001" duplicateAs="4001">
+			<Name>BaseTable_Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="4000">
+			<Name>ViewTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";view=3000">
+				<ColumnOption idx="0" pid="4001" type="retrieved" options=";view=3001;save" />
+			</ArrayOptions>
+		</Param>
+	</Params>
+	<Responses>
+		<Response id="1">
+			<Content>
+				<Param>2001</Param>
+				<Param>2002</Param>
+			</Content>
+		</Response>
+		<Response id="2">
+			<Content>
+				<Param>3001</Param>
+			</Content>
+		</Response>
+	</Responses>
+</Protocol>
