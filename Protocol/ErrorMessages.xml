@@ -6174,6 +6174,39 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="10">
+								<Name>UnsupportedHeaderOptionOnDateTimeColumn</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Unsupported header option '{0}' on DateTime column '{1}'. Table PID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">headerOption</InputParameter>
+										<InputParameter id="1">columnPid</InputParameter>
+										<InputParameter id="2">tablePid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="11">
+								<Name>MissingDisableHeaderSumOnDateTimeColumn</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Missing 'disableHeaderSum' option in 'ColumnOption@options' for monitored DateTime column '{0}'. Table PID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">columnPid</InputParameter>
+										<InputParameter id="1">tablePid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="39">
@@ -8992,6 +9025,186 @@
 								<Source>Validator</Source>
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
+					<Check id="80">
+						<Name namespace="Protocol.Params.Param.Interprete.Decimals">CheckDecimalsTag</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>MissingTagForDateTime</Name>
+								<GroupDescription />
+								<Description templateId="1010">
+									<InputParameters>
+										<InputParameter id="0" value="Interprete/Decimals">tagName</InputParameter>
+										<InputParameter id="1" value="8">expectedValue</InputParameter>
+										<InputParameter id="2" value="DateTime Param">itemKind</InputParameter>
+										<InputParameter id="3">paramId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>EmptyTag</Name>
+								<GroupDescription />
+								<Description templateId="2001">
+									<InputParameters>
+										<InputParameter id="0" value="Interprete/Decimals">tagName</InputParameter>
+										<InputParameter id="1" value="Param">itemKind</InputParameter>
+										<InputParameter id="2">paramId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>InvalidValue</Name>
+								<GroupDescription />
+								<Description templateId="4001">
+									<InputParameters>
+										<InputParameter id="0">tagValue</InputParameter>
+										<InputParameter id="1" value="Interprete/Decimals">tagName</InputParameter>
+										<InputParameter id="2" value="Param">itemKind</InputParameter>
+										<InputParameter id="3">paramId</InputParameter>
+										<InputParameter id="4" value="ID">idOrPid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="4">
+								<Name>UntrimmedTag</Name>
+								<GroupDescription />
+								<Description templateId="3001">
+									<InputParameters>
+										<InputParameter id="0" value="Interprete/Decimals">tagName</InputParameter>
+										<InputParameter id="1" value="Param">itemKind</InputParameter>
+										<InputParameter id="2">paramId</InputParameter>
+										<InputParameter id="3">untrimmedValue</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Warning</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="5">
+								<Name>UnexpectedValueForDateTime</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Unexpected value '{0}' in tag 'Interprete/Decimals' for DateTime Param '{1}'. Expected value '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">currentValue</InputParameter>
+										<InputParameter id="1">paramId</InputParameter>
+										<InputParameter id="2" value="8">expectedValue</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
+					<Check id="81">
+						<Name namespace="Protocol.Params.Param.Display.Decimals">CheckDecimalsTag</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>MissingTagForDateTime</Name>
+								<GroupDescription />
+								<Description templateId="1010">
+									<InputParameters>
+										<InputParameter id="0" value="Display/Decimals">tagName</InputParameter>
+										<InputParameter id="1" value="8">expectedValue</InputParameter>
+										<InputParameter id="2" value="DateTime Param">itemKind</InputParameter>
+										<InputParameter id="3">paramId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>EmptyTag</Name>
+								<GroupDescription />
+								<Description templateId="2001">
+									<InputParameters>
+										<InputParameter id="0" value="Display/Decimals">tagName</InputParameter>
+										<InputParameter id="1" value="Param">itemKind</InputParameter>
+										<InputParameter id="2">paramId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="3">
+								<Name>InvalidValue</Name>
+								<GroupDescription />
+								<Description templateId="4001">
+									<InputParameters>
+										<InputParameter id="0">tagValue</InputParameter>
+										<InputParameter id="1" value="Display/Decimals">tagName</InputParameter>
+										<InputParameter id="2" value="Param">itemKind</InputParameter>
+										<InputParameter id="3">paramId</InputParameter>
+										<InputParameter id="4" value="ID">idOrPid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="4">
+								<Name>UntrimmedTag</Name>
+								<GroupDescription />
+								<Description templateId="3001">
+									<InputParameters>
+										<InputParameter id="0" value="Display/Decimals">tagName</InputParameter>
+										<InputParameter id="1" value="Param">itemKind</InputParameter>
+										<InputParameter id="2">paramId</InputParameter>
+										<InputParameter id="3">untrimmedValue</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Warning</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="5">
+								<Name>UnexpectedValueForDateTime</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Unexpected value '{0}' in tag 'Display/Decimals' for DateTime Param '{1}'. Expected value '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">currentValue</InputParameter>
+										<InputParameter id="1">paramId</InputParameter>
+										<InputParameter id="2" value="8">expectedValue</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>True</HasCodeFix>
 							</ErrorMessage>
 						</ErrorMessages>
 					</Check>

@@ -1,0 +1,102 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<!-- Non-DateTime without Decimals -->
+		<Param id="1">
+			<Name>NormalNumber</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+			</Interprete>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+
+		<!-- Non-DateTime with custom Decimals -->
+		<Param id="2">
+			<Name>NumberWithDecimals</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+				<Decimals>2</Decimals>
+			</Interprete>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+
+		<!-- Time-only parameters do not require Decimals=8 -->
+		<Param id="3">
+			<Name>TimeParam</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+			</Interprete>
+			<Measurement>
+				<Type options="time">number</Type>
+			</Measurement>
+		</Param>
+
+		<Param id="4">
+			<Name>TimeOfDayParam</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+			</Interprete>
+			<Measurement>
+				<Type options="time of day">number</Type>
+			</Measurement>
+		</Param>
+
+		<!-- DateTime / Date / DateTime:minute with Decimals=8 -->
+		<Param id="10">
+			<Name>DateTimeRead</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+				<Decimals>8</Decimals>
+			</Interprete>
+			<Measurement>
+				<Type options="datetime">number</Type>
+			</Measurement>
+		</Param>
+
+		<Param id="11">
+			<Name>DateRead</Name>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+				<Decimals>8</Decimals>
+			</Interprete>
+			<Measurement>
+				<Type options="date">number</Type>
+			</Measurement>
+		</Param>
+
+		<Param id="12">
+			<Name>DateTimeMinuteWrite</Name>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<LengthType>next param</LengthType>
+				<Type>double</Type>
+				<Decimals>8</Decimals>
+			</Interprete>
+			<Measurement>
+				<Type options="datetime:minute">number</Type>
+			</Measurement>
+		</Param>
+	</Params>
+</Protocol>

@@ -1,0 +1,42 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="1000">
+			<Name>DateTimeTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options=";enableHeaderSum" />
+				<ColumnOption idx="2" pid="1003" type="retrieved" options=";save;enableHeaderAvg;disableHeaderSum" />
+				<ColumnOption idx="3" pid="1004" type="retrieved" options=";enableHeaderMin;enableHeaderMax" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>DateTimeTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>DateTimeTable_Col1</Name>
+			<Type>read</Type>
+			<Measurement>
+				<Type options="datetime">number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1003">
+			<Name>DateTimeTable_Col2</Name>
+			<Type>read</Type>
+			<Alarm>
+				<Monitored>true</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type options="date">number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1004">
+			<Name>DateTimeTable_Col3</Name>
+			<Type>read</Type>
+			<Measurement>
+				<Type options="datetime:minute">number</Type>
+			</Measurement>
+		</Param>
+	</Params>
+</Protocol>

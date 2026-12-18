@@ -4,6 +4,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     using System.Collections.Generic;
     using System.Linq;
 
+    using Skyline.DataMiner.CICD.Models.Protocol.Edit;
     using Skyline.DataMiner.CICD.Models.Protocol.Enums;
     using Skyline.DataMiner.CICD.Models.Protocol.Read;
     using Skyline.DataMiner.CICD.Models.Protocol.Read.Interfaces;
@@ -19,7 +20,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     using static Skyline.DataMiner.CICD.Models.Protocol.Read.ColumnOptionOptions;
 
     [Test(CheckId.CheckOptionsAttribute, Category.Param)]
-    internal class CheckOptionsAttribute : IValidate/*, ICodeFix, ICompare*/
+    internal class CheckOptionsAttribute : IValidate, ICodeFix/*, ICompare*/
     {
         public List<IValidationResult> Validate(ValidatorContext context)
         {
@@ -39,6 +40,9 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 foreach (var column in arrayOptions)
                 {
                     ColumnOptionOptions options = column.GetOptions();
+
+                    helper.CheckDateTimeHeaderOptions(column, options);
+
                     if (options == null)
                     {
                         continue;
@@ -54,20 +58,103 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
             return results;
         }
 
-        ////public ICodeFixResult Fix(CodeFixContext context)
-        ////{
-        ////    CodeFixResult result = new CodeFixResult();
+        public ICodeFixResult Fix(CodeFixContext context)
+        {
+            CodeFixResult result = new CodeFixResult();
 
-        ////    switch (context.Result.ErrorId)
-        ////    {
+            if (context.Protocol?.Params == null)
+            {
+                result.Message = "No Params found.";
+                return result;
+            }
 
-        ////        default:
-        ////            result.Message = $"This error ({context.Result.ErrorId.ToString()}) isn't implemented.";
-        ////            break;
-        ////    }
+            if (!(context.Result.ReferenceNode is IParamsParam readTableParam))
+            {
+                result.Message = "'readTableParam' is null.";
+                return result;
+            }
 
-        ////    return result;
-        ////}
+            var editTableParam = context.Protocol.Params.Get(readTableParam);
+            if (editTableParam?.ArrayOptions == null)
+            {
+                result.Message = "'editTableParam.ArrayOptions' is null.";
+                return result;
+            }
+
+            if (!context.Result.ExtraData.TryGetValue(ExtraData.ColumnOption, out object columnObj) || !(columnObj is ITypeColumnOption readColumn))
+            {
+                result.Message = "ExtraData[ColumnOption] is missing.";
+                return result;
+            }
+
+            var editColumn = editTableParam.ArrayOptions.Get(readColumn);
+            if (editColumn == null)
+            {
+                result.Message = "'editColumn' is null.";
+                return result;
+            }
+
+            switch (context.Result.ErrorId)
+            {
+                case ErrorIds.UnsupportedHeaderOptionOnDateTimeColumn:
+                    {
+                        if (!context.Result.ExtraData.TryGetValue(ExtraData.HeaderOption, out object optionObj))
+                        {
+                            result.Message = "ExtraData[HeaderOption] is missing.";
+                            break;
+                        }
+
+                        string optionToRemove = Convert.ToString(optionObj);
+                        string currentOptions = editColumn.Options?.Value;
+                        if (currentOptions != null)
+                        {
+                            char separator = readColumn.GetOptions()?.Separator ?? ';';
+                            bool hadLeadingSeparator = currentOptions.StartsWith(separator.ToString());
+                            List<string> remaining = currentOptions
+                                .Split(new[] { separator }, StringSplitOptions.RemoveEmptyEntries)
+                                .Where(o => !String.Equals(o, optionToRemove, StringComparison.OrdinalIgnoreCase))
+                                .ToList();
+
+                            if (remaining.Count == 0)
+                            {
+                                editColumn.Options = null;
+                            }
+                            else
+                            {
+                                string joined = String.Join(separator.ToString(), remaining);
+                                editColumn.Options = new AttributeValue<string>(hadLeadingSeparator ? separator + joined : joined);
+                            }
+                        }
+
+                        result.Success = true;
+                        break;
+                    }
+
+                case ErrorIds.MissingDisableHeaderSumOnDateTimeColumn:
+                    {
+                        char separator = readColumn.GetOptions()?.Separator ?? ';';
+                        string currentOptions = editColumn.Options?.Value;
+                        if (String.IsNullOrWhiteSpace(currentOptions))
+                        {
+                            editColumn.Options = new AttributeValue<string>($"{separator}disableHeaderSum");
+                        }
+                        else
+                        {
+                            string trimmed = currentOptions.TrimEnd(separator);
+                            editColumn.Options = new AttributeValue<string>($"{trimmed}{separator}disableHeaderSum");
+                        }
+
+                        result.Success = true;
+                        break;
+                    }
+
+                default:
+                    result.Message = $"This error ({context.Result.ErrorId}) isn't implemented.";
+                    break;
+            }
+
+            return result;
+        }
 
         ////public List<IValidationResult> Compare(MajorChangeCheckContext context)
         ////{
@@ -75,6 +162,12 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
 
         ////    return results;
         ////}
+    }
+
+    internal enum ExtraData
+    {
+        ColumnOption,
+        HeaderOption,
     }
 
     internal class ValidateHelper
@@ -411,5 +504,49 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
             // Assumed to be fully handled by SLProtocol so shouldn't be taken into account for the RTDisplay check
             ////"indexColumn", "groupBy"
         };
+
+        private static readonly string[] UnsupportedDateTimeHeaderOptions =
+        {
+            "enableHeaderAvg", "enableHeaderMax", "enableHeaderMin", "enableHeaderSum",
+        };
+
+        public void CheckDateTimeHeaderOptions(ITypeColumnOption columnOptionTag, ColumnOptionOptions options)
+        {
+            if (context.ProtocolModel.IsExportedProtocolModel)
+            {
+                return;
+            }
+
+            if (columnOptionTag.Pid?.Value == null ||
+                !TryGetColumn(Convert.ToString(columnOptionTag.Pid.Value), out var column) ||
+                column.param == null ||
+                !column.param.IsDateTime())
+            {
+                return;
+            }
+
+            string[] optionTokens = options != null && !String.IsNullOrWhiteSpace(options.OriginalValue)
+                ? options.OriginalValue.Split(new[] { options.Separator }, StringSplitOptions.RemoveEmptyEntries)
+                : Array.Empty<string>();
+
+            foreach (string token in optionTokens)
+            {
+                if (UnsupportedDateTimeHeaderOptions.Any(h => String.Equals(token, h, StringComparison.OrdinalIgnoreCase)))
+                {
+                    results.Add(
+                        Error.UnsupportedHeaderOptionOnDateTimeColumn(test, tableParam, columnOptionTag, token, column.pid, tableParam.Id?.RawValue)
+                            .WithExtraData(ExtraData.ColumnOption, columnOptionTag)
+                            .WithExtraData(ExtraData.HeaderOption, token));
+                }
+            }
+
+            if (column.param.Alarm?.Monitored?.Value == true &&
+                !optionTokens.Any(token => String.Equals(token, "disableHeaderSum", StringComparison.OrdinalIgnoreCase)))
+            {
+                results.Add(
+                    Error.MissingDisableHeaderSumOnDateTimeColumn(test, tableParam, columnOptionTag, column.pid, tableParam.Id?.RawValue)
+                        .WithExtraData(ExtraData.ColumnOption, columnOptionTag));
+            }
+        }
     }
 }

@@ -1,11 +1,15 @@
 namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOptionsAttribute
 {
+    using System;
     using System.Collections.Generic;
+
+    using FluentAssertions;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOptionsAttribute;
 
@@ -75,6 +79,19 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOpt
             {
                 TestType = Generic.TestType.Valid,
                 FileName = "ValidRelations_RecursiveRelations",
+                ExpectedResults = new List<IValidationResult>()
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_ValidDateTimeColumns()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "ValidDateTimeColumns",
                 ExpectedResults = new List<IValidationResult>()
             };
 
@@ -282,7 +299,112 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.ColumnOption.CheckOpt
             Generic.Validate(test, data);
         }
 
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_UnsupportedHeaderOptionOnDateTimeColumn()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "UnsupportedHeaderOptionOnDateTimeColumn",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.UnsupportedHeaderOptionOnDateTimeColumn(null, null, null, "enableHeaderSum", "1002", "1000"),
+                    Error.UnsupportedHeaderOptionOnDateTimeColumn(null, null, null, "enableHeaderAvg", "1003", "1000"),
+                    Error.UnsupportedHeaderOptionOnDateTimeColumn(null, null, null, "enableHeaderMin", "1004", "1000"),
+                    Error.UnsupportedHeaderOptionOnDateTimeColumn(null, null, null, "enableHeaderMax", "1004", "1000"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_MissingDisableHeaderSumOnDateTimeColumn()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "MissingDisableHeaderSumOnDateTimeColumn",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.MissingDisableHeaderSumOnDateTimeColumn(null, null, null, "1002", "1000"),
+                    Error.MissingDisableHeaderSumOnDateTimeColumn(null, null, null, "1003", "1000"),
+                    Error.MissingDisableHeaderSumOnDateTimeColumn(null, null, null, "1004", "1000"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
         #endregion
+    }
+
+    [TestClass]
+    public class CodeFix
+    {
+        private readonly ICodeFix codeFix = new CheckOptionsAttribute();
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_UnsupportedHeaderOptionOnDateTimeColumn()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "UnsupportedHeaderOptionOnDateTimeColumn",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_MissingDisableHeaderSumOnDateTimeColumn()
+        {
+            Generic.FixData data = new Generic.FixData
+            {
+                FileNameBase = "MissingDisableHeaderSumOnDateTimeColumn",
+            };
+
+            Generic.Fix(codeFix, data);
+        }
+    }
+
+    [TestClass]
+    public class ErrorMessages
+    {
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_UnsupportedHeaderOptionOnDateTimeColumn()
+        {
+            var message = Error.UnsupportedHeaderOptionOnDateTimeColumn(null, null, null, "headerOption", "columnPid", "tablePid");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = String.Empty,
+                Description = "Unsupported header option 'headerOption' on DateTime column 'columnPid'. Table PID 'tablePid'.",
+                HasCodeFix = true,
+            };
+
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void Param_CheckOptionsAttribute_MissingDisableHeaderSumOnDateTimeColumn()
+        {
+            var message = Error.MissingDisableHeaderSumOnDateTimeColumn(null, null, null, "columnPid", "tablePid");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = String.Empty,
+                Description = "Missing 'disableHeaderSum' option in 'ColumnOption@options' for monitored DateTime column 'columnPid'. Table PID 'tablePid'.",
+                HasCodeFix = true,
+            };
+
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
     }
 
     [TestClass]
