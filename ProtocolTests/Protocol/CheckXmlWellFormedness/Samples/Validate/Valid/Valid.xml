@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckXmlWellFormedness_Valid</Name>
+	<Version>1.0.0.1</Version>
+	<Params>
+		<Param id="1">
+			<Name>SampleParam</Name>
+			<Description>Sample &amp; Description</Description>
+		</Param>
+	</Params>
+</Protocol>

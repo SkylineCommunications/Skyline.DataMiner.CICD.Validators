@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckXmlSchema_Valid_Deduplicated</Name>
+	<Compliancies>
+		<MinimumRequiredVersion>10.2.0.0</MinimumRequiredVersion>
+	</Compliancies>
+	<Connections></Connections>
+	<Params>
+		<Param id="1">
+			<Name>Param1</Name>
+			<Type>invalid_param_type</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<RawType>other</RawType>
+			</Interprete>
+			<Display>
+				<RTDisplay>invalid_bool</RTDisplay>
+			</Display>
+		</Param>
+	</Params>
+	<Groups>
+		<Group id="1">
+			<Name>MixedGroup</Name>
+			<Type>poll</Type>
+			<Content>
+				<Pair>1</Pair>
+				<Param>1</Param>
+			</Content>
+		</Group>
+	</Groups>
+</Protocol>

@@ -238,12 +238,13 @@
                 string fixedCode = GetFix(data, pathToClassFile);
 
                 var fixedData = new ProtocolInputData(fixedCode);
-                var wrongData = new ProtocolInputData(editProtocol.EditNode.GetXml());
+                var wrongData = new ProtocolInputData(editDocument.GetXml());
 
                 // WARNING! Currently there is an issue in FluentAssertions regarding the scenario for ArrayOptions, HTTP, ...
                 // When you have a class that inherits from IEnumerable (down the line) and has properties itself, then those properties won't be checked by FluentAssertions.
                 // https://github.com/fluentassertions/fluentassertions/issues/860
                 wrongData.Model.Protocol.Should().BeEquivalentTo(fixedData.Model.Protocol, ExcludePropertiesForFix);
+                wrongData.Document.Declaration.Should().BeEquivalentTo(fixedData.Document.Declaration, ExcludePropertiesForDeclarationFix);
 
                 // Backup check for the situation where a tag inherits IReadableList and has properties.
                 ////editProtocol.EditNode.GetXml().Should().BeEquivalentTo(fixedCode);
@@ -398,6 +399,19 @@
             options.IgnoringCyclicReferences();
             options.ComparingEnumsByName();
             options.AllowingInfiniteRecursion();
+            return options;
+        }
+
+        private static EquivalencyAssertionOptions<XmlDeclaration> ExcludePropertiesForDeclarationFix(EquivalencyAssertionOptions<XmlDeclaration> options)
+        {
+            options.Excluding(x => x.Token)
+                   .Excluding(x => x.ParentNode)
+                   .Excluding(x => x.FirstCharOffset)
+                   .Excluding(x => x.LastCharOffset)
+                   .Excluding(x => x.TotalLength)
+                   .Excluding(x => x.IsSubtreeValid)
+                   .Excluding(x => x.Depth);
+
             return options;
         }
 

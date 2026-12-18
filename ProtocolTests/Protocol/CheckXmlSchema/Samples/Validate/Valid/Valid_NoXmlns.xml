@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Protocol>
+	<Name>CheckXmlSchema_Valid_NoXmlns</Name>
+	<Version>1.0.0.1</Version>
+	<Params>
+		<Param id="1">
+			<Name>Param1</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

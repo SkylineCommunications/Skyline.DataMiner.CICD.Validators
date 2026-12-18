@@ -1,0 +1,3 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckXmlWellFormedness_Valid_NoDeclaration</Name>
+</Protocol>
