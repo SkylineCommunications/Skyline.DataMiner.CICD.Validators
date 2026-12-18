@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckEndlessLoop_Valid_QAction</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<!-- Acyclic param -> QAction -> different param -->
+		<Param id="10">
+			<Name>ValidParam10</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="20">
+			<Name>ValidParam20</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Acyclic Trigger -> Action -> Param -> QAction -> Param -> Trigger -> Action -> Param -->
+		<Param id="100">
+			<Name>ChainParam100</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="101">
+			<Name>ChainParam101</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="102">
+			<Name>ChainParam102</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Table with write/button columns calling SetRow/FillArray/DeleteRow (read columns have no triggers) -->
+		<Param id="200">
+			<Name>ButtonTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="201" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="202" type="retrieved" options="" />
+				<ColumnOption idx="2" pid="203" type="retrieved" options="" />
+				<ColumnOption idx="3" pid="204" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="201">
+			<Name>ButtonTableKey</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="202">
+			<Name>ButtonTableValue</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="203">
+			<Name>ButtonTableDelete</Name>
+			<Type>write</Type>
+			<Measurement>
+				<Type>button</Type>
+			</Measurement>
+		</Param>
+		<Param id="204">
+			<Name>ButtonTableEdit</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Table where QAction triggers on col 301 and only updates col 302 -->
+		<Param id="300">
+			<Name>ColumnTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="301" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="302" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="301">
+			<Name>ColumnTableCol1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="302">
+			<Name>ColumnTableCol2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- SetParameterByName / SetWriteParameterByName / SetReadParameterByName on read/write pair -->
+		<Param id="400">
+			<Name>SharedPair</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="401">
+			<Name>SharedPair</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="410">
+			<Name>SharedPairTwo</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="411">
+			<Name>SharedPairTwo</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Internal PID & dynamic PID -->
+		<Param id="500">
+			<Name>InternalAndDynamic</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Unused helper method & recursive helper -->
+		<Param id="600">
+			<Name>UnusedHelperParam</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="700">
+			<Name>RecursiveHelperParam</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="701">
+			<Name>RecursiveTargetParam</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Non-mutating / unknown name -->
+		<Param id="800">
+			<Name>ReadOnlyAccessParam</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" name="PreCompileLibrary" encoding="csharp" options="precompile">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+namespace Skyline.Protocol
+{
+	public static class Helpers
+	{
+		public static void SetStaticSelfIfTriggered(SLProtocol protocol)
+		{
+			protocol.SetParameter(10, "shouldNotCountAsRoot");
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="10" name="AcyclicParamSet" encoding="csharp" triggers="10">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.validparam20, "value");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="100" name="AcyclicChain" encoding="csharp" triggers="100">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.chainparam101, "next");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="200" name="WriteButtonTableMutation" encoding="csharp" triggers="203">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.SetRow(Parameter.Buttontable.tablePid, "row1", new object[] { null, "val" });
+		protocol.DeleteRow(Parameter.Buttontable.tablePid, "row1");
+		protocol.buttontable.SetRow("row1", new object[] { null, "val" });
+		protocol.buttontable.DeleteRow("row1");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="201" name="WriteColumnTableMutation" encoding="csharp" triggers="204">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.buttontable.FillArray(new object[] { new object[] { "k1" }, new object[] { "v1" } }, null);
+		protocol.FillArrayWithColumn(Parameter.Buttontable.tablePid, Parameter.Buttontable.Pid.buttontablevalue, new object[] { "k1" }, new object[] { "v1" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="300" name="DifferentColumnSet" encoding="csharp" triggers="301">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.FillArrayWithColumn(Parameter.Columntable.tablePid, Parameter.Columntable.Pid.columntablecol2, new object[] { "k1" }, new object[] { "v1" });
+		protocol.columntable.SetColumn(Parameter.Columntable.Pid.columntablecol2, new[] { "k1" }, new object[] { "v1" }, null);
+		protocol.SetParameterIndexByKey(Parameter.Columntable.tablePid, "k1", 2, "v1");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="400" name="ByNameTargetsWrite" encoding="csharp" triggers="400">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameterByName("SharedPair", "v");
+		protocol.SetWriteParameterByName("SharedPair", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="410" name="ByNameTargetsRead" encoding="csharp" triggers="411">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetReadParameterByName("SharedPairTwo", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="500" name="InternalAndDynamicPid" encoding="csharp" triggers="500">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(65001, "internal");
+		int dynamicPid = protocol.GetTriggerParameter();
+		protocol.SetParameter(dynamicPid, "dynamic");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="600" name="UnusedHelperDoesNotTrigger" encoding="csharp" triggers="600">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.validparam20, "ok");
+	}
+
+	private static void UnusedHelper(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.unusedhelperparam, "notCalled");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="700" name="RecursiveCSharpHelper" encoding="csharp" triggers="700">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		RecursiveHelper(protocol, 3);
+	}
+
+	private static void RecursiveHelper(SLProtocol protocol, int depth)
+	{
+		if (depth <= 0)
+		{
+			protocol.SetParameter(Parameter.recursivetargetparam, "done");
+			return;
+		}
+
+		RecursiveHelper(protocol, depth - 1);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="800" name="NonMutatingAndUnknownName" encoding="csharp" triggers="800">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		object val = protocol.GetParameter(800);
+		protocol.SetParameterByName("NonExistingParam", val);
+		protocol.NotifyProtocol(73, 800, null);
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+	<Triggers>
+		<Trigger id="1">
+			<Name>ChainStartTrigger</Name>
+			<On>protocol</On>
+			<Time>after startup</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>1</Id>
+			</Content>
+		</Trigger>
+		<Trigger id="2">
+			<Name>ChainMidTrigger</Name>
+			<On id="101">parameter</On>
+			<Time>change</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>2</Id>
+			</Content>
+		</Trigger>
+	</Triggers>
+
+	<Actions>
+		<Action id="1">
+			<Name>ChainRunAction</Name>
+			<On id="100">parameter</On>
+			<Type>run actions</Type>
+		</Action>
+		<Action id="2">
+			<Name>ChainEndIncrement</Name>
+			<On id="102">parameter</On>
+			<Type>increment</Type>
+		</Action>
+	</Actions>
+</Protocol>

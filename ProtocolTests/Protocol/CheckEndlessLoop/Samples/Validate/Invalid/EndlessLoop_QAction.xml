@@ -1,0 +1,875 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckEndlessLoop_EndlessLoop_QAction</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<!-- 100: Direct self-loop via SetParameter -->
+		<Param id="100">
+			<Name>Qa100Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 200-201: Trigger -> Action -> Param -> QAction -> Param -> Trigger -->
+		<Param id="200">
+			<Name>Qa200Param</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="201">
+			<Name>Qa201Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 300: SLProtocol.CheckTrigger loop -->
+		<Param id="300">
+			<Name>Qa300Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 400: NotifyProtocol(134 NT_CHECK_TRIGGER) & 410: NotifyProtocol(221 NT_RUN_ACTION) -->
+		<Param id="400">
+			<Name>Qa400Param</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="410">
+			<Name>Qa410Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 500-501: Multi-QAction chain (SetParameters + SetParameterBinary) -->
+		<Param id="500">
+			<Name>Qa500Param</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="501">
+			<Name>Qa501Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 600 & 610: Intra-project helper chain + local function -->
+		<Param id="600">
+			<Name>Qa600Param</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="610">
+			<Name>Qa610Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 700, 710, 720: QActionTable methods -->
+		<Param id="700">
+			<Name>Table700</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="701" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="702" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="701">
+			<Name>Table700Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="702">
+			<Name>Table700Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="710">
+			<Name>Table710</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="711" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="712" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="711">
+			<Name>Table710Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="712">
+			<Name>Table710Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="720">
+			<Name>Table720</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="721" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="721">
+			<Name>Table720Col1</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 800, 810, 820, 830: SetParameterIndexByKey, FillArrayWithColumn, SetParametersIndexByKey, ClearAllKeys -->
+		<Param id="800">
+			<Name>Table800</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="801" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="802" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="801">
+			<Name>Table800Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="802">
+			<Name>Table800Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="810">
+			<Name>Table810</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="811" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="812" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="811">
+			<Name>Table810Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="812">
+			<Name>Table810Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="820">
+			<Name>Table820</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="821" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="822" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="821">
+			<Name>Table820Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="822">
+			<Name>Table820Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="830">
+			<Name>Table830</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="831" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="831">
+			<Name>Table830Col1</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 900, 910, 920: ByName methods -->
+		<Param id="900">
+			<Name>Qa900Param</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="910">
+			<Name>Qa910Shared</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="911">
+			<Name>Qa910Shared</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="920">
+			<Name>Qa920Param</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 1000..1070: NotifyProtocol parameter & table codes -->
+		<Param id="1000">
+			<Name>NtSetParam50</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1001">
+			<Name>NtSetParamByName84</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>NtSetParamWithWait167</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1003">
+			<Name>NtSetParamWithHistory256</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1004">
+			<Name>NtSetReadParamByName342</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1005">
+			<Name>NtSetWriteParamByName343</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1006">
+			<Name>NtSetParamById358</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1007">
+			<Name>NtSetParamCheckCond396</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="1050">
+			<Name>NtFillArrayTable193</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1051" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1051">
+			<Name>NtFillArrayTable193Col1</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="1060">
+			<Name>NtFillArrayColTable220</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1061" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1062" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1061">
+			<Name>NtFillArrayColTable220Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1062">
+			<Name>NtFillArrayColTable220Col2</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="1070">
+			<Name>NtSetRowTable225</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1071" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1071">
+			<Name>NtSetRowTable225Col1</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 1100: Conditional call followed by unconditional call to same param -->
+		<Param id="1100">
+			<Name>UnconditionalDominates</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 1200..1240: Additional NotifyProtocol & SLProtocol & QActionTable & property set coverage -->
+		<Param id="1200">
+			<Name>Qa1200Prop</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1210">
+			<Name>Table1210</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1211" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1211">
+			<Name>Table1210Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1220">
+			<Name>Table1220</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1221" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1221">
+			<Name>Table1220Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1230">
+			<Name>Table1230</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1231" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1231">
+			<Name>Table1230Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1240">
+			<Name>Table1240</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1241" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1241">
+			<Name>Table1240Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1250">
+			<Name>Table1250</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1251" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1251">
+			<Name>Table1250Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1260">
+			<Name>Table1260</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1261" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1262" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1261">
+			<Name>Table1260Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1262">
+			<Name>Table1260Col2</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="100" name="SelfLoopSetParameter" encoding="csharp" triggers="100">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.qa100param, "loop");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="200" name="TriggerActionParamQActionLoop" encoding="csharp" triggers="201">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.qa200param, "loop");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="300" name="CheckTriggerLoop" encoding="csharp" triggers="300">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.CheckTrigger(300);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="400" name="NotifyCheckTriggerLoop" encoding="csharp" triggers="400">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(134, 400, null);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="410" name="NotifyRunActionLoop" encoding="csharp" triggers="410">
+			<![CDATA[using Skyline.DataMiner.Net.Messages;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol((int)NotifyType.NT_RUN_ACTION, 410, null);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="500" name="MultiQActionFirst" encoding="csharp" triggers="500">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameters(new[] { Parameter.qa501param }, new object[] { "next" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="501" name="MultiQActionSecond" encoding="csharp" triggers="501">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameterBinary(Parameter.qa500param, new byte[] { 1 });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="600" name="HelperMethodChainLoop" encoding="csharp" triggers="600">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		HelperMethod(protocol);
+	}
+
+	private static void HelperMethod(SLProtocol protocol)
+	{
+		InnerHelper(protocol, Parameter.qa600param);
+	}
+
+	private static void InnerHelper(SLProtocol protocol, int pid)
+	{
+		protocol.SetParameter(pid, "loop");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="610" name="LocalFunctionLoop" encoding="csharp" triggers="610">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		void DoSet()
+		{
+			protocol.SetParameter(Parameter.qa610param, "loop");
+		}
+
+		DoSet();
+	}
+}]]>
+		</QAction>
+
+		<QAction id="700" name="QActionTablePropFillArray" encoding="csharp" triggers="700" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.table700.FillArray(new object[] { new object[] { "k" }, new object[] { "v" } }, null);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="710" name="QActionTableCtorSetColumn" encoding="csharp" triggers="712">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		new QActionTable(protocol, Parameter.Table710.tablePid, "table710").SetColumn(Parameter.Table710.Pid.table710col2, new[] { "k" }, new object[] { "v" }, null);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="720" name="QActionTableDeleteRow" encoding="csharp" triggers="720">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.table720.DeleteRow("k");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="800" name="SetParameterIndexByKeyLoop" encoding="csharp" triggers="802">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameterIndexByKey(Parameter.Table800.tablePid, "k", 2, "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="810" name="FillArrayWithColumnLoop" encoding="csharp" triggers="812">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.FillArrayWithColumn(Parameter.Table810.tablePid, Parameter.Table810.Pid.table810col2, new object[] { "k" }, new object[] { "v" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="820" name="SetParametersIndexByKeyLoop" encoding="csharp" triggers="822">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParametersIndexByKey(new[] { Parameter.Table820.tablePid }, new[] { "k" }, new[] { 2 }, new object[] { "v" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="830" name="ClearAllKeysLoop" encoding="csharp" triggers="830">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.ClearAllKeys(Parameter.Table830.tablePid);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="900" name="SetParameterByNameLoop" encoding="csharp" triggers="900">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameterByName("Qa900Param", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="910" name="SetReadParameterByNameLoop" encoding="csharp" triggers="910">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetReadParameterByName("Qa910Shared", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="920" name="SetParametersByNameLoop" encoding="csharp" triggers="920">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParametersByName(new[] { "Qa920Param" }, new object[] { "v" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1000" name="NtSetParameterLoop" encoding="csharp" triggers="1000">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(50, Parameter.ntsetparam50, "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1001" name="NtSetParameterByNameLoop" encoding="csharp" triggers="1001">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(84, "NtSetParamByName84", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1002" name="NtSetParameterWithWaitLoop" encoding="csharp" triggers="1002">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(167, Parameter.ntsetparamwithwait167, "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1003" name="NtSetParameterWithHistoryLoop" encoding="csharp" triggers="1003">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(256, Parameter.ntsetparamwithhistory256, new object[] { "v", DateTime.Now });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1004" name="NtSetReadParameterByNameLoop" encoding="csharp" triggers="1004">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(342, "NtSetReadParamByName342", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1005" name="NtSetWriteParameterByNameLoop" encoding="csharp" triggers="1005">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(343, "NtSetWriteParamByName343", "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1006" name="NtSetParameterByIdLoop" encoding="csharp" triggers="1006">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(358, Parameter.ntsetparambyid358, "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1007" name="NtSetParameterCheckConditionsLoop" encoding="csharp" triggers="1007">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(396, Parameter.ntsetparamcheckcond396, "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1050" name="NtFillArrayLoop" encoding="csharp" triggers="1050">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(193, new object[] { Parameter.Ntfillarraytable193.tablePid, false }, new object[0]);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1060" name="NtFillArrayWithColumnLoop" encoding="csharp" triggers="1062">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(336, new object[] { Parameter.Ntfillarraycoltable220.tablePid, Parameter.Ntfillarraycoltable220.Pid.ntfillarraycoltable220col2 }, new object[] { new object[] { "k" }, new object[] { "v" } });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1070" name="NtSetRowLoop" encoding="csharp" triggers="1070">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(225, new object[] { Parameter.Ntsetrowtable225.tablePid, "k" }, new object[] { null });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1100" name="UnconditionalDominatesConditional" encoding="csharp" triggers="1100">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		if (protocol.GetTriggerParameter() == 1100)
+		{
+			protocol.SetParameter(Parameter.unconditionaldominates, "a");
+		}
+
+		protocol.SetParameter(Parameter.unconditionaldominates, "b");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1200" name="SLProtocolExtPropertySetLoop" encoding="csharp" triggers="1200">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.Qa1200prop = "loop";
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1210" name="NtAddRowLoop" encoding="csharp" triggers="1210">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(149, Parameter.Table1210.tablePid, "k");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1220" name="NtDeleteRowLoop" encoding="csharp" triggers="1220">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(156, Parameter.Table1220.tablePid, "k");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1230" name="NtFillArrayNoDeleteLoop" encoding="csharp" triggers="1230">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(194, Parameter.Table1230.tablePid, new object[0]);
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1240" name="NtAddRowReturnKeyLoop" encoding="csharp" triggers="1240">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(240, Parameter.Table1240.tablePid, "k");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1250" name="NtIncrementRowLoop" encoding="csharp" triggers="1250">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(293, new object[] { Parameter.Table1250.tablePid, "k" }, new object[] { 1.0 });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1260" name="NtFillArrayWithColumn220Loop" encoding="csharp" triggers="1262">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(220, new object[] { Parameter.Table1260.tablePid, Parameter.Table1260.Pid.table1260col2 }, new object[] { new object[] { "k" }, new object[] { "v" } });
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+	<Triggers>
+		<Trigger id="200">
+			<Name>Qa200Trigger</Name>
+			<On id="200">parameter</On>
+			<Time>change</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>200</Id>
+			</Content>
+		</Trigger>
+		<Trigger id="300">
+			<Name>Qa300Trigger</Name>
+			<Type>action</Type>
+			<Content>
+				<Id>300</Id>
+			</Content>
+		</Trigger>
+		<Trigger id="400">
+			<Name>Qa400Trigger</Name>
+			<Type>action</Type>
+			<Content>
+				<Id>400</Id>
+			</Content>
+		</Trigger>
+	</Triggers>
+
+	<Actions>
+		<Action id="200">
+			<Name>Qa200RunAction</Name>
+			<On id="201">parameter</On>
+			<Type>run actions</Type>
+		</Action>
+		<Action id="300">
+			<Name>Qa300Action</Name>
+			<On id="300">parameter</On>
+			<Type>increment</Type>
+		</Action>
+		<Action id="400">
+			<Name>Qa400Action</Name>
+			<On id="400">parameter</On>
+			<Type>increment</Type>
+		</Action>
+		<Action id="410">
+			<Name>Qa410Action</Name>
+			<On id="410">parameter</On>
+			<Type>increment</Type>
+		</Action>
+	</Actions>
+</Protocol>

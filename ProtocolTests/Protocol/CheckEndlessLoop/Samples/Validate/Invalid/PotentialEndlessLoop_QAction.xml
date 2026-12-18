@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CheckEndlessLoop_PotentialEndlessLoop_QAction</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<Param id="10">
+			<Name>CondCheckParam</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="100">
+			<Name>IfParam100</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="200">
+			<Name>ElseParam200</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="300">
+			<Name>SwitchParam300</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="400">
+			<Name>TernaryAndNullCondParam400</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="500">
+			<Name>CatchParam500</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="600">
+			<Name>LoopParam600</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="700">
+			<Name>GuardReturnParam700</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="800">
+			<Name>GuardThrowParam800</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="900">
+			<Name>ConditionalHelperParam900</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1000">
+			<Name>XmlConditionParam1000</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1100">
+			<Name>Table1100</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1101" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1102" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1101">
+			<Name>Table1100Col1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1102">
+			<Name>Table1100Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1200">
+			<Name>TernaryParam1200</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1300">
+			<Name>WhileDoForParam1300</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1400">
+			<Name>SwitchExprAndGuardParam1400</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="100" name="IfConditionalSet" encoding="csharp" triggers="100">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		if (Convert.ToString(protocol.GetParameter(Parameter.condcheckparam)) == "1")
+		{
+			protocol.SetParameter(Parameter.ifparam100, "x");
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="200" name="ElseConditionalSet" encoding="csharp" triggers="200">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		if (Convert.ToString(protocol.GetParameter(Parameter.condcheckparam)) == "1")
+		{
+			protocol.Log("skip");
+		}
+		else
+		{
+			protocol.SetParameter(Parameter.elseparam200, "x");
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="300" name="SwitchConditionalSet" encoding="csharp" triggers="300">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		switch (Convert.ToInt32(protocol.GetParameter(Parameter.condcheckparam)))
+		{
+			case 1:
+				protocol.SetParameter(Parameter.switchparam300, "x");
+				break;
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="400" name="NullConditionalAccessSet" encoding="csharp" triggers="400">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol?.SetParameter(Parameter.ternaryandnullcondparam400, "x");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="500" name="CatchConditionalSet" encoding="csharp" triggers="500">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		try
+		{
+			protocol.Log("work");
+		}
+		catch (Exception)
+		{
+			protocol.SetParameter(Parameter.catchparam500, "x");
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="600" name="LoopConditionalSet" encoding="csharp" triggers="600">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		foreach (string item in new[] { "a" })
+		{
+			protocol.SetParameter(Parameter.loopparam600, item);
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="700" name="GuardReturnConditionalSet" encoding="csharp" triggers="700">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		if (Convert.ToString(protocol.GetParameter(Parameter.condcheckparam)) == "stop")
+		{
+			return;
+		}
+
+		protocol.SetParameter(Parameter.guardreturnparam700, "x");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="800" name="GuardThrowConditionalSet" encoding="csharp" triggers="800">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		if (Convert.ToString(protocol.GetParameter(Parameter.condcheckparam)) == "err")
+		{
+			throw new InvalidOperationException();
+		}
+
+		protocol.SetParameter(Parameter.guardthrowparam800, "x");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="900" name="ConditionalHelperCall" encoding="csharp" triggers="900">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		if (Convert.ToString(protocol.GetParameter(Parameter.condcheckparam)) == "1")
+		{
+			Helper(protocol);
+		}
+	}
+
+	private static void Helper(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.conditionalhelperparam900, "x");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1000" name="XmlConditionTagSet" encoding="csharp" triggers="1000">
+			<Condition><![CDATA[(id:10 == "1")]]></Condition>
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.xmlconditionparam1000, "x");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1100" name="ReadColumnFillArray" encoding="csharp" triggers="1102">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.FillArray(Parameter.Table1100.tablePid, new object[] { new object[] { "k" }, new object[] { "v" } });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1200" name="TernaryConditionalSet" encoding="csharp" triggers="1200">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		int rc = Convert.ToString(protocol.GetParameter(Parameter.condcheckparam)) == "1"
+			? protocol.SetParameter(Parameter.ternaryparam1200, "x")
+			: 0;
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1300" name="WhileLoopConditionalSet" encoding="csharp" triggers="1300">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		int i = 0;
+		while (i < Convert.ToInt32(protocol.GetParameter(Parameter.condcheckparam)))
+		{
+			protocol.SetParameter(Parameter.whiledoforparam1300, "x");
+			i++;
+		}
+	}
+}]]>
+		</QAction>
+
+		<QAction id="1400" name="SwitchGuardReturnConditionalSet" encoding="csharp" triggers="1400">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		switch (Convert.ToInt32(protocol.GetParameter(Parameter.condcheckparam)))
+		{
+			case 0:
+				return;
+		}
+
+		protocol.SetParameter(Parameter.switchexprandguardparam1400, "x");
+	}
+}]]>
+		</QAction>
+	</QActions>
+</Protocol>
