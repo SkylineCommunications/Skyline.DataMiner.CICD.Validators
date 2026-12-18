@@ -77,6 +77,50 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.Che
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult FilesFolderDllConflict(IValidate test, IReadable referenceNode, IReadable positionNode, string packageName, string dllName, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckAssemblies,
+                ErrorId = ErrorIds.FilesFolderDllConflict,
+                FullId = "3.38.4",
+                Category = Category.QAction,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Package or reference '{0}' conflicts with DataMiner Files DLL '{1}'. QAction ID '{2}'.", packageName, dllName, qactionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
+
+        public static IValidationResult IncompatibleNuGetTargetFramework(IValidate test, IReadable referenceNode, IReadable positionNode, string packageName, string targetFramework, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckAssemblies,
+                ErrorId = ErrorIds.IncompatibleNuGetTargetFramework,
+                FullId = "3.38.5",
+                Category = Category.QAction,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Package '{0}' is not compatible with target framework '{1}'. QAction ID '{2}'.", packageName, targetFramework, qactionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
@@ -84,6 +128,8 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.Che
         public const uint UnconsolidatedPackageReference = 1;
         public const uint UnconsolidatedPackageReference_Sub = 2;
         public const uint MissingSecureCoding = 3;
+        public const uint FilesFolderDllConflict = 4;
+        public const uint IncompatibleNuGetTargetFramework = 5;
     }
 
     /// <summary>

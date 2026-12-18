@@ -33,11 +33,34 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.QActions.QAc
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult UnsupportedTargetFramework(IValidate test, IReadable referenceNode, IReadable positionNode, string targetFramework, string qactionId)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckDataMinerDependency,
+                ErrorId = ErrorIds.UnsupportedTargetFramework,
+                FullId = "3.42.2",
+                Category = Category.QAction,
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = String.Format("Target framework '{0}' is not supported for DataMiner QActions. QAction ID '{1}'.", targetFramework, qactionId),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
     {
         public const uint MismatchDevPack = 1;
+        public const uint UnsupportedTargetFramework = 2;
     }
 
     /// <summary>

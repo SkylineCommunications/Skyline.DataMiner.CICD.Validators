@@ -11003,6 +11003,40 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="4">
+								<Name>FilesFolderDllConflict</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Package or reference '{0}' conflicts with DataMiner Files DLL '{1}'. QAction ID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">packageName</InputParameter>
+										<InputParameter id="1">dllName</InputParameter>
+										<InputParameter id="2">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="5">
+								<Name>IncompatibleNuGetTargetFramework</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Package '{0}' is not compatible with target framework '{1}'. QAction ID '{2}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">packageName</InputParameter>
+										<InputParameter id="1">targetFramework</InputParameter>
+										<InputParameter id="2">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="39">
@@ -11086,6 +11120,22 @@
 									</InputParameters>
 								</Description>
 								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="2">
+								<Name>UnsupportedTargetFramework</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Target framework '{0}' is not supported for DataMiner QActions. QAction ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">targetFramework</InputParameter>
+										<InputParameter id="1">qactionId</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
 								<Certainty>Certain</Certainty>
 								<Source>Validator</Source>
 								<FixImpact>NonBreaking</FixImpact>

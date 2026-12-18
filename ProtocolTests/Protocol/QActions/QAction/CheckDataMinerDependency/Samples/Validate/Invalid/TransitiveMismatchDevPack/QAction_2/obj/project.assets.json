@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "targets": {
+    "net48": {
+      "Skyline.DataMiner.Dev.Protocol/10.4.7": {
+        "type": "package",
+        "dependencies": {
+          "Skyline.DataMiner.Dev.Common": "10.4.7",
+          "Skyline.DataMiner.Files.SLNetTypes": "10.4.7"
+        }
+      },
+      "Skyline.DataMiner.Dev.Common/10.4.7": {
+        "type": "package",
+        "dependencies": {
+          "Skyline.DataMiner.Files.protobuf-net": "10.4.7"
+        }
+      },
+      "Skyline.DataMiner.Files.SLNetTypes/10.4.7": {
+        "type": "package"
+      },
+      "Skyline.DataMiner.Files.protobuf-net/10.4.7": {
+        "type": "package"
+      }
+    }
+  },
+  "libraries": {},
+  "packageFolders": {},
+  "logs": []
+}
