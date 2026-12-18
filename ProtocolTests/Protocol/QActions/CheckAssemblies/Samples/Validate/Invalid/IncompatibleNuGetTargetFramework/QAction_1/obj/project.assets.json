@@ -1,0 +1,95 @@
+{
+  "version": 4,
+  "targets": {
+    "net48": {
+      "Skyline.DataMiner.Dev.Protocol/10.2.0.25": {
+        "type": "package",
+        "dependencies": {
+          "Skyline.DataMiner.Dev.Common": "10.2.0.25"
+        }
+      },
+      "Skyline.DataMiner.Dev.Common/10.2.0.25": {
+        "type": "package",
+        "dependencies": {}
+      },
+      "Skyline.DataMiner.Utils.SecureCoding.Analyzers/1.0.0": {
+        "type": "package",
+        "build": {
+          "build/Skyline.DataMiner.Utils.SecureCoding.Analyzers.props": {}
+        }
+      },
+      "SuppressedNet8Pkg/1.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/SuppressedNet8Pkg.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/SuppressedNet8Pkg.dll": {}
+        }
+      },
+      "NetCoreAppPkg/1.0.0": {
+        "type": "package",
+        "compile": {
+          "ref/netcoreapp3.1/NetCoreAppPkg.dll": {}
+        }
+      },
+      "NetStandard21Pkg/1.0.0": {
+        "type": "package",
+        "runtime": {
+          "lib/netstandard2.1/NetStandard21Pkg.dll": {}
+        }
+      },
+      "EmptyAssetsPkg/1.0.0": {
+        "type": "package"
+      }
+    }
+  },
+  "libraries": {
+    "Skyline.DataMiner.Dev.Protocol/10.2.0.25": {
+      "type": "package",
+      "files": []
+    },
+    "Skyline.DataMiner.Utils.SecureCoding.Analyzers/1.0.0": {
+      "type": "package",
+      "files": [
+        "analyzers/dotnet/cs/SecureCoding.Analyzers.dll"
+      ]
+    },
+    "EmptyAssetsPkg/1.0.0": {
+      "type": "package",
+      "files": [
+        "lib/net8.0/EmptyAssetsPkg.dll"
+      ]
+    }
+  },
+  "packageFolders": {},
+  "logs": [
+    {
+      "code": "NU1202",
+      "level": "Error",
+      "message": "Package Net8OnlyPkg 1.0.0 is not compatible with net48 (.NETFramework,Version=v4.8).",
+      "libraryId": "Net8OnlyPkg",
+      "targetGraphs": [
+        "net48"
+      ]
+    },
+    {
+      "code": "NU1202",
+      "level": "Error",
+      "message": "Package Net8OnlyPkg 1.0.0 is not compatible with net48/win-x86.",
+      "libraryId": "Net8OnlyPkg",
+      "targetGraphs": [
+        "net48"
+      ]
+    },
+    {
+      "code": "NU1201",
+      "level": "Error",
+      "message": "Project Net8ProjectRef is not compatible with net48 (.NETFramework,Version=v4.8).",
+      "libraryId": "Net8ProjectRef",
+      "targetGraphs": [
+        "net48"
+      ]
+    }
+  ]
+}
