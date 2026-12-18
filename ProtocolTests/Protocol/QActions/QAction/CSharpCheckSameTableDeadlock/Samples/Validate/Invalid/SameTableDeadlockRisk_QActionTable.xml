@@ -1,0 +1,79 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckSameTableDeadlock_QActionTable</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<Param id="1000">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>MyTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>MyTable_Val</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="2000">
+			<Name>SLA Status (v2)</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="2002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>SLAStatus_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2002">
+			<Name>SLAStatus_Val</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="100" name="MutateViaQActionTable" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.mytable.AddRow("k");
+		protocol.mytable.AddRowReturnKey();
+		protocol.mytable.DeleteRow("k");
+		protocol.mytable.FillArray(new object[0]);
+		protocol.mytable.FillArrayNoDelete(new object[0]);
+		protocol.mytable.SetColumn(1002, new[] { "k" }, new object[] { "v" });
+		protocol.mytable.SetRow("k", new object[] { "k", "v" });
+
+		var tbl = protocol.mytable;
+		tbl.DeleteRow("k2");
+
+		new QActionTable(protocol, 1000, "MyTable").DeleteRow("k3");
+		new MytableQActionTable(protocol, 1000, "MyTable").SetRow("k4", new object[] { "k4", "v" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="101" name="SpecialCharTableName" encoding="csharp" triggers="2002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		protocol.slaStatusv2.AddRow("k");
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>

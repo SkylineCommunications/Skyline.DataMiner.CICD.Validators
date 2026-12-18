@@ -1,0 +1,110 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckSameTableDeadlock_HelpersAndDuplicateAs</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<Param id="1000">
+			<Name>BaseTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001" duplicateAs="3001">
+			<Name>BaseTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002" duplicateAs="3002">
+			<Name>BaseTable_Val</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="2000">
+			<Name>OtherTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="2002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>OtherTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2002">
+			<Name>OtherTable_Val</Name>
+			<Type>read</Type>
+		</Param>
+
+		<Param id="3000">
+			<Name>ViewTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";view=1000">
+				<ColumnOption idx="0" pid="3001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="3002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="100" name="HelperAndRecursion" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocolExt protocol)
+	{
+		UpdateHelper.DeleteFromTable(protocol);
+		UpdateByPid(protocol, 1000);
+		UpdateByPid(protocol, 2000); // Safe table
+		RecursiveMutate(protocol, 2);
+		protocol.UpdateViaExtension(1002);
+	}
+
+	private static void UpdateByPid(SLProtocol protocol, int tablePid)
+	{
+		protocol.SetRow(tablePid, "k", new object[] { "k", "v" });
+	}
+
+	private static void RecursiveMutate(SLProtocol protocol, int depth)
+	{
+		if (depth <= 0)
+		{
+			return;
+		}
+
+		protocol.DeleteRow(1000, "k");
+		RecursiveMutate(protocol, depth - 1);
+	}
+}
+
+internal static class UpdateHelper
+{
+	public static void DeleteFromTable(SLProtocol protocol)
+	{
+		protocol.DeleteRow(1000, "k");
+	}
+
+	public static void UpdateViaExtension(this SLProtocol protocol, int paramPid)
+	{
+		protocol.SetParameter(paramPid, "v");
+	}
+}]]>
+		</QAction>
+
+		<QAction id="101" name="DuplicateAsTrigger" encoding="csharp" triggers="3002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetRow(3000, "k", new object[] { "k", "v" });
+		protocol.SetParameter(3002, "v");
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>

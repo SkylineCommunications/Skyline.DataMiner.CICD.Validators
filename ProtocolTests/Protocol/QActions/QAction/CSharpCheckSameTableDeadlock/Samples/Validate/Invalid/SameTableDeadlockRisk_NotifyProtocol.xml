@@ -1,0 +1,53 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckSameTableDeadlock_NotifyProtocol</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<Param id="1000">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>MyTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>MyTable_Val</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="100" name="MutateViaNotifyProtocol" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using System;
+using Skyline.DataMiner.Scripting;
+using SLNetMessages = Skyline.DataMiner.Net.Messages;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.NotifyProtocol(50, Parameter.Mytable.Pid.mytable_val, "v");
+		protocol.NotifyProtocol(149, 1000, "k");
+		protocol.NotifyProtocol((int)SLNetMessages.NotifyType.DeleteRow, 1000, "k");
+		protocol.NotifyProtocol(167, 1002, "v");
+		protocol.NotifyProtocol(193, new object[] { 1000, true, DateTime.Now }, new object[0]);
+		protocol.NotifyProtocol(194, 1000, new object[0]);
+		protocol.NotifyProtocol((int)SLNetMessages.NotifyType.NT_FILL_ARRAY_WITH_COLUMN, new object[] { Parameter.Mytable.tablePid, Parameter.Mytable.Pid.mytable_val }, new object[] { new object[0], new object[0] });
+		protocol.NotifyProtocol(225, 1000, new object[0]);
+		protocol.NotifyProtocol(240, 1000, null);
+		protocol.NotifyProtocol(256, new object[] { 1002, "v", DateTime.Now }, null);
+		protocol.NotifyProtocol(293, 1000, "k");
+		protocol.NotifyProtocol((int)SLNetMessages.NotifyType.NT_FILL_ARRAY_WITH_COLUMN_ONLY_UPDATES, new object[] { 1000, 1002 }, new object[] { new object[0], new object[0] });
+		protocol.NotifyProtocol(358, 1002, "v");
+		protocol.NotifyProtocol(396, 1002, "v");
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>

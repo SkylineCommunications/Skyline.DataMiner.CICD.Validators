@@ -11206,6 +11206,29 @@
 							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
+					<Check id="49">
+						<Name namespace="Protocol.QActions.QAction">CSharpCheckSameTableDeadlock</Name>
+						<ErrorMessages>
+							<ErrorMessage id="1">
+								<Name>SameTableDeadlockRisk</Name>
+								<GroupDescription />
+								<Description>
+									<Format>QAction '{0}' with row="true" triggered by read column '{1}' mutates the same table '{2}' via '{3}', which can cause a deadlock.</Format>
+									<InputParameters>
+										<InputParameter id="0">qactionId</InputParameter>
+										<InputParameter id="1">triggerColumnPid</InputParameter>
+										<InputParameter id="2">tablePid</InputParameter>
+										<InputParameter id="3">methodName</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Critical</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+						</ErrorMessages>
+					</Check>
 				</Checks>
 			</Category>
 			<Category id="4">

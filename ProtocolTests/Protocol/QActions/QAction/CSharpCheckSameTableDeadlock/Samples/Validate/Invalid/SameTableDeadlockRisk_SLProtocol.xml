@@ -1,0 +1,95 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>CSharpCheckSameTableDeadlock_SLProtocol</Name>
+	<Version>1.0.0.1</Version>
+
+	<Params>
+		<Param id="1000">
+			<Name>MyTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options="" />
+				<ColumnOption idx="2" pid="1005" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>MyTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>Val</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1003">
+			<Name>Val</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1005">
+			<Name>Flag</Name>
+			<Type>read bit</Type>
+		</Param>
+
+		<Param id="2000">
+			<Name>OtherTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="2002" type="retrieved" options="" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>OtherTable_Key</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2002">
+			<Name>OtherVal</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="100" name="MutateViaSLProtocol" encoding="csharp" triggers="1002" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetParameter(Parameter.Mytable.Pid.val, "v");
+		protocol.SetParameter(Parameter.Write.val, "v");
+		protocol.SetParameterBinary(1002, new byte[] { 1 });
+		protocol.SetRow(1000, "k", new object[] { "k", "v", "1" });
+		protocol.FillArray(Parameter.Mytable.tablePid, new object[] { new object[0] });
+		protocol.FillArrayNoDelete(1000, new object[] { new object[0] });
+		protocol.FillArrayWithColumn(1000, 1002, new object[0], new object[0]);
+		protocol.AddRow(1000, "k");
+		protocol.AddRowReturnKey(1000);
+		protocol.DeleteRow(1000, "k");
+		protocol.ClearAllKeys(1000);
+		protocol.SetParameterIndex(1000, 1, 1, "v");
+		protocol.SetParameterIndexByKey(1000, "k", 1, "v");
+		protocol.SetParameters(new[] { 1002, 2002 }, new object[] { "v1", "v2" });
+		protocol.SetParametersIndex(new[] { 1000 }, new[] { 1 }, new[] { 1 }, new object[] { "v" });
+		protocol.SetParametersIndexByKey(new[] { 1000 }, new[] { "k" }, new[] { 1 }, new object[] { "v" });
+		protocol.SetParameterByName("Val", "v");
+		protocol.SetReadParameterByName("Val", "v");
+		protocol.SetWriteParameterByName("Val", "v");
+		protocol.SetParametersByName(new[] { "Val" }, new object[] { "v" });
+	}
+}]]>
+		</QAction>
+
+		<QAction id="101" name="ReadBitTrigger" encoding="csharp" triggers="1005" row="true">
+			<![CDATA[using Skyline.DataMiner.Scripting;
+
+public class QAction
+{
+	public static void Run(SLProtocol protocol)
+	{
+		protocol.SetRow(1000, "k", new object[] { "k", "v", "1" });
+	}
+}]]>
+		</QAction>
+	</QActions>
+
+</Protocol>
