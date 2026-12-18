@@ -2,10 +2,13 @@ namespace ProtocolTests.Protocol.Params.Param.CheckIdAttribute
 {
     using System.Collections.Generic;
 
+    using FluentAssertions;
+
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
     using Skyline.DataMiner.CICD.Validators.Common.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Common.Model;
+    using Skyline.DataMiner.CICD.Validators.Protocol.Common;
     using Skyline.DataMiner.CICD.Validators.Protocol.Common.Extensions;
     using Skyline.DataMiner.CICD.Validators.Protocol.Interfaces;
     using Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param.CheckIdAttribute;
@@ -99,6 +102,32 @@ namespace ProtocolTests.Protocol.Params.Param.CheckIdAttribute
             };
 
             Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckIdAttribute_ValidOrderAndTables()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "ValidOrderAndTables",
+                ExpectedResults = new List<IValidationResult>()
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckIdAttribute_ValidDveExport()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "ValidDveExport",
+                ExpectedResults = new List<IValidationResult>()
+            };
+
+            Generic.FullValidate(test, data);
         }
 
         #endregion
@@ -336,6 +365,45 @@ namespace ProtocolTests.Protocol.Params.Param.CheckIdAttribute
             Generic.Validate(test, data);
         }
 
+        [TestMethod]
+        public void Param_CheckIdAttribute_NonAscendingParamId()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "NonAscendingParamId",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.NonAscendingParamId(null, null, null, "150", "200"),
+                    Error.NonAscendingParamId(null, null, null, "300", "400"),
+                    Error.NonAscendingParamId(null, null, null, "600", "601"),
+                    Error.NonAscendingParamId(null, null, null, "750", "800"),
+                    Error.NonAscendingParamId(null, null, null, "1002", "1003"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckIdAttribute_TableColumnIdGap()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "TableColumnIdGap",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.TableColumnIdGap(null, null, null, "1003", "1000"),
+                    Error.TableColumnIdGap(null, null, null, "2003..2005, 2053", "2000"),
+                    Error.TableColumnIdGap(null, null, null, "3003, 3004", "3000"),
+                    Error.TableColumnIdGap(null, null, null, "4003", "4000"),
+                }
+            };
+
+            Generic.Validate(test, data);
+        }
+
         #endregion
     }
 
@@ -529,6 +597,46 @@ namespace ProtocolTests.Protocol.Params.Param.CheckIdAttribute
 
             // Assert
             Assert.AreEqual(description, message.Description);
+        }
+
+        [TestMethod]
+        public void Param_CheckIdAttribute_NonAscendingParamId()
+        {
+            // Create ErrorMessage
+            var message = Error.NonAscendingParamId(null, null, null, "150", "200");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Minor,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Param ID '150' is not in ascending order. Previous Param ID '200'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void Param_CheckIdAttribute_TableColumnIdGap()
+        {
+            // Create ErrorMessage
+            var message = Error.TableColumnIdGap(null, null, null, "1003", "1000");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Minor,
+                Certainty = Certainty.Uncertain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Gap(s) in column PIDs '1003'. Table PID '1000'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
         }
     }
 

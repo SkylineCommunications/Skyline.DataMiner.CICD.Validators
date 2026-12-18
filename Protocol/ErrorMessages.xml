@@ -3049,6 +3049,38 @@
 								<FixImpact>NonBreaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="15">
+								<Name>NonAscendingParamId</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Param ID '{0}' is not in ascending order. Previous Param ID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">pid</InputParameter>
+										<InputParameter id="1">previousPid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
+							<ErrorMessage id="16">
+								<Name>TableColumnIdGap</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Gap(s) in column PIDs '{0}'. Table PID '{1}'.</Format>
+									<InputParameters>
+										<InputParameter id="0">missingPids</InputParameter>
+										<InputParameter id="1">tablePid</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Minor</Severity>
+								<Certainty>Uncertain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>NonBreaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="2">

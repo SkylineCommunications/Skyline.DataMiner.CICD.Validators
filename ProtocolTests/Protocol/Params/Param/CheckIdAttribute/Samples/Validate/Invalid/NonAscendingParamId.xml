@@ -1,0 +1,84 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+
+	<Params>
+		<!-- 1. Standard non-ascending order -->
+		<Param id="100">
+			<Name>Standard100</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="200">
+			<Name>Standard200</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="150">
+			<Name>Standard150</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 2. Write parameter placed before its paired Read parameter -->
+		<Param id="400">
+			<Name>WriteBeforeRead</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="300">
+			<Name>WriteBeforeRead</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- 3. Paired write parameters out of ascending order relative to prior paired write -->
+		<Param id="500">
+			<Name>PairOrder1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="501">
+			<Name>PairOrder2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="601">
+			<Name>PairOrder2</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="600">
+			<Name>PairOrder1</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- 4. Paired write parameter placed after a higher unrelated parameter -->
+		<Param id="700">
+			<Name>PairSeparated</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="800">
+			<Name>Unrelated800</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="750">
+			<Name>PairSeparated</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- 5. Table columns out of ascending order in XML (contiguous IDs 1001..1003 so no column gap) -->
+		<Param id="1000">
+			<Name>OutOfOrderTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" />
+				<ColumnOption idx="2" pid="1003" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001">
+			<Name>OutOfOrderTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1003">
+			<Name>OutOfOrderTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1002">
+			<Name>OutOfOrderTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+</Protocol>

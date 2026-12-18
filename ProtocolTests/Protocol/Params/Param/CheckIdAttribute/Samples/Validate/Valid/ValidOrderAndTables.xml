@@ -1,0 +1,232 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+
+	<Params>
+		<!-- Standalone parameter gaps are allowed -->
+		<Param id="1">
+			<Name>Standalone1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="10">
+			<Name>Standalone10</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="50">
+			<Name>Standalone50</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Interleaved Read/Write and Read/WriteBit pairs with offsets -->
+		<Param id="100">
+			<Name>StandalonePair1</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="200">
+			<Name>StandalonePair1</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="101">
+			<Name>StandalonePair2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="201">
+			<Name>StandalonePair2</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="102">
+			<Name>StandalonePairBit</Name>
+			<Type>read bit</Type>
+		</Param>
+		<Param id="202">
+			<Name>StandalonePairBit</Name>
+			<Type>write bit</Type>
+		</Param>
+
+		<!-- Table with interleaved paired read/write columns (+50 offset) -->
+		<Param id="1000">
+			<Name>InterleavedTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" />
+				<ColumnOption idx="2" pid="1003" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001" duplicateAs="2001">
+			<Name>InterleavedTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1051">
+			<Name>InterleavedTable_Instance</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1002">
+			<Name>InterleavedTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1052">
+			<Name>InterleavedTable_Col2</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1003" duplicateAs="2003">
+			<Name>InterleavedTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1053">
+			<Name>InterleavedTable_Col3</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Table with separate read block then write block (+50 offset) -->
+		<Param id="1100">
+			<Name>BlockTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1101" type="retrieved" />
+				<ColumnOption idx="1" pid="1102" type="retrieved" />
+				<ColumnOption idx="2" pid="1103" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1101">
+			<Name>BlockTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1102">
+			<Name>BlockTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1103">
+			<Name>BlockTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1151">
+			<Name>BlockTable_Instance</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1152">
+			<Name>BlockTable_Col2</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1153">
+			<Name>BlockTable_Col3</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Table with outlier displaykey column at 1209 -->
+		<Param id="1200">
+			<Name>DisplayKeyOutlierTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1201" type="retrieved" />
+				<ColumnOption idx="1" pid="1202" type="retrieved" />
+				<ColumnOption idx="2" pid="1209" type="displaykey" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1201">
+			<Name>DisplayKeyOutlierTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1202">
+			<Name>DisplayKeyOutlierTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1209">
+			<Name>DisplayKeyOutlierTable_DK</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Table with inline sequential displaykey column at 1303 -->
+		<Param id="1300">
+			<Name>DisplayKeyInlineTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1301" type="retrieved" />
+				<ColumnOption idx="1" pid="1302" type="retrieved" />
+				<ColumnOption idx="2" pid="1303" type="displaykey" />
+				<ColumnOption idx="3" pid="1304" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1301">
+			<Name>DisplayKeyInlineTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1302">
+			<Name>DisplayKeyInlineTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1303">
+			<Name>DisplayKeyInlineTable_DK</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1304">
+			<Name>DisplayKeyInlineTable_Col4</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- Table with write-only column at 1454 alongside read/write pair 1403/1453 -->
+		<Param id="1400">
+			<Name>WriteOnlyColumnTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1401" type="retrieved" />
+				<ColumnOption idx="1" pid="1402" type="retrieved" />
+				<ColumnOption idx="2" pid="1403" type="retrieved" />
+				<ColumnOption idx="3" pid="1404" type="retrieved" />
+				<ColumnOption idx="4" pid="1454" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1401">
+			<Name>WriteOnlyColumnTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1402">
+			<Name>WriteOnlyColumnTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1403">
+			<Name>WriteOnlyColumnTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1404">
+			<Name>WriteOnlyColumnTable_Col4</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1453">
+			<Name>WriteOnlyColumnTable_Col3</Name>
+			<Type>write</Type>
+		</Param>
+		<Param id="1454">
+			<Name>WriteOnlyColumnTable_Button</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Legacy Type@id table syntax -->
+		<Param id="1500">
+			<Name>LegacySyntaxTable</Name>
+			<Type id="1501;1502;1503">array</Type>
+			<ArrayOptions index="0" />
+		</Param>
+		<Param id="1501">
+			<Name>LegacySyntaxTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1502">
+			<Name>LegacySyntaxTable_Col2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="1503">
+			<Name>LegacySyntaxTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+
+		<!-- View table using duplicateAs columns (2001 and 2003 skip 2002, must not trigger gap) -->
+		<Param id="2000">
+			<Name>ViewTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";volatile;view=1000">
+				<ColumnOption idx="0" pid="2001" options=";view=1001" />
+				<ColumnOption idx="1" pid="2003" options=";view=1003" />
+			</ArrayOptions>
+		</Param>
+	</Params>
+
+</Protocol>

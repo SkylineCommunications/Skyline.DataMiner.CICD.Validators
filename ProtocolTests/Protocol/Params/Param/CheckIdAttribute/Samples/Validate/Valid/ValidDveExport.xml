@@ -1,0 +1,56 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Name>DVE Parent</Name>
+	<Type options="exportProtocol:DVE Child:3000">virtual</Type>
+
+	<Params>
+		<Param id="3000">
+			<Name>DveMainTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="3001" type="retrieved" />
+				<ColumnOption idx="1" pid="3002" type="retrieved" options=";element" />
+				<ColumnOption idx="2" pid="3003" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="3001" export="true">
+			<Name>DveMainTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3002" export="true">
+			<Name>DveMainTable_Element</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3003" export="true">
+			<Name>DveMainTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3053" export="true">
+			<Name>DveMainTable_Col3</Name>
+			<Type>write</Type>
+		</Param>
+
+		<!-- Sub-table where middle column 3102 is NOT exported: valid in main, must not false-positive in exported DVE model -->
+		<Param id="3100" export="3000">
+			<Name>DveSubTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="3101" type="retrieved" />
+				<ColumnOption idx="1" pid="3102" type="retrieved" />
+				<ColumnOption idx="2" pid="3103" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="3101" export="3000">
+			<Name>DveSubTable_Instance</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3102">
+			<Name>DveSubTable_UnexportedCol2</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="3103" export="3000">
+			<Name>DveSubTable_Col3</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+
+</Protocol>
