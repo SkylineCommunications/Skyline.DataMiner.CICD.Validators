@@ -177,7 +177,7 @@ namespace ProtocolTests.Protocol.QActions.CheckAssemblies
                     Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "1"),
                     Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "2"),
                     Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "3"),
-                    Error.FilesFolderDllConflict(null, null, null, "BundledVendorLib", "Newtonsoft.Json.dll", "4"),
+                    Error.FilesFolderDllConflict(null, null, null, "Skyline.BundledVendorLib", "Newtonsoft.Json.dll", "4"),
                     Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "4"),
                 }
             };
@@ -212,13 +212,13 @@ namespace ProtocolTests.Protocol.QActions.CheckAssemblies
                 IsSolution = true,
                 ExpectedResults = new List<IValidationResult>
                 {
-                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Net8OnlyPkg", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Skyline.Net8OnlyPkg", ".NETFramework,Version=v4.8", "1"),
                     Error.IncompatibleNuGetTargetFramework(null, null, null, "Net8ProjectRef", ".NETFramework,Version=v4.8", "1"),
                     Error.IncompatibleNuGetTargetFramework(null, null, null, "SuppressedNet8Pkg", ".NETFramework,Version=v4.8", "1"),
                     Error.IncompatibleNuGetTargetFramework(null, null, null, "NetCoreAppPkg", ".NETFramework,Version=v4.8", "1"),
                     Error.IncompatibleNuGetTargetFramework(null, null, null, "NetStandard21Pkg", ".NETFramework,Version=v4.8", "1"),
                     Error.IncompatibleNuGetTargetFramework(null, null, null, "EmptyAssetsPkg", ".NETFramework,Version=v4.8", "1"),
-                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Net48OnlyPkg", ".NETFramework,Version=v4.6.2", "2"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Skyline.Net48OnlyPkg", ".NETFramework,Version=v4.6.2", "2"),
                 }
             };
 

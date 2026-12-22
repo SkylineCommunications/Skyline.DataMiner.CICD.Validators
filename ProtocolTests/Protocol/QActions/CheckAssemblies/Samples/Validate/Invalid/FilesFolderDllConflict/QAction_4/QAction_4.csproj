@@ -6,9 +6,9 @@
     <ProjectReference Include="..\QAction_Helper\QAction_Helper.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="BundledVendorLib" Version="1.0.0" />
+    <PackageReference Include="Skyline.BundledVendorLib" Version="1.0.0" />
     <PackageReference Include="Skyline.DataMiner.Utils.SecureCoding.Analyzers" Version="1.0.0" />
-    <PackageReference Include="SomeThirdPartyLib" Version="1.0.0" />
+    <PackageReference Include="Skyline.SomeThirdPartyLib" Version="1.0.0" />
   </ItemGroup>
   <ProjectExtensions>
     <VisualStudio>

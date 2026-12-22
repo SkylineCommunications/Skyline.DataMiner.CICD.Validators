@@ -20,16 +20,16 @@
           "build/Skyline.DataMiner.Utils.SecureCoding.Analyzers.props": {}
         }
       },
-      "SomeThirdPartyLib/1.0.0": {
+      "Skyline.SomeThirdPartyLib/1.0.0": {
         "type": "package",
         "dependencies": {
           "Newtonsoft.Json": "13.0.4"
         },
         "compile": {
-          "lib/net48/SomeThirdPartyLib.dll": {}
+          "lib/net48/Skyline.SomeThirdPartyLib.dll": {}
         },
         "runtime": {
-          "lib/net48/SomeThirdPartyLib.dll": {}
+          "lib/net48/Skyline.SomeThirdPartyLib.dll": {}
         }
       },
       "Newtonsoft.Json/13.0.4": {

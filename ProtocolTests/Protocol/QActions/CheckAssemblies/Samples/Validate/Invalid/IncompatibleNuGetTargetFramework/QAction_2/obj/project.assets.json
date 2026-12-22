@@ -18,13 +18,13 @@
           "build/Skyline.DataMiner.Utils.SecureCoding.Analyzers.props": {}
         }
       },
-      "Net48OnlyPkg/1.0.0": {
+      "Skyline.Net48OnlyPkg/1.0.0": {
         "type": "package",
         "compile": {
-          "lib/net48/Net48OnlyPkg.dll": {}
+          "lib/net48/Skyline.Net48OnlyPkg.dll": {}
         },
         "runtime": {
-          "lib/net48/Net48OnlyPkg.dll": {}
+          "lib/net48/Skyline.Net48OnlyPkg.dll": {}
         }
       }
     }

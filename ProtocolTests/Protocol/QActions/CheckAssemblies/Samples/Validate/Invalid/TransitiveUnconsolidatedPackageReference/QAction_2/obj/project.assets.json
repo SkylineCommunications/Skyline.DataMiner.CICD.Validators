@@ -12,26 +12,26 @@
           "build/Skyline.DataMiner.Utils.SecureCoding.Analyzers.props": {}
         }
       },
-      "PkgB/1.0.0": {
+      "Skyline.PkgB/1.0.0": {
         "type": "package",
         "dependencies": {
-          "PkgA": "1.0.0",
+          "Skyline.PkgA": "1.0.0",
           "SharedTransitivePkg": "2.0.0"
         },
         "compile": {
-          "lib/net48/PkgB.dll": {}
+          "lib/net48/Skyline.PkgB.dll": {}
         },
         "runtime": {
-          "lib/net48/PkgB.dll": {}
+          "lib/net48/Skyline.PkgB.dll": {}
         }
       },
-      "PkgA/1.0.0": {
+      "Skyline.PkgA/1.0.0": {
         "type": "package",
         "compile": {
-          "lib/net48/PkgA.dll": {}
+          "lib/net48/Skyline.PkgA.dll": {}
         },
         "runtime": {
-          "lib/net48/PkgA.dll": {}
+          "lib/net48/Skyline.PkgA.dll": {}
         }
       },
       "SharedTransitivePkg/2.0.0": {

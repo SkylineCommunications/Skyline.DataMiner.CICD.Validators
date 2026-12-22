@@ -67,8 +67,8 @@
     {
       "code": "NU1202",
       "level": "Error",
-      "message": "Package Net8OnlyPkg 1.0.0 is not compatible with net48 (.NETFramework,Version=v4.8).",
-      "libraryId": "Net8OnlyPkg",
+      "message": "Package Skyline.Net8OnlyPkg 1.0.0 is not compatible with net48 (.NETFramework,Version=v4.8).",
+      "libraryId": "Skyline.Net8OnlyPkg",
       "targetGraphs": [
         "net48"
       ]
@@ -76,8 +76,8 @@
     {
       "code": "NU1202",
       "level": "Error",
-      "message": "Package Net8OnlyPkg 1.0.0 is not compatible with net48/win-x86.",
-      "libraryId": "Net8OnlyPkg",
+      "message": "Package Skyline.Net8OnlyPkg 1.0.0 is not compatible with net48/win-x86.",
+      "libraryId": "Skyline.Net8OnlyPkg",
       "targetGraphs": [
         "net48"
       ]

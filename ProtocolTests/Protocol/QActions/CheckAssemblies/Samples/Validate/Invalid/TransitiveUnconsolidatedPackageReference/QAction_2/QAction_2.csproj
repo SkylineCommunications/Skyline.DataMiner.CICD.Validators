@@ -6,7 +6,7 @@
     <ProjectReference Include="..\QAction_Helper\QAction_Helper.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="PkgB" Version="1.0.0" />
+    <PackageReference Include="Skyline.PkgB" Version="1.0.0" />
     <PackageReference Include="Skyline.DataMiner.Dev.Protocol" Version="10.2.0.25" />
     <PackageReference Include="Skyline.DataMiner.Utils.SecureCoding.Analyzers" Version="1.0.0" />
   </ItemGroup>
