@@ -49,6 +49,20 @@ namespace ProtocolTests.Protocol.QActions.CheckAssemblies
         }
 
         [TestMethod]
+        public void QAction_CheckAssemblies_ValidWithAssets()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "ValidWithAssets",
+                IsSolution = true,
+                ExpectedResults = new List<IValidationResult>(),
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
         public void QAction_SecureCoding_Valid()
         {
             Generic.ValidateData data = new Generic.ValidateData
@@ -131,6 +145,86 @@ namespace ProtocolTests.Protocol.QActions.CheckAssemblies
             Generic.Validate(check, data);
         }
 
+        [TestMethod]
+        public void QAction_CheckAssemblies_TransitiveUnconsolidatedPackageReference()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "TransitiveUnconsolidatedPackageReference",
+                IsSolution = true,
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.UnconsolidatedPackageReference(null, null, null, "SharedTransitivePkg").WithSubResults(
+                        Error.UnconsolidatedPackageReference_Sub(null, null, null, "1", "SharedTransitivePkg", "1.2.0"),
+                        Error.UnconsolidatedPackageReference_Sub(null, null, null, "2", "SharedTransitivePkg", "2.0.0")),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void QAction_CheckAssemblies_FilesFolderDllConflict()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "FilesFolderDllConflict",
+                IsSolution = true,
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "1"),
+                    Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "2"),
+                    Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "3"),
+                    Error.FilesFolderDllConflict(null, null, null, "Skyline.BundledVendorLib", "Newtonsoft.Json.dll", "4"),
+                    Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "4"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void QAction_CheckAssemblies_FilesFolderDllConflictDirectSameVersion()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "FilesFolderDllConflictDirectSameVersion",
+                IsSolution = true,
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.FilesFolderDllConflict(null, null, null, "Newtonsoft.Json", "Newtonsoft.Json.dll", "1"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void QAction_CheckAssemblies_IncompatibleNuGetTargetFramework()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "IncompatibleNuGetTargetFramework",
+                IsSolution = true,
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Skyline.Net8OnlyPkg", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Net8ProjectRef", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "SuppressedNet8Pkg", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "NetCoreAppPkg", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "NetStandard21Pkg", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "EmptyAssetsPkg", ".NETFramework,Version=v4.8", "1"),
+                    Error.IncompatibleNuGetTargetFramework(null, null, null, "Skyline.Net48OnlyPkg", ".NETFramework,Version=v4.6.2", "2"),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
         #endregion
     }
 
@@ -190,6 +284,46 @@ namespace ProtocolTests.Protocol.QActions.CheckAssemblies
                 FixImpact = FixImpact.NonBreaking,
                 GroupDescription = "",
                 Description = "Missing Skyline.DataMiner.Utils.SecureCoding.Analyzers NuGet package. QAction ID 'qactionId'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void QAction_CheckAssemblies_FilesFolderDllConflict()
+        {
+            // Create ErrorMessage
+            var message = Error.FilesFolderDllConflict(null, null, null, "packageName", "dllName", "qactionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Package or reference 'packageName' conflicts with DataMiner Files DLL 'dllName'. QAction ID 'qactionId'.",
+                HasCodeFix = false,
+            };
+
+            // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void QAction_CheckAssemblies_IncompatibleNuGetTargetFramework()
+        {
+            // Create ErrorMessage
+            var message = Error.IncompatibleNuGetTargetFramework(null, null, null, "packageName", "targetFramework", "qactionId");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Critical,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.NonBreaking,
+                GroupDescription = "",
+                Description = "Package 'packageName' is not compatible with target framework 'targetFramework'. QAction ID 'qactionId'.",
                 HasCodeFix = false,
             };
 

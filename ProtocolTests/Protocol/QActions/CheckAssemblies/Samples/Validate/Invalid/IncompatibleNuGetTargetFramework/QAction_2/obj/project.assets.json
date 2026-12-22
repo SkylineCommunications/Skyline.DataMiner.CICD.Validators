@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "targets": {
+    ".NETFramework,Version=v4.6.2": {
+      "Skyline.DataMiner.Dev.Protocol/10.2.0.25": {
+        "type": "package",
+        "dependencies": {
+          "Skyline.DataMiner.Dev.Common": "10.2.0.25"
+        }
+      },
+      "Skyline.DataMiner.Dev.Common/10.2.0.25": {
+        "type": "package",
+        "dependencies": {}
+      },
+      "Skyline.DataMiner.Utils.SecureCoding.Analyzers/1.0.0": {
+        "type": "package",
+        "build": {
+          "build/Skyline.DataMiner.Utils.SecureCoding.Analyzers.props": {}
+        }
+      },
+      "Skyline.Net48OnlyPkg/1.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net48/Skyline.Net48OnlyPkg.dll": {}
+        },
+        "runtime": {
+          "lib/net48/Skyline.Net48OnlyPkg.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {},
+  "packageFolders": {},
+  "logs": []
+}
