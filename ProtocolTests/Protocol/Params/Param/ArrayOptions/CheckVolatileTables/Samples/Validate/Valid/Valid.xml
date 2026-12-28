@@ -47,7 +47,7 @@
 			<Name>Volatile_WriteColumn</Name>
 			<Type>write</Type>
 		</Param>
-		<Param id="1005" trending="true">
+		<Param id="1005" trending="false">
 			<Name>Volatile_TrendedColumn</Name>
 			<Type>read</Type>
 		</Param>

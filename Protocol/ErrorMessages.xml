@@ -8938,6 +8938,21 @@
 								<FixImpact>Breaking</FixImpact>
 								<HasCodeFix>False</HasCodeFix>
 							</ErrorMessage>
+							<ErrorMessage id="7">
+								<Name>IncompatibleVolatileTable_Trending</Name>
+								<GroupDescription />
+								<Description>
+									<Format>Column PID '{0}' supports trending. Use a non-volatile table if trending is enabled.</Format>
+									<InputParameters>
+										<InputParameter id="0">columnPID</InputParameter>
+									</InputParameters>
+								</Description>
+								<Severity>Major</Severity>
+								<Certainty>Certain</Certainty>
+								<Source>Validator</Source>
+								<FixImpact>Breaking</FixImpact>
+								<HasCodeFix>False</HasCodeFix>
+							</ErrorMessage>
 						</ErrorMessages>
 					</Check>
 					<Check id="79">
