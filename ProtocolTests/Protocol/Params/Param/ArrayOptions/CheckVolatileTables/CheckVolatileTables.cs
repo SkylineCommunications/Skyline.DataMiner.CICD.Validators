@@ -45,6 +45,19 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.CheckVolatileTables
 
             Generic.Validate(check, data);
         }
+
+        [TestMethod]
+        public void Param_CheckVolatileTables_TrendingCompatible()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Valid,
+                FileName = "TrendingCompatible",
+                ExpectedResults = new List<IValidationResult>()
+            };
+
+            Generic.Validate(check, data);
+        }
         #endregion
 
         #region Invalid Checks
@@ -86,6 +99,28 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.CheckVolatileTables
                 {
                     Error.IncompatibleVolatileTable(null, null, null, tablePID: "1000").WithSubResults(
                         Error.IncompatibleVolatileTable_Alarming(null, null, null, "true", "1002")
+                    ),
+                }
+            };
+
+            Generic.Validate(check, data);
+        }
+
+        [TestMethod]
+        public void Param_CheckVolatileTables_IncompatibleVolatileTable_Trending()
+        {
+            Generic.ValidateData data = new Generic.ValidateData
+            {
+                TestType = Generic.TestType.Invalid,
+                FileName = "IncompatibleVolatileTable_Trending",
+                ExpectedResults = new List<IValidationResult>
+                {
+                    Error.IncompatibleVolatileTable(null, null, null, "1000").WithSubResults(
+                        Error.IncompatibleVolatileTable_Trending(null, null, null, "1002"),
+                        Error.IncompatibleVolatileTable_Trending(null, null, null, "1003"),
+                        Error.IncompatibleVolatileTable_Trending(null, null, null, "1004"),
+                        Error.IncompatibleVolatileTable_Alarming(null, null, null, "true", "1005"),
+                        Error.IncompatibleVolatileTable_Trending(null, null, null, "1005")
                     ),
                 }
             };
@@ -212,6 +247,24 @@ namespace ProtocolTests.Protocol.Params.Param.ArrayOptions.CheckVolatileTables
             };
 
             // Assert
+            message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
+        }
+
+        [TestMethod]
+        public void Param_CheckVolatileTables_IncompatibleVolatileTable_Trending()
+        {
+            var message = Error.IncompatibleVolatileTable_Trending(null, null, null, "columnPID");
+
+            var expected = new ValidationResult
+            {
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                FixImpact = FixImpact.Breaking,
+                GroupDescription = "",
+                Description = "Column PID 'columnPID' supports trending. Use a non-volatile table if trending is enabled.",
+                HasCodeFix = false,
+            };
+
             message.Should().BeEquivalentTo(expected, Generic.ExcludePropertiesForErrorMessages);
         }
 

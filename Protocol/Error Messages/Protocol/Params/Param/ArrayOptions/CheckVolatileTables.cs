@@ -143,6 +143,28 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                 ReferenceNode = referenceNode,
             };
         }
+
+        public static IValidationResult IncompatibleVolatileTable_Trending(IValidate test, IReadable referenceNode, IReadable positionNode, string columnPID)
+        {
+            return new ValidationResult
+            {
+                Test = test,
+                CheckId = CheckId.CheckVolatileTables,
+                ErrorId = ErrorIds.IncompatibleVolatileTable_Trending,
+                FullId = "2.78.7",
+                Category = Category.Param,
+                Severity = Severity.Major,
+                Certainty = Certainty.Certain,
+                Source = Source.Validator,
+                FixImpact = FixImpact.Breaking,
+                GroupDescription = "",
+                Description = String.Format("Column PID '{0}' supports trending. Use a non-volatile table if trending is enabled.", columnPID),
+                HasCodeFix = false,
+
+                PositionNode = positionNode,
+                ReferenceNode = referenceNode,
+            };
+        }
     }
 
     internal static class ErrorIds
@@ -153,6 +175,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
         public const uint IncompatibleVolatileTable_ForeignKeyDestination = 4;
         public const uint IncompatibleVolatileTable_Alarming = 5;
         public const uint IncompatibleVolatileTable_DCF = 6;
+        public const uint IncompatibleVolatileTable_Trending = 7;
     }
 
     /// <summary>

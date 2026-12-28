@@ -1,0 +1,50 @@
+<Protocol xmlns="http://www.skyline.be/validatorProtocolUnitTest">
+	<Params>
+		<Param id="1000">
+			<Name>ExplicitTrendingTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="1001" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="1001" trending="true">
+			<Name>ExplicitTrending</Name>
+			<Type>read</Type>
+		</Param>
+		<Param id="2000">
+			<Name>DefaultTrendingTable</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<ColumnOption idx="0" pid="2001" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="2001">
+			<Name>DefaultTrending</Name>
+			<Type>read</Type>
+			<Display><RTDisplay>true</RTDisplay></Display>
+		</Param>
+		<Param id="3000">
+			<Name>VolatileWithoutTrending</Name>
+			<Type>array</Type>
+			<ArrayOptions index="0" options=";volatile">
+				<ColumnOption idx="0" pid="3001" type="retrieved" />
+				<ColumnOption idx="1" pid="3002" type="retrieved" />
+				<ColumnOption idx="2" pid="3003" type="retrieved" />
+			</ArrayOptions>
+		</Param>
+		<Param id="3001" trending="false">
+			<Name>DisabledTrending</Name>
+			<Type>read</Type>
+			<Display><RTDisplay>true</RTDisplay></Display>
+		</Param>
+		<Param id="3002">
+			<Name>NotDisplayed</Name>
+			<Type>read</Type>
+			<Display><RTDisplay>false</RTDisplay></Display>
+		</Param>
+		<Param id="3003">
+			<Name>NoDisplay</Name>
+			<Type>read</Type>
+		</Param>
+	</Params>
+</Protocol>

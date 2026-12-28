@@ -15,6 +15,7 @@
 				<ColumnOption idx="3" pid="1054" type="retrieved" />
 				<ColumnOption idx="4" pid="1005" type="retrieved" />
 				<ColumnOption idx="5" pid="999" type="displaykey" />
+				<ColumnOption idx="6" pid="1055" type="retrieved" />
 			</ArrayOptions>
 		</Param>
 		<Param id="1001">
@@ -33,13 +34,20 @@
 			<Name>CouldBeVolatile_ReadWriteColumn</Name>
 			<Type>write</Type>
 		</Param>
-		<Param id="1054">
+		<Param id="1054" trending="true">
 			<Name>CouldBeVolatile_WriteColumn</Name>
 			<Type>write</Type>
+			<Display><RTDisplay>true</RTDisplay></Display>
 		</Param>
-		<Param id="1005" trending="true">
+		<Param id="1055" trending="true">
+			<Name>CouldBeVolatile_WriteBitColumn</Name>
+			<Type>write bit</Type>
+			<Display><RTDisplay>true</RTDisplay></Display>
+		</Param>
+		<Param id="1005" trending="false">
 			<Name>CouldBeVolatile_TrendedColumn</Name>
 			<Type>read</Type>
+			<Display><RTDisplay>true</RTDisplay></Display>
 		</Param>
 	</Params>
 	

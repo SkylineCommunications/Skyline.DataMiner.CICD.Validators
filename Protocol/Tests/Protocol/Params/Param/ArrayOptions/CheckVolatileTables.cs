@@ -4,6 +4,7 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
     using System.Collections.Generic;
     using System.Linq;
 
+    using Skyline.DataMiner.CICD.Models.Protocol.Enums;
     using Skyline.DataMiner.CICD.Models.Protocol.Read;
     using Skyline.DataMiner.CICD.Models.Protocol.Read.Interfaces;
     using Skyline.DataMiner.CICD.Models.Protocol.Read.Linking;
@@ -131,6 +132,19 @@ namespace Skyline.DataMiner.CICD.Validators.Protocol.Tests.Protocol.Params.Param
                         referenceNode: columnParam,
                         positionNode: columnParam.Alarm.Monitored,
                         monitoredValue: columnParam.Alarm.Monitored.RawValue,
+                        columnPID: pid));
+                }
+
+                if (columnParam != null &&
+                    columnParam.Type?.Value != EnumParamType.Write &&
+                    columnParam.Type?.Value != EnumParamType.WriteBit &&
+                    (columnParam.Trending?.Value == true ||
+                     (columnParam.Trending == null && columnParam.GetRTDisplay())))
+                {
+                    subResults.Add(Error.IncompatibleVolatileTable_Trending(
+                        test,
+                        referenceNode: columnParam,
+                        positionNode: (IReadable)columnParam.Trending ?? columnParam.Display?.RTDisplay,
                         columnPID: pid));
                 }
             }
